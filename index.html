@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dhruv Suthar · Full Stack Forward Deployed Engineer</title>
-  <meta name="description" content="Dhruv Suthar, full stack forward deployed engineer (FDE) from Udaipur, India. I turn business problems into software: AI, automation, integrations, speed and security.">
+  <meta name="description" content="Dhruv Suthar, full stack forward deployed engineer (FDE) from India. I turn business problems into software: AI, automation, integrations, speed and security.">
   <link rel="canonical" href="https://ddhruvvv.tech">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23141414'/><path d='M5 16h11' stroke='%23ff5a33' stroke-width='3'/><path d='M16 16h11' stroke='%234b86ff' stroke-width='3'/><rect x='13' y='8' width='6' height='16' rx='1.5' fill='%23fff'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@
     }
     /* On a dark screen it's light that mixes, so these two add up to white: #ff6e32 + #0091cd = #ffffff */
     .dark {
-      --a: #ff6e32; --b: #0091cd; --ink: #f4f4f2; --blend: plus-lighter; --a-text: #ff9166; --b-text: #4fc0f5;
+      --a: #ff6e32; --b: #0091cd; --ink: #f4f4f2; --blend: lighter; --a-text: #ff9166; --b-text: #4fc0f5;
       --bg: #111214; --panel: #1f2125; --soft: #a4a8af; --line: rgba(255,255,255,.14); --screen: #050506;
       --key: inset 0 1px 0 rgba(255,255,255,.09), 0 2px 0 #000, 0 9px 16px -10px #000;
       --hair: #4b4e57; --kit: #f4f4f2; --phones: #ff6e32; --wax: #2a2c31; --groove: #3b3e45; color-scheme: dark;
@@ -65,6 +65,7 @@
     /* Fixed bar */
     .top { position: fixed; z-index: 30; inset: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 12px 20px; pointer-events: none; }
     .top > * { pointer-events: auto; }
+    html:not(.ride) .top { background: var(--bg); }
     .logo { display: flex; align-items: center; gap: 9px; margin-right: auto; font-weight: 700; font-stretch: 118%; font-size: 19px; letter-spacing: -.04em; }
     .logo i { position: relative; width: 34px; height: 16px; background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%) center / 100% 2px no-repeat; }
     .logo i::after { content: ""; position: absolute; left: calc(var(--mix) * 27px); top: 0; width: 7px; height: 16px; border-radius: 2px; background: var(--ink); }
@@ -89,15 +90,10 @@
     .ride .inner { width: 100%; }
     .ride .drive { display: block; }
 
-    /* Headlines are printed twice, orange and blue. Lined up, they read as ink. */
+    /* Headlines */
     h1, h2, .role { font-weight: 700; letter-spacing: -.045em; word-spacing: .1em; line-height: 1.02; }
     h1, .role { font-size: min(5vw, 9.4vh, 90px); }
     h2 { font-size: min(4.1vw, 8vh, 60px); text-wrap: balance; } .role { max-width: 11.8em; margin: 0 auto; }
-    .mixed { position: relative; isolation: isolate; }
-    .mixed > i { position: absolute; inset: 0; font-style: normal; opacity: 0; mix-blend-mode: var(--blend); pointer-events: none; }
-    .mixed.split > span { opacity: 0; }
-    .mixed.split > .la { opacity: var(--la); color: var(--a); transform: translateX(calc(var(--s, 0) * 1px)); }
-    .mixed.split > .lb { opacity: var(--lb); color: var(--b); transform: translateX(calc(var(--s, 0) * -1px)); }
     .hint { font-size: 14.5px; font-weight: 500; color: var(--soft); margin-bottom: 9px; }
 
     /* Hello: you're standing at the decks */
@@ -246,6 +242,7 @@
     .hire a::before { background: var(--led, var(--a)); } .hire a:hover::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--led, var(--a)) 26%, transparent); }
     .after { margin-top: 26px; font-size: 14.5px; line-height: 1.75; color: var(--soft); }
     .after a { color: var(--ink); font-weight: 600; border-bottom: 1.5px solid var(--ink); }
+    #clock { display: block; }
 
     /* Calculator */
     .calc { display: grid; gap: 10px; margin-top: 18px; }
@@ -311,7 +308,7 @@
       .bill { width: calc(100% - 14px); max-width: 390px; margin: 0 auto; } .paper { padding: 18px 18px 22px; font-size: 12px; line-height: 1.4; } .paper .shop { display: none; } .paper .pick { padding: 0; text-align: left; } .paper h3 { font-size: 16px; } .paper li { margin-top: 6px; } .paper .with { margin-top: 7px; }
       .rack { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; } .mod { padding: 7px 7px 8px; border-radius: 12px; } .screen { height: 74px; border-radius: 6px; } .screen .dots { left: 9px; font-size: 20px; } .screen .dots.big { font-size: 36px; bottom: 12px; } .screen small { left: 10px; bottom: 5px; font-size: 11px; } .mod h3 { margin: 6px 3px 6px; font-size: 15.5px; } .mod p { display: none; } .ctl .key { min-height: 36px; font-size: 13.5px; padding-left: 27px; } .layers { gap: 4px; } .layers .key { padding: 14px 0 0; font-size: 11px; font-weight: 600; letter-spacing: -.02em; } .layers .key::before { top: 6px; width: 6px; height: 6px; margin-left: -3px; } .ctl input { height: 36px; }
       .hire { grid-template-columns: 1fr; gap: 6px; margin-top: 11px; } .hire a { min-height: 0; padding: 6px 40px 8px 31px; } .hire a::before { top: 50%; margin-top: -3.5px; } .hire b { font-size: 16.5px; } .hire span { margin-top: 0; font-size: 13px; line-height: 1.35; } .hire a::after { position: absolute; right: 15px; top: 50%; translate: 0 -50%; }
-      .after { margin-top: 9px; font-size: 13px; line-height: 1.55; }
+      .after { margin-top: 9px; font-size: 13px; line-height: 1.55; } #clock { white-space: pre-line; }
       .runner { width: 65px; height: 89px; } .cue span { font-size: 12px; line-height: 21px; bottom: 15px; } .cue span::before { bottom: -15px; } .cue b { width: 21px; } .tip { display: none; } .stops { right: 12px; bottom: 9px; padding: 0 5px 0 12px; } .stops span { margin-right: 4px; min-width: 68px; font-size: 12.5px; } .stops button { width: 24px; height: 34px; } .stops svg { width: 20px; }
       dialog { padding: 22px; } dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 10px; }
     }
@@ -381,7 +378,7 @@
         <div class="inner">
           <p class="hint">FDE, in plain words</p>
           <h2>Forward deployed <span class="w">what?</span></h2>
-          <p class="story">I'm <b>Dhruv Suthar</b>, a <b>software development engineer</b> in Udaipur, India, who works <b class="a">next to the business</b>, not behind a ticket queue. I find what's slow, manual or risky, then build the fix <b class="b">into the software you already use</b>.</p>
+          <p class="story">I'm <b>Dhruv Suthar</b>, a <b>software development engineer</b> from India who works <b class="a">next to the business</b>, not behind a ticket queue. I find what's slow, manual or risky, then build the fix <b class="b">into the software you already use</b>.</p>
           <div class="route" data-picks="how" role="group" aria-label="How a job goes">
             <button class="key" type="button" aria-pressed="true"><i>1</i>Listen</button><button class="key" type="button" aria-pressed="false"><i>2</i>Scope</button><button class="key b" type="button" aria-pressed="false"><i>3</i>Build</button><button class="key b" type="button" aria-pressed="false"><i>4</i>Plug in</button><button class="key b" type="button" aria-pressed="false"><i>5</i>Secure</button><button class="key" type="button" aria-pressed="false"><i>6</i>Hand over</button>
           </div>
@@ -492,7 +489,7 @@
             </div>
           </div>
           <div class="bill"><div class="paper">
-            <p class="shop">DHRUV'S WORKSHOP<br>Udaipur, India</p>
+            <p class="shop">DHRUV'S WORKSHOP<br>India</p>
             <div class="pick" id="bills" aria-live="polite">
               <div class="on"><h3>Full stack</h3><ul>
                 <li><a href="/offerloop" data-open="p-offerloop">Offerloop</a> Accounts, a 25-table database, background jobs and one Docker image.</li>
@@ -559,7 +556,7 @@
             <a class="key b" href="mailto:ddhruv8824@gmail.com" data-mail="A security check"><b>Lock it down</b><span>A security check, and then the fixes.</span></a>
             <a class="key" href="mailto:ddhruv8824@gmail.com" data-mail="Something to build"><b>Build it</b><span>From a rough idea to a live product.</span></a>
           </div>
-          <p class="after"><span id="clock">I'm in Udaipur, India.</span><br><a href="mailto:ddhruv8824@gmail.com">ddhruv8824@gmail.com</a> · <a href="https://github.com/ddhruv8824" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/dhruv-suthar-57512b232/" target="_blank" rel="noopener">LinkedIn</a><br>© 2026 Dhruv Suthar · this site is <a href="https://github.com/ddhruv8824/portfolio" target="_blank" rel="noopener">open source</a></p>
+          <p class="after"><span id="clock">I'm from India, and in Bangalore right now.</span><a href="mailto:ddhruv8824@gmail.com">ddhruv8824@gmail.com</a> · <a href="https://github.com/ddhruv8824" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/dhruv-suthar-57512b232/" target="_blank" rel="noopener">LinkedIn</a><br>© 2026 Dhruv Suthar · this site is <a href="https://github.com/ddhruv8824/portfolio" target="_blank" rel="noopener">open source</a></p>
         </div>
       </section>
 
@@ -631,7 +628,7 @@
       <dt>Audit</dt><dd>14 SEO and AI-search checks on your website.</dd></dl>
     <p class="cta"><a class="btn go" href="/pulsora">Open Pulsora</a><a class="btn" href="https://github.com/ddhruv8824/Pulsora" target="_blank" rel="noopener">Source</a></p></dialog>
   <dialog id="p-neon" aria-labelledby="t4"><button class="x" aria-label="Close">✕</button><h3 id="t4">Prince Neon Art <small>live</small></h3>
-    <dl class="b"><dt>Problem</dt><dd>A neon sign studio in Udaipur takes orders on WhatsApp, and a blank chat is a slow way to start one.</dd>
+    <dl class="b"><dt>Problem</dt><dd>A neon sign studio takes orders on WhatsApp, and a blank chat is a slow way to start one.</dd>
       <dt>Fix</dt><dd>See your name in neon, pick a size and colour, check your PIN code, and send an order that's already written.</dd>
       <dt>Why it works</dt><dd>The first message has the details needed for a quote, in the app the studio already uses.</dd></dl>
     <dl class="t"><dt>Stack</dt><dd>Plain HTML, CSS and JavaScript. No framework, and no server to look after.</dd>
@@ -671,11 +668,11 @@
       colours(); paint(); draw();
     });
 
-    // Udaipur time
+    // Where I am right now, and what time it is there
     function clock() {
       var o = { timeZone: 'Asia/Kolkata' }, d = new Date();
       var h = +d.toLocaleString('en-US', { timeZone: o.timeZone, hour: 'numeric', hourCycle: 'h23' });
-      put($('#clock'), "It's " + d.toLocaleTimeString('en-US', { timeZone: o.timeZone, hour: 'numeric', minute: '2-digit' }).toLowerCase() + " in Udaipur. I'm probably " +
+      put($('#clock'), "Right now I'm in Bangalore.\nIt's " + d.toLocaleTimeString('en-US', { timeZone: o.timeZone, hour: 'numeric', minute: '2-digit' }).toLowerCase() + ", so I'm probably " +
         (h < 5 ? 'asleep, or on one last track.' : h < 8 ? 'out running.' : h < 10 ? 'on the first chai.' : h < 13 ? 'shipping something.' : h < 15 ? 'at lunch.' : h < 19 ? 'talking to an agent.' : h < 21 ? 'at the gym.' : 'deep in a techno set.'));
     }
     clock(); setInterval(clock, 30000);
@@ -745,29 +742,21 @@
     var mix = .5, goal = null, held = false, xf = $('.xf'), sides = $('.sides').children, decks = $$('.deck');
     function setMix(v) {
       mix = v;
-      var far = Math.max(0, Math.min(1, Math.abs(mix - .5) * 5 - .4));
+      // The line under the headline: one sentence fades out before the next fades in
+      var far = Math.max(-1, Math.min(1, Math.abs(mix - .5) * 10 - 1.8)), next = Math.max(0, far);
       xf.value = mix * 100;
       xf.setAttribute('aria-valuetext', mix === .5 ? 'Both' : mix < .5 ? 'Business' : 'Engineering');
       root.style.setProperty('--mix', mix); root.style.setProperty('--la', Math.min(1, 2 - 2 * mix)); root.style.setProperty('--lb', Math.min(1, 2 * mix));
-      sides[0].style.opacity = 1 - far; sides[1].style.opacity = mix < .5 ? far : 0; sides[2].style.opacity = mix > .5 ? far : 0;
+      sides[0].style.opacity = Math.max(0, -far); sides[1].style.opacity = mix < .5 ? next : 0; sides[2].style.opacity = mix > .5 ? next : 0;
       decks[0].setAttribute('aria-pressed', mix < .05); decks[1].setAttribute('aria-pressed', mix > .95);
       if (mix !== .5) view(mix > .5);
       if (dj) { dj.a.gain.setTargetAtTime(Math.min(1, 2 - 2 * mix), dj.c.currentTime, .02); dj.b.gain.setTargetAtTime(Math.min(1, 2 * mix), dj.c.currentTime, .02); }
-      if (!on) mixed.forEach(function (m) { m.e.classList.toggle('split', mix !== .5); });
     }
     function glide(to) { if (still.matches) { setMix(to); wake(); paint(); } else { goal = to; wake(); } }
     // Under a finger the middle is a little sticky. Arrow keys move one step at a time, so they skip that.
     xf.addEventListener('pointerdown', function () { held = true; });
     ['pointerup', 'pointercancel'].forEach(function (n) { window.addEventListener(n, function () { held = false; }); });
     xf.addEventListener('input', function () { var v = xf.value / 100; goal = null; setMix(held && Math.abs(v - .5) < .045 ? .5 : v); wake(); });
-
-    // Headlines get an orange and a blue copy, so they can drift apart and lock back into ink
-    var stops = $$('.stop');
-    var mixed = $$('h1, h2, .role').map(function (h) {
-      var t = h.innerHTML; h.classList.add('mixed');
-      h.innerHTML = '<span>' + t + '</span><i class="la" aria-hidden="true">' + t + '</i><i class="lb" aria-hidden="true">' + t + '</i>';
-      return { e: h, k: stops.indexOf(h.closest('.stop')) };
-    });
 
     // The runner. Joint angles in degrees through one cycle of two steps, starting as the foot lands.
     var HIP = [30, 13, -8, -24, -14, 18, 44, 45], KNEE = [14, 34, 26, 18, 58, 104, 92, 40], FOOT = [6, 0, -10, -46, -52, -22, 2, 10];
@@ -811,7 +800,7 @@
 
     // The ride: scrolling moves the track, and each stop slides through
     var track = $('.track'), stage = $('.stage'), runner = $('.runner'), say = $('.say'), cv = $('.drive canvas'), nav = $('.stops'), discs = $$('.deck svg');
-    var W, H, L, ctx, box = {}, bars, on = false, cur = 0, at = 0, now = -1, raf = 0, sayTimer = 0, intro = 0, spin = 0, pulse = { k: 0, s: 0 };
+    var stops = $$('.stop'), W, H, L, ctx, box = {}, bars, on = false, cur = 0, at = 0, now = -1, raf = 0, sayTimer = 0, intro = 0, spin = 0, pulse = { k: 0, s: 0 };
     var cues = stops.map(function (s, i) {
       var e = document.createElement('div'); e.className = 'cue'; e.setAttribute('aria-hidden', 'true');
       e.innerHTML = '<span><b>' + 'ABCDEFGH'[i] + '</b>' + s.dataset.name + '<em>' + i + ' km</em></span>'; runner.before(e); return e;
@@ -841,7 +830,7 @@
     function between(s) { var t = Math.max(0, Math.min(1, (s - Math.floor(s) - .22) / .56)); return Math.sin(t * Math.PI); }
 
     function layout() {
-      W = window.innerWidth;
+      var y = window.scrollY; W = window.innerWidth;
       root.classList.add('ride');
       stops.forEach(function (s) { s.inert = false; s.style.cssText = ''; s.shown = 1; });
       H = stage.clientHeight;
@@ -851,7 +840,7 @@
       stops.forEach(function (s, i) { s.firstElementChild.style.transform = on && fits[i] < 1 ? 'scale(' + fits[i].toFixed(3) + ')' : ''; });
       root.classList.toggle('ride', on);
       simSize(); screens();
-      if (!on) { track.style.height = ''; decks.forEach(function (d) { d.style.cssText = ''; d.inert = false; }); setMix(mix); return; }
+      if (!on) { track.style.height = ''; decks.forEach(function (d) { d.style.cssText = ''; d.inert = false; }); setMix(mix); if (window.scrollY !== y) window.scrollTo(0, y); return; }
       L = H * 1.2;
       track.style.height = (stops.length - 1) * L + H + 'px';
       // Measure once here, so that nothing has to be measured while scrolling
@@ -874,19 +863,16 @@
       var n = stops.length - 1, raw = Math.max(0, Math.min(n, cur / L)), i = Math.floor(raw), f = raw - i;
       // Hold each stop for a while, then ease to the next
       var t = Math.max(0, Math.min(1, (f - .22) / .56)), p = i + t * t * (3 - 2 * t), calm = still.matches;
+      // One stop fades out before the next fades in, with a small drift, so words never cross other words
       stops.forEach(function (s, k) {
-        var d = k - p, a = Math.max(0, 1 - Math.abs(d) * 1.7), away = Math.abs(d) > .4;
+        var d = k - p, a = Math.max(0, 1 - Math.abs(d) * 2), away = Math.abs(d) > .4;
         // Hidden stops are parked off screen once, then left alone
-        if (a || s.shown) { s.style.transform = 'translate3d(' + (!a ? 2 * W : calm ? 0 : d * W * .7) + 'px,0,0)'; s.style.opacity = a; s.style.visibility = a ? 'visible' : 'hidden'; }
+        if (a || s.shown) { s.style.transform = 'translate3d(' + (!a ? 2 * W : calm || !k ? 0 : d * W * .08) + 'px,0,0)'; s.style.opacity = a; s.style.visibility = a ? 'visible' : 'hidden'; }
         s.shown = a; if (s.inert !== away) s.inert = away;
       });
-      mixed.forEach(function (m) {
-        var d = m.k - p, s = calm || Math.abs(d) > .6 ? 0 : d * W * .2 + (m.k ? 0 : intro * intro * W * -.12) + (Math.abs(d) < .1 ? pulse.k * 3 : 0), apart = mix !== .5 || Math.abs(s) > .4;
-        m.e.classList.toggle('split', apart); if (apart) m.e.style.setProperty('--s', s.toFixed(1));
-      });
 
-      // The decks turn as you go, and step aside after the first stop
-      var x0 = cur * speed(), off = Math.min(1, p), room = Math.max(-20, Math.min(96, (W - 1200) / 2));
+      // The decks turn as you go, and step aside while the first stop fades
+      var x0 = cur * speed(), off = Math.min(1, p * 2), room = Math.max(-20, Math.min(96, (W - 1200) / 2));
       var shift = (off * off * (3 - 2 * off)) * (box.home + box.deck - room);
       decks.forEach(function (d, k) {
         var away = off > .4;
@@ -900,7 +886,7 @@
       ctx.clearRect(0, box.top, W, H);
       ['b', 'a'].forEach(function (k) {
         var list = bars[k], tall = box.tall * (k === 'b' ? Math.min(1, 2 * mix) * (1 + .5 * pulse.k) : Math.min(1, 2 - 2 * mix) * (1 + .5 * pulse.s));
-        ctx.globalCompositeOperation = k === 'b' ? 'source-over' : C.blend === 'multiply' ? 'multiply' : 'lighter'; ctx.fillStyle = C[k];
+        ctx.globalCompositeOperation = k === 'b' ? 'source-over' : C.blend; ctx.fillStyle = C[k];
         for (var j = from; j < to; j++) { ctx.globalAlpha = j > here ? 1 : .32; ctx.fillRect(j * gap - x0, bars.y[j], thick, Math.max(2, list[j] * tall)); }
       });
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
@@ -1252,7 +1238,8 @@
     function start() {
       layout();
       var i = location.hash ? stops.indexOf(document.getElementById(location.hash.slice(1))) : -1;
-      if (on && i > 0) { window.scrollTo(0, i * L); cur = i * L; paint(); }
+      if (i < 1) return;
+      if (on) { window.scrollTo(0, i * L); cur = i * L; paint(); } else stops[i].scrollIntoView();
     }
     if (!still.matches && !location.hash && window.scrollY < 40) intro = 1;
     setMix(.5); start(); wake();
