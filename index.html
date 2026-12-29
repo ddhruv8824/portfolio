@@ -39,7 +39,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
-    body { font: 400 16px/1.5 "Mona Sans", "Hubot Sans", "Helvetica Neue", Arial, sans-serif; word-spacing: .08em; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    body { font: 400 16px/1.5 "Mona Sans", "Hubot Sans", "Helvetica Neue", Arial, sans-serif; word-spacing: .08em; text-wrap: pretty; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
     button, input, select { font: inherit; color: inherit; letter-spacing: inherit; word-spacing: inherit; }
     button { border: 0; background: none; cursor: pointer; }
@@ -297,14 +297,14 @@
       /* The decks move to the top, with the crossfader between them */
       .deck, .hero { --dk: min(37vw, 19.4vh); } .stop.hero { padding-top: 58px; } .hero .inner { display: flex; flex-direction: column; max-width: none; padding-top: calc(var(--dk) + 9px); pointer-events: none; } .hero .inner > * { pointer-events: auto; }
       .ride .hero .inner { min-height: 100%; } .hero h1 { margin-top: auto; } .hero .knows { margin-bottom: auto; }
-      .deck { top: 61px; } .deck.a { left: calc(var(--dk) * -.17); right: auto; } .deck.b { right: calc(var(--dk) * -.17); left: auto; } .deck b { inset: 29%; font-size: calc(var(--dk) * .068); } .deck b::before { inset: -5px; border-width: 2.5px; } .deck text { font-size: 22px; letter-spacing: .016em; } .deck.b text { letter-spacing: .044em; } .deck .mark { stroke-width: 10; }
+      .deck { top: 61px; } .deck.a { left: calc(var(--dk) * -.17); right: auto; } .deck.b { right: calc(var(--dk) * -.17); left: auto; } .deck b { inset: 25%; font-size: calc(var(--dk) * .078); letter-spacing: -.035em; } .deck b::before { inset: -5px; border-width: 2.5px; } .deck text { font-size: 22px; letter-spacing: .016em; } .deck.b text { letter-spacing: .044em; } .deck .mark { stroke-width: 10; transform: translateY(-7px); }
       .fader { position: absolute; top: calc(var(--dk) / 2 - 26px); left: 50%; translate: -50% 0; width: calc(100vw - var(--dk) * 1.66 - 26px); display: block; margin: 0; } .fader span { display: none; } .now { position: absolute; top: calc(var(--dk) / 2 + 19px); left: 50%; translate: -50% 0; width: calc(100vw - var(--dk) * 1.5); margin: 0; font-size: 12px; line-height: 1.45; } .now a { display: block; } .now i { display: none; } .now b { display: table; margin: 0 auto; border-width: 1px; } .sides { max-width: 620px; margin-top: 8px; font-size: 15.5px; line-height: 1.36; } .cta { margin-top: 12px; } .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
       .knows { margin-top: 9px; gap: 0 7px; font-size: 12px; letter-spacing: -.01em; } .knows a { padding: 3px 0; line-height: 18px; } .knows a::before { margin-right: 4px; width: 6px; height: 6px; }
       .story { margin-top: 8px; font-size: 16.5px; line-height: 1.42; } .route { grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 14px; } .route .key { min-height: 44px; padding: 0 8px 0 27px; font-size: 14px; } .key::before { left: 11px; } .route .key::before, .patch .key::before { top: 50%; margin-top: -3.5px; } .route i { display: none; } .how { margin-top: 12px; font-size: 15px; line-height: 1.4; } .how span { margin-top: 2px; }
       .patch { grid-template-columns: 1fr; gap: 8px; text-align: center; max-width: 520px; } .patch .chips { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; } .patch .key { min-height: 38px; padding: 0 2px 0 21px; font-size: 12px; letter-spacing: -.02em; word-spacing: .1em; white-space: nowrap; } .patch .key::before { left: 10px; width: 6px; height: 6px; }
       .case { text-align: left; gap: 5px; } .case::before { left: 16px; top: 18px; } .case > p { padding: 5px 10px 6px 34px; font-size: 14px; line-height: 1.3; border-radius: 10px; } .case > p::before { left: 11px; top: 10px; width: 13px; height: 13px; } .case small { font-size: 11px; line-height: 1.35; margin: 0; } .case .foot { padding: 0 0 0 34px; font-size: 13px; line-height: 1.3; } .case .btn { min-height: 40px; padding: 0 13px; font-size: 14px; }
-      .sim { --line: 70px; height: 104px; margin-top: 14px; } .st { top: 25px; width: 44px; } .st svg { width: 44px; height: 44px; padding: 9px; border-radius: 10px; } .st.in { left: 6%; } .st.gate { left: 23%; } .st.typing { left: 50%; } .st.old { left: 76%; } .st.end { left: 94%; } .st b { margin-top: 7px; font-size: 11.5px; letter-spacing: -.02em; } .st em, .wait { font-size: 11.5px; top: -20px; }
-      .sim-say { min-height: 42px; margin-top: 8px; font-size: 15px; line-height: 1.4; } .switches { gap: 7px; margin-top: 8px; } .switches .key { display: flex; flex-direction: column; gap: 6px; padding: 10px 4px 9px; text-align: center; font-size: 14px; } .switches span { display: none; } .maths { margin-top: 12px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+      .sim { --line: 70px; height: 104px; margin-top: 21px; } .st { top: 25px; width: 44px; } .st svg { width: 44px; height: 44px; padding: 9px; border-radius: 10px; } .st.in { left: 6%; } .st.gate { left: 23%; } .st.typing { left: 50%; } .st.old { left: 76%; } .st.end { left: 94%; } .st b { margin-top: 7px; font-size: 11.5px; letter-spacing: -.02em; } .st em, .wait { font-size: 11.5px; } .st em { top: -34px; }
+      .sim-say { min-height: 42px; margin-top: 8px; font-size: 15px; line-height: 1.4; text-wrap: balance; } .switches { gap: 7px; margin-top: 8px; } .switches .key { display: flex; flex-direction: column; gap: 6px; padding: 10px 4px 9px; text-align: center; font-size: 14px; } .switches span { display: none; } .maths { margin-top: 12px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
       .lens { margin-top: 8px; } .lens button { min-height: 36px; padding: 0 12px; font-size: 13.5px; }
       .work { grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 11px; max-width: 460px; } .cover { width: 49%; margin-bottom: 6px; } .proj b { font-size: 16px; } .proj .both { margin-top: 0; font-size: 12.5px; line-height: 1.34; }
       .proofs { grid-template-columns: 1fr; gap: 24px; text-align: center; } .proofs .ask { order: -1; } .proofs .chips { grid-template-columns: repeat(4, auto); gap: 6px; margin-top: 11px; } .proofs .key:last-child { grid-column: span 2; } .proofs .key { min-height: 46px; padding: 14px 1px 4px; text-align: center; font-size: 12.5px; letter-spacing: -.02em; } .proofs .key::before { left: 50%; margin-left: -3px; top: 6px; width: 6px; height: 6px; }
@@ -320,7 +320,7 @@
       .hint { font-size: 16px; } .story { font-size: 21px; margin-top: 14px; } .sides { font-size: 20px; } .now { font-size: 14px; } .knows { font-size: 14.5px; gap: 0 14px; margin-top: 18px; } .how { font-size: 18px; }
       .route .key, .patch .key { min-height: 54px; font-size: 16px; padding-left: 32px; } .route .key::before, .patch .key::before { left: 14px; width: 7px; height: 7px; }
       .patch, .work, .hire { max-width: 640px; } .hire { margin-left: auto; margin-right: auto; } .patch .chips { gap: 9px; margin-top: 16px; } .case > p { padding: 9px 16px 11px 42px; font-size: 16.5px; } .case > p::before { left: 14px; top: 13px; } .case::before { left: 19px; } .case small { font-size: 13px; } .case .foot { padding: 0 0 0 42px; font-size: 15px; }
-      .st { width: 60px; top: 9px; } .st svg { width: 60px; height: 60px; padding: 13px; } .st b { font-size: 13.5px; } .sim-say { font-size: 18px; margin-top: 16px; } .switches .key { font-size: 16px; padding: 14px 4px 13px; } .maths { font-size: 16px; }
+      .st { width: 60px; top: 9px; } .st svg { width: 60px; height: 60px; padding: 13px; } .st b { font-size: 13.5px; } .st em { top: -20px; } .sim-say { font-size: 18px; margin-top: 16px; } .switches .key { font-size: 16px; padding: 14px 4px 13px; } .maths { font-size: 16px; }
       .work { gap: 16px 34px; margin-top: 18px; } .cover { width: 46%; } .proj b { font-size: 19px; } .proj .both { font-size: 14.5px; max-width: none; } .proofs .key { min-height: 62px; padding-top: 18px; font-size: 15px; } .bill { max-width: 520px; } .paper { font-size: 14.5px; padding: 24px 26px 30px; } .paper h3 { font-size: 20px; }
       .rack { gap: 14px; } .mod { padding: 11px; } .screen { height: 116px; } .mod h3 { font-size: 18px; margin: 10px 3px; } .ctl .key { min-height: 46px; font-size: 15px; } .layers .key { font-size: 13.5px; padding-top: 18px; } .layers .key::before { top: 9px; } .ctl input { height: 46px; }
       .hire a { padding: 11px 44px 13px 38px; } .hire a::before { left: 16px; } .hire b { font-size: 19px; } .hire span { font-size: 14.5px; } .after { font-size: 15px; margin-top: 18px; }
@@ -345,6 +345,7 @@
     }
     @media (max-width: 380px) { .sides { font-size: 15px; } .maths { font-size: 13.5px; } .now { font-size: 11px; } .knows { font-size: 11.5px; gap: 0 7px; } .patch .key { font-size: 11px; padding-left: 18px; } .patch .key::before { left: 8px; } }
     @media (max-width: 400px) { .play .dots { display: none; } .hero .btn { padding: 0 13px; } }
+    @media (max-width: 340px) { .top .btn, .play { padding: 0 10px; white-space: nowrap; } .maths { padding: 0 9px; font-size: 12.5px; } .st b { font-size: 10px; } .hero .btn { padding: 0 10px; font-size: 14px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
@@ -1257,7 +1258,16 @@
     setMix(.5); start(); wake();
     // The browser's own jump to #hash can land wrong inside the pinned scene, so set it again after load
     if (location.hash) window.addEventListener('load', function () { setTimeout(start, 60); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var y = window.scrollY; layout(); if (on) { window.scrollTo(0, y); cur = y; paint(); } });
+    // Fonts change how tall things are, so measure again whenever some arrive
+    function again() {
+      var y = window.scrollY, c = on ? cur : y; layout();
+      if (on) { if (window.scrollY !== y) window.scrollTo(0, y); cur = c; paint(); wake(); }
+    }
+    if (document.fonts && document.fonts.ready) {
+      // They can come in waves, and not every browser sends "loadingdone", so check until nothing is loading
+      (function settle(n) { document.fonts.ready.then(function () { again(); if (n && document.fonts.status === 'loading') setTimeout(settle, 150, n - 1); }); })(20);
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', again);
+    }
   })();
   </script>
 </body>
