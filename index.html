@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dhruv Suthar</title>
-  <meta name="description" content="Dhruv Suthar, full stack AI engineer from Udaipur, India. Building Offerloop.">
+  <title>Dhruv Suthar · Full Stack Forward Deployed Engineer</title>
+  <meta name="description" content="Dhruv Suthar, full stack forward deployed engineer (FDE) from Udaipur, India. I turn business problems into software: AI, automation, integrations, speed and security.">
   <link rel="canonical" href="https://ddhruvvv.tech">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2309090b'/><path d='M11 24 16 8M17 24 22 8' stroke='%23fca311' stroke-width='3' stroke-linecap='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     (function () {
+      document.documentElement.classList.add('js');
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
@@ -23,7 +24,7 @@
       --sky: linear-gradient(#a9c4de 0, #c3d5e7 28%, #e4e9f1 56%, #f7f6f2 80%);
       --cloud: rgba(255,255,255,.75); --grid: rgba(60,80,110,.055); --ground: #eef1e8; --road: #25262a;
       --card: #fff; --card-line: rgba(20,25,35,.07); --shadow: 0 10px 30px -12px rgba(30,45,70,.28);
-      color-scheme: light;
+      --accent-text: color-mix(in srgb, var(--accent) 78%, var(--ink)); color-scheme: light;
     }
     .dark {
       --ink: #f1f0ec; --soft: #b3b9c8; --accent: #ff9a5c; 
@@ -33,7 +34,7 @@
       color-scheme: dark;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
     body { font: 400 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--ground); -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
@@ -79,15 +80,16 @@
     .dark h1 .name { background-image: linear-gradient(95deg, #ff9a4d, #ff6f91 38%, #d58bff 70%, #8fa2ff); }
     h2 { font-size: clamp(32px, 4.3vw, 58px); }
     h2 .serif { font-size: 1.08em; }
-    .role { display: block; font-size: clamp(34px, 4.9vw, 68px); line-height: 1.1; margin-top: 6px; }
+    .role { display: block; font-size: clamp(34px, 4.9vw, 68px); line-height: 1.1; margin-top: 6px; text-wrap: balance; }
     .status { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 10px; font-size: 13.5px; color: var(--soft); margin-bottom: 22px; }
     .status b { font-weight: 500; color: var(--ink); }
     .tag { font-size: clamp(16px, 1.6vw, 21px); color: var(--soft); margin-top: 18px; }
-    .tag a { border-bottom: 2px solid var(--accent); }
     .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 12px; font-weight: 500; background: var(--card); color: var(--ink); transition: transform .15s; }
     .btn:hover { transform: translateY(-2px); }
     .btn.go { background: var(--btn); color: #fff; box-shadow: 0 3px 0 var(--btn-edge), 0 14px 24px -10px rgba(217,72,15,.55); }
+    .knows { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 26px; font-size: 14px; font-weight: 500; color: var(--soft); }
+    .knows a { padding: 4px 0; border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent); } .knows a:hover { color: var(--accent); }
     .hint { font-size: 21px; color: var(--soft); margin-bottom: 8px; }
 
     /* Objects */
@@ -103,23 +105,15 @@
     .note::before { content: ""; position: absolute; top: -10px; left: 50%; width: 76px; height: 24px; margin-left: -38px; background: rgba(255,255,255,.62); }
     .note small { display: block; font-size: 21px; margin-top: 12px; padding-bottom: 8px; border-bottom: 2px solid #55523c; }
 
-    .story { font: 400 clamp(20px, 2.55vw, 35px)/1.32 "Instrument Serif", Georgia, serif; color: var(--soft); max-width: 900px; margin: 0 auto; text-wrap: balance; }
+    .story { font: 400 clamp(19px, 2.05vw, 28px)/1.34 "Instrument Serif", Georgia, serif; color: var(--soft); max-width: 860px; margin: 14px auto 0; text-wrap: balance; }
     .story b { font: 600 .84em/1 Inter, sans-serif; letter-spacing: -.03em; color: var(--ink); }
     .story b.a { color: var(--accent); }
-    .find { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
-    .pill { display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 99px; background: var(--card); font-size: 14.5px; font-weight: 500; box-shadow: var(--shadow); }
-    .pill:hover { color: var(--accent); }
-
     .work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
     .proj { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; border-radius: 20px; transition: background .2s, transform .2s; }
     .proj:hover { background: color-mix(in srgb, var(--card) 65%, transparent); transform: translateY(-4px); }
     .proj svg { width: 92px; height: 92px; margin-bottom: 8px; filter: drop-shadow(0 10px 10px rgba(25,35,60,.25)); }
     .proj b { font-weight: 600; font-size: 18px; letter-spacing: -.02em; }
     .proj span { font-size: 14px; color: var(--soft); max-width: 210px; }
-
-    .tools { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-evenly; gap: 14px 40px; margin-top: 32px; text-align: left; font-size: 27px; line-height: 1.15; }
-    .tools li { display: flex; align-items: center; gap: 13px; }
-    .tools i { font: 600 11px/1 Inter, sans-serif; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: var(--c); flex: none; }
 
     .hire { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 30px; text-align: left; }
     .hire a { display: flex; flex-direction: column; min-height: 176px; padding: 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--card-line); box-shadow: var(--shadow); transition: transform .2s; }
@@ -130,6 +124,102 @@
     .hire .last { background: #15171c; color: #fff; } .hire .last span { color: #b9bec9; } .hire .last::after { color: #ff9a5c; }
     .after { margin-top: 24px; font-size: 14px; color: var(--soft); }
     .after a { color: var(--ink); font-weight: 600; border-bottom: 1.5px solid var(--accent); }
+
+    /* Pickers: with JS one panel shows at a time; without it they all do */
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    html:not(.js) :is(.chips, .route, .lens, #try) { display: none; }
+    .js .pick { display: grid; }
+    .js .pick > * { grid-area: 1 / 1; }
+    .js .pick > :not(.on) { visibility: hidden; }
+    .js .pick > .on { animation: pop .35s ease; }
+    @keyframes pop { from { opacity: 0; translate: 0 10px; } }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+    .chip { min-height: 42px; padding: 0 17px; border-radius: 99px; background: var(--card); font-size: 15px; font-weight: 500; box-shadow: var(--shadow); transition: transform .15s; }
+    .chip:hover { transform: translateY(-2px); }
+    .chip[aria-pressed="true"], .lens [aria-pressed="true"] { background: #141518; color: #fff; }
+    .dark .chip[aria-pressed="true"], .dark .lens [aria-pressed="true"] { background: #fff; color: #141518; }
+
+    /* How a job goes */
+    .route { position: relative; display: flex; max-width: 820px; margin: 30px auto 0; }
+    .route::before { content: ""; position: absolute; left: 8%; right: 8%; top: 15px; border-top: 4px dashed var(--road); opacity: .45; }
+    .route button { position: relative; flex: 1; align-self: flex-start; font-size: 15px; font-weight: 600; white-space: nowrap; }
+    .route i { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 8px; border-radius: 50%; border: 3px solid var(--road); background: var(--card); font: 700 13px/1 Inter, sans-serif; transition: .2s; }
+    .route button:hover i { border-color: var(--accent); }
+    .route [aria-pressed="true"] i { background: var(--btn); border-color: var(--btn); color: #fff; scale: 1.18; }
+    .how { margin-top: 16px; font-size: 17px; color: var(--soft); }
+    .how span { display: block; font-size: 25px; line-height: 1.15; margin-top: 5px; color: var(--accent-text); }
+    .js .how .n { display: none; } html:not(.js) .how p { margin-top: 14px; }
+
+    /* You say, I hear, I'd ship */
+    .case { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; text-align: left; }
+    .case > p { position: relative; padding: 18px 20px 20px; }
+    .case small { display: block; font: 600 12.5px/1.3 Inter, sans-serif; letter-spacing: 0; margin-bottom: 7px; opacity: .72; }
+    .case .says { border-radius: 22px 22px 22px 5px; background: var(--card); box-shadow: var(--shadow); font: italic 400 24px/1.18 "Instrument Serif", Georgia, serif; }
+    .case .hears { background: linear-gradient(165deg, #fdef9d, #f7df6c); color: #2c2b20; font-size: 25px; line-height: 1.08; border-radius: 2px 2px 2px 18px; rotate: -1.2deg; box-shadow: var(--shadow); }
+    .case .ships { border-radius: 20px; background: #15171c; color: #fff; font-size: 16px; line-height: 1.45; }
+    .case .ships small { color: #ff9a5c; opacity: 1; }
+    .case .foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 20px; padding: 0; color: var(--soft); }
+    .case .foot b { color: var(--ink); font-weight: 600; }
+
+    /* The toy model */
+    .sim { --line: 111px; position: relative; max-width: 960px; height: 166px; margin: 20px auto 0; }
+    .sim::before { content: ""; position: absolute; left: 5%; right: 5%; top: var(--line); border-top: 4px dashed var(--road); opacity: .4; }
+    .sim canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .st { position: absolute; top: 34px; width: 84px; transform: translateX(-50%); }
+    .st svg { width: 100%; height: 84px; filter: drop-shadow(0 8px 8px rgba(25,35,60,.22)); }
+    .st.in { left: 7%; } .st.gate { left: 20%; } .st.typing { left: 41%; } .st.old { left: 70%; } .st.end { left: 93%; }
+    .st b { display: flex; justify-content: center; margin-top: 10px; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .st em, .wait { position: absolute; left: 50%; top: -24px; translate: -50% 0; font-style: normal; font-size: 13px; font-weight: 600; white-space: nowrap; color: #b81d33; }
+    .dark .st em { color: #ff8a94; }
+    .st.gate { width: 54px; } .st.gate svg { height: 84px; } .st.gate em { color: #1f6e3c; } .dark .st.gate em { color: #6fd39a; }
+    .wait { top: 22px; color: var(--soft); }
+    .sim:not(.is-auto) .a1, .is-auto .a0, .sim:not(.is-fast) .f1, .is-fast .f0, .sim:not(.is-safe) .s1, .is-safe .s0 { display: none; }
+    .sim .hit { animation: shake .3s; } @keyframes shake { 25% { margin-left: -5px; } 75% { margin-left: 5px; } }
+    .sim-say { min-height: 27px; margin-top: 12px; font-size: 18px; font-weight: 500; }
+    .switches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 960px; margin: 14px auto 0; }
+    .switches button { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: 1px 14px; padding: 13px 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--card-line); box-shadow: var(--shadow); text-align: left; }
+    .switches i { position: relative; grid-row: span 2; width: 48px; height: 28px; border-radius: 28px; background: color-mix(in srgb, var(--soft) 45%, transparent); transition: background .2s; }
+    .switches i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: translate .2s; }
+    .switches [aria-checked="true"] i { background: #2b8a4e; } .switches [aria-checked="true"] i::after { translate: 20px 0; }
+    .switches b { font-weight: 600; } .switches span { font-size: 13px; line-height: 1.3; color: var(--soft); }
+    .maths { margin-top: 16px; }
+
+    /* Business or engineering view */
+    .lens { display: inline-flex; margin-top: 18px; padding: 4px; border-radius: 99px; background: var(--card); box-shadow: var(--shadow); }
+    .lens button { min-height: 38px; padding: 0 18px; border-radius: 99px; font-size: 14.5px; font-weight: 500; }
+    .both > span { display: block; } .js .both { display: grid; } .js .both > * { grid-area: 1 / 1; }
+    .js:not(.tech-view) .both .t, .tech-view .both .b { visibility: hidden; }
+    .js:not(.tech-view) dl.t, .tech-view dl.b { display: none; }
+    dl { display: grid; grid-template-columns: 104px 1fr; gap: 12px 16px; margin-top: 22px; font-size: 15px; }
+    dt { color: var(--accent-text); font-weight: 600; } dd { color: var(--soft); }
+    dialog .lens { background: color-mix(in srgb, var(--soft) 13%, transparent); box-shadow: none; }
+
+    /* Skill receipts */
+    .proofs { display: grid; grid-template-columns: 1fr 430px; align-items: center; gap: 60px; max-width: 1040px; text-align: left; }
+    .proofs .chips { justify-content: flex-start; } .proofs .serif { display: inline-block; }
+    .bill { position: relative; filter: drop-shadow(0 16px 18px rgba(25,35,60,.28)); }
+    .bill::before { content: ""; position: absolute; z-index: 1; inset: -9px -16px auto; height: 18px; border-radius: 9px; background: linear-gradient(#3b404b, #15171c 60%); }
+    .paper { padding: 28px 26px 32px; background: #fffdf5; color: #2a2822; font: 400 14.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%; }
+    .paper .shop { text-align: center; padding-bottom: 12px; border-bottom: 2px dashed #b9b4a4; }
+    .paper .shop.end { padding: 12px 0 0; border: 0; border-top: 2px dashed #b9b4a4; }
+    .paper .pick { padding: 14px 0; }
+    .js .paper .pick > .on { animation: print .55s steps(12); } @keyframes print { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+    .paper h3 { font: 700 21px/1.2 Inter, sans-serif; letter-spacing: -.03em; }
+    .paper li { margin-top: 9px; } .paper li a { font-weight: 700; border-bottom: 1.5px solid #d9480f; }
+    .paper .with { margin-top: 11px; color: #6a6557; }
+    html:not(.js) .paper .pick > * + * { margin-top: 22px; }
+
+    /* Calculator */
+    .calc { display: grid; gap: 16px; margin-top: 20px; }
+    .calc label { display: grid; grid-template-columns: 1fr auto; align-items: center; font-weight: 500; }
+    .calc output { font-weight: 700; color: var(--accent-text); }
+    .calc input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-color: var(--btn); }
+    .calc .cost { display: flex; gap: 8px; }
+    .calc :is(select, input[type="number"]) { height: 44px; padding: 0 12px; border-radius: 11px; border: 1px solid color-mix(in srgb, var(--soft) 45%, transparent); background: transparent; color: inherit; font: inherit; }
+    .calc option { color: #16171a; background: #fff; } .calc input[type="number"] { width: 110px; }
+    .sum { margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: color-mix(in srgb, var(--accent) 11%, transparent); }
+    .sum b { display: block; font-size: 34px; line-height: 1.1; letter-spacing: -.045em; }
+    dialog .sum p { margin-top: 6px; }
 
     /* Road */
     .udaipur { position: absolute; z-index: 1; left: 50%; bottom: 14%; width: 1500px; margin-left: -750px; color: var(--ink); opacity: .13; height: auto; }
@@ -163,23 +253,39 @@
     dialog .btn:not(.go) { border: 1px solid color-mix(in srgb, var(--soft) 35%, transparent); }
     .x { position: absolute; right: 18px; top: 18px; width: 40px; height: 40px; border-radius: 50%; background: rgba(127,140,165,.17); font-size: 16px; }
 
-    @media (max-width: 1080px) { .o-laptop { width: 150px; } .o-neon, .o-chai { scale: .85; } .note { width: 142px; font-size: 21px; padding: 26px 12px 16px; } .note small { font-size: 18px; } .tools { gap: 12px 22px; font-size: 23px; } }
+    @media (max-width: 1080px) { .o-laptop { width: 150px; } .o-neon, .o-chai { scale: .85; } .note { width: 142px; font-size: 21px; padding: 26px 12px 16px; } .note small { font-size: 18px; } .proofs { grid-template-columns: 1fr 380px; gap: 36px; } }
     @media (max-width: 860px) {
       .stop, .ride .stop { padding-left: 18px; padding-right: 18px; }
       .ride .stop { inset: 0 0 25%; padding-top: 60px; }
-      .hero .inner { padding-top: 116px; }
       .status { margin-bottom: 10px; font-size: 13px; } .tag { margin-top: 10px; } .cta { margin-top: 20px; gap: 10px; }
-      .o-laptop { width: 112px; left: 2%; top: 0; } .o-note { top: 0; right: 2%; } .note { width: 112px; font-size: 17px; padding: 20px 10px 12px; } .note small { font-size: 15px; margin-top: 6px; } .note::before { width: 50px; margin-left: -25px; height: 18px; }
+      .o-laptop { width: 112px; left: 2%; top: 0; } .o-note { top: 0; right: 2%; } .note { width: 104px; font-size: 16px; padding: 17px 10px 9px; } .note small { font-size: 14.5px; margin-top: 4px; padding-bottom: 5px; } .note::before { width: 50px; margin-left: -25px; height: 18px; }
       .o-neon, .o-chai { display: none; }
       .work { grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; } .proj { padding: 8px 4px; } .proj svg { width: 58px; height: 58px; margin-bottom: 3px; } .proj b { font-size: 16px; } .proj span { font-size: 12.5px; line-height: 1.35; }
-      .tools { grid-template-columns: auto auto; gap: 10px 14px; font-size: 20px; margin-top: 18px; line-height: 1; } .tools li { gap: 8px; } .tools i { width: 28px; height: 28px; font-size: 9.5px; }
-      .hire { grid-template-columns: 1fr; gap: 7px; margin-top: 14px; } .hire a { min-height: 0; padding: 10px 40px 10px 15px; border-radius: 13px; position: relative; } .hire span { margin-top: 1px; font-size: 12.5px; line-height: 1.35; } .hire a::after { position: absolute; right: 15px; top: 50%; translate: 0 -50%; }
-      .after { margin-top: 12px; font-size: 13px; } .find { margin-top: 18px; gap: 8px; } .pill { padding: 0 15px; }
+      .hire { grid-template-columns: 1fr; gap: 6px; margin-top: 12px; } .hire a { min-height: 0; padding: 9px 40px 9px 15px; border-radius: 13px; position: relative; } .hire span { margin-top: 1px; font-size: 12.5px; line-height: 1.35; } .hire a::after { position: absolute; right: 15px; top: 50%; translate: 0 -50%; }
+      .after { margin-top: 12px; font-size: 13px; }
       .auto { width: 122px; height: 90px; } .stone { width: 50px; height: 60px; margin: -57px 0 0 -25px; padding-top: 25px; font-size: 9px; } .stone em { font-size: 12px; } .tip { display: none; } .stops { right: 12px; bottom: 10px; } .udaipur { width: 900px; margin-left: -450px; }
       .hint { font-size: 18px; margin-bottom: 4px; }
+      h2 { font-size: clamp(25px, 7.2vw, 40px); } .hero .inner { padding-top: 95px; } .role { margin-top: 2px; } .btn { min-height: 44px; } .hint { line-height: 1.25; } .hero .status { margin-bottom: 6px; } .hero .cta { margin-top: 15px; } .knows { margin-top: 11px; gap: 0 16px; font-size: 13px; } .knows a { padding: 1px 0; }
+      .chips { gap: 6px; margin-top: 12px; } .chip { min-height: 37px; padding: 0 11px; font-size: 13.5px; }
+      .route { margin-top: 16px; } .route::before { top: 12px; } .route button { font-size: 11.5px; } .route i { width: 28px; height: 28px; margin-bottom: 6px; font-size: 12px; } .how { margin-top: 10px; font-size: 14.5px; line-height: 1.4; } .how span { font-size: 20px; margin-top: 3px; }
+      .case { grid-template-columns: 1fr; gap: 6px; max-width: 520px; margin: 10px auto 0; } .case > p { padding: 6px 14px 7px; } .case small { font-size: 11px; margin-bottom: 0; } .case .says { font-size: 17.5px; border-radius: 16px 16px 16px 4px; } .case .hears { font-size: 19px; rotate: -.5deg; } .case .ships { font-size: 13.5px; line-height: 1.4; border-radius: 14px; } .case .foot { font-size: 13px; gap: 10px; justify-content: space-between; line-height: 1.3; text-align: left; } .case .foot .btn { flex: none; min-height: 40px; }
+      .sim { --line: 78px; height: 112px; margin-top: 10px; } .st { top: 26px; width: 52px; } .st svg, .st.gate svg { height: 52px; } .st.gate { width: 32px; left: 22%; } .st.in { left: 6%; } .st.typing { left: 49.5%; } .st.old { left: 76%; } .st.end { left: 94%; } .st b { margin-top: 7px; font-size: 11.5px; } .st em, .wait { font-size: 11px; } .st em { top: -25px; }
+      .sim-say { min-height: 44px; margin-top: 8px; font-size: 15px; line-height: 1.4; } .switches { gap: 8px; margin-top: 10px; } .switches button { display: flex; flex-direction: column; gap: 6px; padding: 10px 4px; text-align: center; font-size: 14px; border-radius: 14px; } .switches span { display: none; } .maths { margin-top: 12px; padding: 0 12px; font-size: 14.5px; }
+      .lens { margin-top: 10px; } .lens button { min-height: 36px; padding: 0 14px; font-size: 13.5px; }
+      .proofs { grid-template-columns: 1fr; gap: 24px; text-align: center; } .proofs .chips { justify-content: center; } .bill { width: 100%; max-width: 390px; margin: 0 auto; } .paper { padding: 18px 18px 22px; font-size: 12px; line-height: 1.4; } .paper .shop { display: none; } .paper .pick { padding: 0; text-align: left; } .paper h3 { font-size: 16px; } .paper li { margin-top: 6px; } .paper .with { margin-top: 7px; }
+      dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 10px; }
     }
-    @media (min-width: 861px) and (max-height: 800px) { .auto { width: 172px; height: 127px; } }
+    @media (min-width: 861px) and (max-height: 800px) {
+      .auto { width: 172px; height: 127px; } .ride .stop { inset: 0 0 25%; padding-top: 62px; }
+      h1 { font-size: min(5.4vw, 74px); } h2 { font-size: min(3.7vw, 48px); } .role { font-size: min(4.3vw, 58px); } .status { margin-bottom: 14px; } .tag { margin-top: 12px; } .cta { margin-top: 20px; } .knows { margin-top: 18px; }
+      .story { font-size: min(1.9vw, 25px); margin-top: 10px; } .route { margin-top: 22px; } .chips, .case { margin-top: 18px; } .case .says { font-size: 22px; } .case .hears { font-size: 23px; } .case > p { padding: 14px 18px 16px; } .case .ships { font-size: 15px; }
+      .sim { --line: 96px; height: 144px; margin-top: 6px; } .st { top: 22px; } .st svg { height: 80px; } .st em { top: -19px; } .sim-say { margin-top: 6px; font-size: 17px; } .switches { margin-top: 10px; } .switches button { padding: 9px 14px; } .maths { margin-top: 10px; min-height: 40px; }
+      .lens { margin-top: 12px; } .work { margin-top: 18px; } .proj svg { width: 80px; height: 80px; margin-bottom: 4px; } .paper { padding: 22px 24px 28px; font-size: 13.5px; } .hire a { min-height: 156px; padding: 18px; }
+    }
+    @media (min-width: 861px) and (max-height: 760px) { .o-neon { display: none; } .o-chai { width: 76px; bottom: -30%; } .ride :is(#about, #work) { align-items: flex-start; padding-top: 74px; } }
     @media (max-width: 400px) { .btn { padding: 0 15px; font-size: 15px; } }
+    @media (max-width: 380px) { .chip { padding: 0 9px; font-size: 13px; } }
+    @media (max-width: 860px) and (max-height: 700px) { .ride #contact { align-items: flex-start; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
@@ -203,17 +309,99 @@
           <a class="obj o-chai" href="mailto:ddhruv8824@gmail.com" data-mail="Chai?" aria-label="Say hi over chai"><svg viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="g2"><stop stop-color="#a9653a"/><stop offset=".35" stop-color="#d08d58"/><stop offset="1" stop-color="#9c5a32"/></linearGradient></defs><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M38 20q-7-8 0-16M60 18q7-8 0-15"/></g><path d="M8 28h84l-12 94a7 7 0 0 1-7 6H27a7 7 0 0 1-7-6Z" fill="#fff" opacity=".5"/><path d="M13 44h74l-10 74a6 6 0 0 1-6 5H29a6 6 0 0 1-6-5Z" fill="url(#g2)"/><ellipse cx="50" cy="44" rx="37" ry="7" fill="#e0a673"/><g stroke="#fff" stroke-width="3" opacity=".3"><path d="M30 60l5 56M44 62l2 56M57 62l-1 56M71 60l-5 56"/></g><ellipse cx="50" cy="28" rx="42" ry="8" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/></svg></a>
           <p class="status"><i class="dot"></i><span>Udaipur, India<span id="clock"></span></span><b id="mood"></b></p>
           <h1>Hi, I'm <span class="name">Dhruv</span>.</h1>
-          <p class="serif role">Full stack AI engineer.</p>
-          <p class="tag">I build AI that does <a href="#work">real work</a>.</p>
-          <p class="cta"><a class="btn go" href="#about">Take the ride →</a><a class="btn" href="#work">Jump to my work</a></p>
+          <p class="serif role">Full stack forward deployed engineer.</p>
+          <p class="tag">I find what slows a business down, then build the software that fixes it.</p>
+          <p class="cta"><a class="btn go" href="#problems">Bring me a problem →</a><a class="btn" href="#work">See my work</a></p>
+          <p class="knows"><a href="#proof" data-skill="0">Full stack</a> <a href="#proof" data-skill="1">AI engineering</a> <a href="#proof" data-skill="2">Automation</a> <a href="#proof" data-skill="3">Integrations</a> <a href="#proof" data-skill="4">Speed</a> <a href="#proof" data-skill="5">Security</a> <a href="#proof" data-skill="6">Business</a></p>
         </div>
       </section>
 
-      <section class="stop" id="about" data-name="About" data-say="That's me, up there.">
+      <section class="stop" id="about" data-name="Role" data-say="FDE, for short!">
         <div class="inner">
-          <h2 class="hint hand" style="letter-spacing:0">a little about me ✦</h2>
-          <p class="story">I'm <b>Dhruv Suthar</b>, a full stack AI engineer based in <b class="a">Udaipur, India</b>. I build AI-powered web apps with <b>React, Next.js, Node.js</b> and <b>TypeScript</b>: LLM features, <b>agents and automations</b> that do real work, from the UI to the <b>database and deployment</b>. Right now I'm building <b class="a">Offerloop</b>.</p>
-          <p class="find"><a class="pill" href="https://github.com/ddhruv8824" target="_blank" rel="noopener">GitHub ↗</a><a class="pill" href="https://www.linkedin.com/in/dhruv-suthar-57512b232/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="pill" href="mailto:ddhruv8824@gmail.com" data-mail="Hi Dhruv">Email</a></p>
+          <p class="hint hand">FDE, in plain words ✦</p>
+          <h2>Forward deployed <span class="serif">what?</span></h2>
+          <p class="story">I'm <b>Dhruv Suthar</b>, a <b>software development engineer</b> in Udaipur, India, who works <b class="a">next to the business</b>, not behind a ticket queue. I find what's slow, manual or risky, then build the fix <b class="a">into the software you already use</b>.</p>
+          <div class="route" data-picks="how" role="group" aria-label="How a job goes">
+            <button type="button" aria-pressed="true"><i>1</i>Listen</button><button type="button" aria-pressed="false"><i>2</i>Scope</button><button type="button" aria-pressed="false"><i>3</i>Build</button><button type="button" aria-pressed="false"><i>4</i>Plug in</button><button type="button" aria-pressed="false"><i>5</i>Secure</button><button type="button" aria-pressed="false"><i>6</i>Hand over</button>
+          </div>
+          <div class="pick how" id="how" aria-live="polite">
+            <p class="on"><b class="n">1. Listen.</b> I watch the work happen and ask the boring questions. <span class="hand">You get: the real problem on one page, in your words.</span></p>
+            <p><b class="n">2. Scope.</b> We pick the smallest fix that matters and agree what “it worked” means. <span class="hand">You get: a short plan, before any code.</span></p>
+            <p><b class="n">3. Build.</b> Screens, APIs, database, and AI only where it earns its place. <span class="hand">You get: something new to click on every week.</span></p>
+            <p><b class="n">4. Plug in.</b> I connect it to the tools your team already runs. <span class="hand">You get: no rewrite, no scary switch-over day.</span></p>
+            <p><b class="n">5. Secure.</b> I check who can see what, and lock down logins, uploads and keys. <span class="hand">You get: the risks, worst first, with the fixes.</span></p>
+            <p><b class="n">6. Hand over.</b> Tests, docs and a walkthrough. Then we check if it worked. <span class="hand">You get: a system your team can run without me.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop" id="problems" data-name="Problems" data-say="What's broken?">
+        <div class="inner">
+          <p class="hint hand">pick the one that sounds like you ✦</p>
+          <h2>What's slowing you <span class="serif">down?</span></h2>
+          <div class="chips" data-picks="fixes" role="group" aria-label="Problems">
+            <button class="chip" type="button" aria-pressed="true" data-say="On autopilot!">Copy-paste</button>
+            <button class="chip" type="button" aria-pressed="false" data-say="Tune-up time!">Slow software</button>
+            <button class="chip" type="button" aria-pressed="false" data-say="Let them chat!">Tools don't talk</button>
+            <button class="chip" type="button" aria-pressed="false" data-say="You stay boss.">AI, but safe</button>
+            <button class="chip" type="button" aria-pressed="false" data-say="Lock the doors!">Data risk</button>
+            <button class="chip" type="button" aria-pressed="false" data-say="Let's go!">Just an idea</button>
+          </div>
+          <div class="pick" id="fixes" aria-live="polite">
+            <div class="case on"><h3 class="sr">Copy-paste</h3>
+              <p class="says"><small>You say</small>“Someone spends every morning moving orders from WhatsApp to Excel.”</p>
+              <p class="hears hand"><small>I hear</small>A repeat job with clear rules, and no alarm when it breaks.</p>
+              <p class="ships"><small>I'd ship</small>An automation that runs on schedule, asks a person when unsure, and logs every step.</p>
+              <p class="foot"><span>We'd measure <b>hours saved a week</b></span><a class="btn go" href="mailto:ddhruv8824@gmail.com" data-mail="We have too much copy-paste work" data-body="Hi Dhruv,&#10;&#10;We have a job that's done by hand again and again. Here's how it goes today:&#10;&#10;&#10;Thanks!">Send me this one →</a></p></div>
+            <div class="case"><h3 class="sr">Slow software</h3>
+              <p class="says"><small>You say</small>“The dashboard takes forever to open, so everyone has stopped using it.”</p>
+              <p class="hears hand"><small>I hear</small>Too many queries, missing indexes, or everything loading at once.</p>
+              <p class="ships"><small>I'd ship</small>Measurements first, then fixes to the slowest queries and screens, one by one. No rewrite.</p>
+              <p class="foot"><span>We'd measure <b>load time, before and after</b></span><a class="btn go" href="mailto:ddhruv8824@gmail.com" data-mail="Our software is slow" data-body="Hi Dhruv,&#10;&#10;Our software is slow. This is the part that hurts most:&#10;&#10;&#10;Thanks!">Send me this one →</a></p></div>
+            <div class="case"><h3 class="sr">Tools don't talk</h3>
+              <p class="says"><small>You say</small>“Sales uses one tool, accounts uses another, and the numbers never match.”</p>
+              <p class="hears hand"><small>I hear</small>No single source of truth. Needs APIs, safe retries and an alert.</p>
+              <p class="ships"><small>I'd ship</small>A small service that keeps both in sync, and tells you the moment something fails.</p>
+              <p class="foot"><span>We'd measure <b>records that don't match</b></span><a class="btn go" href="mailto:ddhruv8824@gmail.com" data-mail="Our tools don't talk to each other" data-body="Hi Dhruv,&#10;&#10;We use tools that don't talk to each other:&#10;&#10;&#10;Thanks!">Send me this one →</a></p></div>
+            <div class="case"><h3 class="sr">AI, but safe</h3>
+              <p class="says"><small>You say</small>“We want AI, but it can't make things up in front of customers.”</p>
+              <p class="hears hand"><small>I hear</small>One narrow task, checked answers, and a person on the risky steps.</p>
+              <p class="ships"><small>I'd ship</small>One AI step inside the tool you already use, tested on your own real examples first.</p>
+              <p class="foot"><span>We'd measure <b>answers used without edits</b></span><a class="btn go" href="mailto:ddhruv8824@gmail.com" data-mail="We want AI, but safe" data-body="Hi Dhruv,&#10;&#10;We'd like to use AI for this:&#10;&#10;&#10;Thanks!">Send me this one →</a></p></div>
+            <div class="case"><h3 class="sr">Data risk</h3>
+              <p class="says"><small>You say</small>“Honestly, we don't know who can see our customer data.”</p>
+              <p class="hears hand"><small>I hear</small>Roles, keys, uploads, old packages and logs all need a look.</p>
+              <p class="ships"><small>I'd ship</small>A risk list, worst first. Then the fixes: access rules, encryption, limits, audit log.</p>
+              <p class="foot"><span>We'd measure <b>open risks left</b></span><a class="btn go" href="mailto:ddhruv8824@gmail.com" data-mail="Can you check our security?" data-body="Hi Dhruv,&#10;&#10;We'd like someone to look at the security of:&#10;&#10;&#10;Thanks!">Send me this one →</a></p></div>
+            <div class="case"><h3 class="sr">Just an idea</h3>
+              <p class="says"><small>You say</small>“We have an idea and a spreadsheet. That's it.”</p>
+              <p class="hears hand"><small>I hear</small>A first version real people can use, not a slide deck.</p>
+              <p class="ships"><small>I'd ship</small>The whole thing: screens, backend, database, logins and hosting. Small first, then it grows.</p>
+              <p class="foot"><span>We'd measure <b>people who come back</b></span><a class="btn go" href="mailto:ddhruv8824@gmail.com" data-mail="We have an idea" data-body="Hi Dhruv,&#10;&#10;Here's the idea:&#10;&#10;&#10;Thanks!">Send me this one →</a></p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop" id="try" data-name="Try it" data-say="Flip a switch!">
+        <div class="inner">
+          <p class="hint hand">a toy model. go on, flip the switches ✦</p>
+          <h2>Same software. <span class="serif">Less mess.</span></h2>
+          <div class="sim" id="sim">
+            <canvas aria-hidden="true"></canvas>
+            <span class="wait" aria-hidden="true"></span><span class="wait" aria-hidden="true"></span>
+            <div class="st in"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="19" y="5" width="42" height="70" rx="9" fill="#22252d"/><rect x="24" y="13" width="32" height="52" rx="4" fill="#dff3e6"/><g fill="#fff"><rect x="27" y="18" width="19" height="9" rx="4.500"/><rect x="27" y="42" width="23" height="9" rx="4.500"/></g><rect x="32" y="30" width="21" height="9" rx="4.500" fill="#7fd6a0"/><rect x="37" y="54" width="16" height="8" rx="4" fill="#7fd6a0"/></svg><b>Orders</b></div>
+            <div class="st gate"><em></em><svg viewBox="0 0 54 84" aria-hidden="true"><path class="s0" d="M7 80V30a20 20 0 0 1 40 0v50" fill="none" stroke="#8b93a5" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/><g class="s1"><path d="M7 80V30a20 20 0 0 1 40 0v50" fill="none" stroke="#2b8a4e" stroke-width="6" stroke-linecap="round"/><path d="m27 2 15 5v11c0 9-6 15-15 19-9-4-15-10-15-19V7Z" fill="#2b8a4e"/><path d="m20 18 5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b><span class="s0">No checks</span><span class="s1">Checked</span></b></div>
+            <div class="st typing"><svg viewBox="0 0 80 80" aria-hidden="true"><g class="a0"><path d="M14 64c-2-22 6-31 20-31s22 9 20 31Z" fill="#8a5bb5"/><circle cx="34" cy="21" r="13" fill="#a86a43"/><path d="M21 22c-3-20 27-22 27-3-8 0-14-2-18-6-1 5-4 8-9 9Z" fill="#17181c"/><path d="M59 6q6 8 0 12-6-4 0-12Z" fill="#6bb5e8"/><path d="M38 44h34l-5 21H34Z" fill="#c9ccd3"/><circle cx="53" cy="55" r="3" fill="#8c919c"/><path d="M4 65h72v8H4Z" fill="#8a5a3a"/></g><g class="a1"><path d="M36 6v9" stroke="#3a44ad" stroke-width="4"/><circle cx="36" cy="6" r="5" fill="#ff8a4c"/><rect x="8" y="14" width="56" height="38" rx="13" fill="#4f5bd8"/><rect x="15" y="22" width="42" height="21" rx="9" fill="#14172b"/><circle cx="28" cy="32" r="4.500" fill="#7be0ff"/><circle cx="45" cy="32" r="4.500" fill="#7be0ff"/><path d="M17 56h38l5 17H12Z" fill="#3a44ad"/><circle cx="63" cy="59" r="15" fill="#fff"/><circle cx="63" cy="59" r="12.500" fill="#2b8a4e"/><path d="m57 59 4.500 4.500 8-9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b><span class="a0">Typed by hand</span><span class="a1">Automated</span></b></div>
+            <div class="st old"><em></em><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="7" y="6" width="66" height="51" rx="8" fill="#d9cfb8"/><rect x="14" y="13" width="52" height="36" rx="5" fill="#1d3b34"/><g fill="none" stroke="#6fe0a5" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path class="f0" d="M21 22h20M21 31h12"/><path class="f1" d="m20 40 10-10 8 6 16-17"/></g><path d="M29 57h22v8H29Z" fill="#b9ae90"/><rect x="13" y="65" width="54" height="9" rx="3" fill="#d9cfb8"/><g class="f1"><circle cx="66" cy="12" r="14" fill="#fff"/><circle cx="66" cy="12" r="11.500" fill="#f08c2e"/><path d="m68 4-7 9h5l-2 7 7-9h-5Z" fill="#fff"/></g></svg><b><span class="f0">Old software</span><span class="f1">Tuned up</span></b></div>
+            <div class="st end"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M10 34h60v34a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6Z" fill="#d39a5f"/><path d="M6 24h68v13H6Z" fill="#e6b47b"/><path d="M34 24h12v20l-6-4-6 4Z" fill="#f8e2c2"/></svg><b>Done</b></div>
+          </div>
+          <p class="sim-say" aria-live="polite">Orders pile up behind the typing. Flip a switch.</p>
+          <div class="switches">
+            <button type="button" role="switch" aria-checked="false" data-sw="auto"><i></i><b>Automate</b><span>AI does the typing. A person checks the odd ones.</span></button>
+            <button type="button" role="switch" aria-checked="false" data-sw="fast"><i></i><b>Optimise</b><span>Tune the software you already have.</span></button>
+            <button type="button" role="switch" aria-checked="false" data-sw="safe"><i></i><b>Secure</b><span>Stop bad requests at the door.</span></button>
+          </div>
+          <p><button class="btn maths" type="button" data-open="calc">Is yours worth automating? Do the maths →</button></p>
         </div>
       </section>
 
@@ -221,37 +409,73 @@
         <div class="inner">
           <p class="hint hand">tap a project to look inside ✦</p>
           <h2>Things I've <span class="serif">built.</span></h2>
+          <div class="lens" role="group" aria-label="Explain my work for"><button type="button" data-view="biz" aria-pressed="true">For business</button><button type="button" data-view="tech" aria-pressed="false">For engineers</button></div>
           <div class="work">
-            <a class="proj" href="/offerloop" data-open="p-offerloop"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="26" fill="#16171d"/><path d="M71 48a23 23 0 1 1-8-17.500" fill="none" stroke="#fca311" stroke-width="9" stroke-linecap="round"/><path d="M69 16v19H50" fill="none" stroke="#fca311" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Offerloop</b><span>Your job switch, in one workspace</span></a>
-            <a class="proj" href="/Lagaam" data-open="p-lagaam"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="8" y="14" width="80" height="62" rx="14" fill="#d9480f"/><rect x="15" y="23" width="66" height="24" rx="5" fill="#d8ecf7"/><path d="M48 23v24" stroke="#d9480f" stroke-width="4"/><path d="M8 58h80" stroke="#ffd166" stroke-width="6"/><circle cx="21" cy="67" r="4" fill="#fff3c4"/><circle cx="75" cy="67" r="4" fill="#fff3c4"/><rect x="17" y="74" width="14" height="13" rx="4" fill="#23252c"/><rect x="65" y="74" width="14" height="13" rx="4" fill="#23252c"/></svg><b>LAGAAM</b><span>Road safety for Rajasthan's buses</span></a>
-            <a class="proj" href="/pulsora" data-open="p-pulsora"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#3b36b8"/></linearGradient></defs><circle cx="48" cy="48" r="46" fill="url(#g3)"/><path d="M14 52h15l9-24 16 42 9-18h19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pulsora</b><span>An AI marketing team you approve</span></a>
-            <a class="proj" href="/PrinceNeonArt" data-open="p-neon"><svg viewBox="0 0 96 96" aria-hidden="true"><rect y="8" width="96" height="80" rx="20" fill="#1c1526"/><path d="M48 72C6 46 26 20 48 38 70 20 90 46 48 72Z" fill="none" stroke="#ff3d9a" stroke-width="12" opacity=".3"/><path d="M48 72C6 46 26 20 48 38 70 20 90 46 48 72Z" fill="none" stroke="#ffb3d7" stroke-width="4.500"/></svg><b>Prince Neon Art</b><span>A neon sign studio in Udaipur</span></a>
+            <a class="proj" href="/offerloop" data-open="p-offerloop"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="26" fill="#16171d"/><path d="M71 48a23 23 0 1 1-8-17.500" fill="none" stroke="#fca311" stroke-width="9" stroke-linecap="round"/><path d="M69 16v19H50" fill="none" stroke="#fca311" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Offerloop</b><span class="both"><span class="b">Job hunting that runs itself and asks before it applies</span><span class="t">Next.js, Postgres, saved workflows, two AIs</span></span></a>
+            <a class="proj" href="/Lagaam" data-open="p-lagaam"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="8" y="14" width="80" height="62" rx="14" fill="#d9480f"/><rect x="15" y="23" width="66" height="24" rx="5" fill="#d8ecf7"/><path d="M48 23v24" stroke="#d9480f" stroke-width="4"/><path d="M8 58h80" stroke="#ffd166" stroke-width="6"/><circle cx="21" cy="67" r="4" fill="#fff3c4"/><circle cx="75" cy="67" r="4" fill="#fff3c4"/><rect x="17" y="74" width="14" height="13" rx="4" fill="#23252c"/><rect x="65" y="74" width="14" height="13" rx="4" fill="#23252c"/></svg><b>LAGAAM</b><span class="both"><span class="b">Turns bus-safety complaints into evidence</span><span class="t">Supabase, row-level security, audit log</span></span></a>
+            <a class="proj" href="/pulsora" data-open="p-pulsora"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#3b36b8"/></linearGradient></defs><circle cx="48" cy="48" r="46" fill="url(#g3)"/><path d="M14 52h15l9-24 16 42 9-18h19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pulsora</b><span class="both"><span class="b">Marketing drafts for teams with no time</span><span class="t">Claude, typed answers, approval queue</span></span></a>
+            <a class="proj" href="/PrinceNeonArt" data-open="p-neon"><svg viewBox="0 0 96 96" aria-hidden="true"><rect y="8" width="96" height="80" rx="20" fill="#1c1526"/><path d="M48 72C6 46 26 20 48 38 70 20 90 46 48 72Z" fill="none" stroke="#ff3d9a" stroke-width="12" opacity=".3"/><path d="M48 72C6 46 26 20 48 38 70 20 90 46 48 72Z" fill="none" stroke="#ffb3d7" stroke-width="4.500"/></svg><b>Prince Neon Art</b><span class="both"><span class="b">Turns website visits into ready WhatsApp orders</span><span class="t">Plain HTML, CSS and JS. No server</span></span></a>
           </div>
         </div>
       </section>
 
-      <section class="stop" id="tools" data-name="Tools" data-say="My toolbox.">
-        <div class="inner">
-          <h2>Things I build <span class="serif">with.</span></h2>
-          <ul class="tools hand">
-            <li><i style="--c:#0b7285">Re</i>React for the UI</li><li><i style="--c:#16171d">N</i>Next.js for full apps</li><li><i style="--c:#2b63b8">TS</i>TypeScript, end to end</li>
-            <li><i style="--c:#2b7a3d">Js</i>Node.js on the server</li><li><i style="--c:#b8450f">AI</i>LLM features</li><li><i style="--c:#7a35b8">Ag</i>agents that ask first</li>
-            <li><i style="--c:#a61e5b">Au</i>daily automations</li><li><i style="--c:#36507a">DB</i>databases</li><li><i style="--c:#4a4e5a">↑</i>and deployment</li>
-          </ul>
+      <section class="stop" id="proof" data-name="Proof" data-say="Take the bill!">
+        <div class="inner proofs">
+          <div>
+            <p class="hint hand">pick a skill, get the receipt ✦</p>
+            <h2>Don't take my <span class="serif">word for it.</span></h2>
+            <div class="chips" data-picks="bills" role="group" aria-label="Skills">
+              <button class="chip" type="button" aria-pressed="true">Full stack</button><button class="chip" type="button" aria-pressed="false">AI engineering</button><button class="chip" type="button" aria-pressed="false">Automation</button><button class="chip" type="button" aria-pressed="false">Integrations</button><button class="chip" type="button" aria-pressed="false">Speed</button><button class="chip" type="button" aria-pressed="false">Security</button><button class="chip" type="button" aria-pressed="false">Business</button>
+            </div>
+          </div>
+          <div class="bill"><div class="paper">
+            <p class="shop">DHRUV'S WORKSHOP<br>Udaipur, India</p>
+            <div class="pick" id="bills" aria-live="polite">
+              <div class="on"><h3>Full stack</h3><ul>
+                <li><a href="/offerloop" data-open="p-offerloop">Offerloop</a> Accounts, a 25-table database, background jobs and one Docker image.</li>
+                <li><a href="/Lagaam" data-open="p-lagaam">LAGAAM</a> Public site, moderator dashboard and uploads, in two languages.</li></ul>
+                <p class="with">React, Next.js, TypeScript, Node.js, Python, FastAPI, Postgres, MongoDB</p></div>
+              <div><h3>AI engineering</h3><ul>
+                <li><a href="/offerloop" data-open="p-offerloop">Offerloop</a> One AI drafts, a second reviews, then plain code checks the claims.</li>
+                <li><a href="https://github.com/ddhruv8824/REDLINE" target="_blank" rel="noopener">Redline</a> A LangGraph flow that asks you when the facts are missing.</li></ul>
+                <p class="with">Claude, OpenAI, Gemini, LangChain, LangGraph, structured outputs</p></div>
+              <div><h3>Automation</h3><ul>
+                <li><a href="/offerloop" data-open="p-offerloop">Offerloop</a> Daily workflows that wait for your yes, and pick up where they stopped after a restart.</li>
+                <li><a href="/pulsora" data-open="p-pulsora">Pulsora</a> Six agents, one approval queue.</li></ul>
+                <p class="with">Schedulers, agents, approval steps, Playwright</p></div>
+              <div><h3>Integrations</h3><ul>
+                <li><a href="/offerloop" data-open="p-offerloop">Offerloop</a> Gmail, Google sign-in, Signal and 30+ career pages.</li>
+                <li><a href="/PrinceNeonArt" data-open="p-neon">Prince Neon Art</a> Website orders land in the WhatsApp the studio already uses.</li></ul>
+                <p class="with">REST APIs, OAuth, Supabase, streaming</p></div>
+              <div><h3>Speed</h3><ul>
+                <li><a href="/offerloop" data-open="p-offerloop">Offerloop</a> Every database index reviewed. Whole-document saves became small row updates.</li>
+                <li><a href="/Lagaam" data-open="p-lagaam">LAGAAM</a> Big videos go straight to storage, not through the server.</li></ul>
+                <p class="with">SQL indexes, query limits, caching, signed uploads</p></div>
+              <div><h3>Security</h3><ul>
+                <li><a href="/Lagaam" data-open="p-lagaam">LAGAAM</a> Row-level security on every table, rate limits, and a log nobody can edit.</li>
+                <li><a href="/offerloop" data-open="p-offerloop">Offerloop</a> Stored keys encrypted. Approval links expire in 24 hours.</li></ul>
+                <p class="with">Access roles, input checks, AES-256, audit logs</p></div>
+              <div><h3>Business</h3><ul>
+                <li><a href="https://github.com/ddhruv8824/Direct-restaurant-ordering-MVP" target="_blank" rel="noopener">DirectDish</a> Prototype with the pricing, costs and risks worked out, not just the screens.</li>
+                <li><a href="/PrinceNeonArt" data-open="p-neon">Prince Neon Art</a> Built around one goal: an order that's ready to send.</li></ul>
+                <p class="with">Good questions, simple maths, and sometimes “you don't need this”</p></div>
+            </div>
+            <p class="shop end">Thank you, visit again</p>
+          </div></div>
         </div>
       </section>
 
-      <section class="stop" id="contact" data-name="Say hi" data-say="Let's build something!">
+      <section class="stop" id="contact" data-name="Say hi" data-say="Where to next?">
         <div class="inner">
-          <h2>Let's build <span class="serif">something.</span></h2>
+          <h2>Let's fix <span class="serif">something.</span></h2>
           <div class="hire">
-            <a href="mailto:ddhruv8824@gmail.com" data-mail="A role for you"><b>Hire me</b><span>Full stack and AI engineering roles.</span></a>
-            <a href="mailto:ddhruv8824@gmail.com" data-mail="A web app project"><b>A web app</b><span>From the UI to the database and deployment.</span></a>
-            <a href="mailto:ddhruv8824@gmail.com" data-mail="AI agents and automation"><b>Agents &amp; automation</b><span>Repeat work, done with your approval.</span></a>
-            <a href="mailto:ddhruv8824@gmail.com" data-mail="Adding AI to a product"><b>AI in your product</b><span>LLM features in an app you already have.</span></a>
-            <a class="last" href="mailto:ddhruv8824@gmail.com" data-mail="An interesting idea"><b>Something else?</b><span>I'm open to interesting projects.</span></a>
+            <a href="mailto:ddhruv8824@gmail.com" data-mail="A role for you"><b>Hire me</b><span>Forward deployed, full stack or AI roles.</span></a>
+            <a href="mailto:ddhruv8824@gmail.com" data-mail="Something to automate"><b>Automate it</b><span>Repeat work that runs itself, with your OK.</span></a>
+            <a href="mailto:ddhruv8824@gmail.com" data-mail="Our software needs a tune-up"><b>Speed it up</b><span>Faster, better connected software. No rewrite.</span></a>
+            <a href="mailto:ddhruv8824@gmail.com" data-mail="A security check"><b>Lock it down</b><span>A security check, and then the fixes.</span></a>
+            <a class="last" href="mailto:ddhruv8824@gmail.com" data-mail="Something to build"><b>Build it</b><span>From a rough idea to a live product.</span></a>
           </div>
-          <p class="after">Or write to <a href="mailto:ddhruv8824@gmail.com">ddhruv8824@gmail.com</a><br>© 2026 Dhruv Suthar · this site is <a href="https://github.com/ddhruv8824/portfolio" target="_blank" rel="noopener">open source</a></p>
+          <p class="after"><a href="mailto:ddhruv8824@gmail.com">ddhruv8824@gmail.com</a> · <a href="https://github.com/ddhruv8824" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/dhruv-suthar-57512b232/" target="_blank" rel="noopener">LinkedIn</a><br>© 2026 Dhruv Suthar · this site is <a href="https://github.com/ddhruv8824/portfolio" target="_blank" rel="noopener">open source</a></p>
         </div>
       </section>
 
@@ -283,21 +507,53 @@
   </main>
 
   <dialog id="p-offerloop" aria-labelledby="t1"><button class="x" aria-label="Close">✕</button><h3 id="t1">Offerloop <small>building</small></h3>
-    <p>Your job switch, on autopilot, with you in charge. Offerloop finds roles that fit you every morning, asks before it does anything, applies for you and keeps your tracker, resume and interview prep in one place.</p>
-    <ul><li>Scores live roles from 30+ career pages against your profile</li><li>Daily automations that wait for your approval before applying</li><li>Tailors your resume to each job, with a second AI reviewing the edits</li><li>Tracker synced with Gmail, plus DSA prep for the companies you interview with</li></ul>
+    <dl class="b"><dt>Problem</dt><dd>Switching jobs is a second job: search, check the pay, tailor the resume, track replies, repeat.</dd>
+      <dt>Fix</dt><dd>A workspace that does the repeat work every morning, then stops and asks before it applies.</dd>
+      <dt>Why it works</dt><dd>You keep the decisions. It never applies without your yes, and every resume edit is yours to accept.</dd></dl>
+    <dl class="t"><dt>Stack</dt><dd>Next.js, React, TypeScript, Postgres with Prisma, Docker. 25 tables, 200+ tests.</dd>
+      <dt>Automation</dt><dd>A scheduler that saves every step, so a restart carries on where it stopped.</dd>
+      <dt>AI</dt><dd>One model drafts, a second reviews, then plain code checks each claim against your real profile.</dd>
+      <dt>Plugs into</dt><dd>Gmail (read-only), Google sign-in, Signal, 30+ career pages and an agent on your own PC.</dd>
+      <dt>Security</dt><dd>Stored keys encrypted with AES-256-GCM. Approval links are hashed and expire in 24 hours.</dd>
+      <dt>Speed</dt><dd>Every index reviewed, and whole-document saves replaced with small row updates.</dd></dl>
     <p class="cta"><a class="btn go" href="/offerloop">Open Offerloop</a><a class="btn" href="mailto:ddhruv8824@gmail.com" data-mail="Offerloop invite request" data-body="Hi Dhruv,&#10;&#10;I'd like to join Offerloop. Please add me and send an invite to this email address.&#10;&#10;Thanks!">Request invite</a><a class="btn" href="https://github.com/ddhruv8824/offerloop" target="_blank" rel="noopener">Source</a></p></dialog>
   <dialog id="p-lagaam" aria-labelledby="t2"><button class="x" aria-label="Close">✕</button><h3 id="t2">LAGAAM <small>live demo</small></h3>
-    <p>Belagaam driving par lagaam. A citizen road-safety platform for Rajasthan: people report dangerous bus driving with photo or video evidence, moderators review every report, and buses with repeated, evidence-backed concerns are flagged for escalation to transport authorities.</p>
-    <ul><li>Quick 4-step report form built for phones, in Hindi and English</li><li>Searchable bus registry that only shows reviewed reports, never raw allegations</li><li>Accident tracker that groups news sources, plus road-safety statistics</li><li>Moderation dashboard with duplicate merging, audit log and complaint drafting</li></ul>
-    <p class="cta"><a class="btn go" href="/Lagaam">Open demo</a><a class="btn" href="https://github.com/ddhruv8824/Lagaam" target="_blank" rel="noopener">Source</a></p><p>Demo data is fictional and clearly labelled.</p></dialog>
+    <dl class="b"><dt>Problem</dt><dd>Dangerous bus driving in Rajasthan is easy to see, and hard to report in a way anyone can act on.</dd>
+      <dt>Fix</dt><dd>A 4-step report form in Hindi and English. People review every report before anything goes public.</dd>
+      <dt>Why it works</dt><dd>Repeated, backed-up reports become a complaint ready for the transport office, with a person approving each step.</dd></dl>
+    <dl class="t"><dt>Stack</dt><dd>Next.js, TypeScript, Supabase Postgres, Zod. The same rules run on demo and live data.</dd>
+      <dt>Security</dt><dd>Row-level security on every table, role checks on every action, rate limits and signed sessions.</dd>
+      <dt>Uploads</dt><dd>Straight to private storage through signed links, then checked by content, not by file name.</dd>
+      <dt>Privacy</dt><dd>Reporter details stay on the server. IP addresses are kept only as salted hashes.</dd>
+      <dt>Audit</dt><dd>Moderator actions are logged, and the database itself blocks edits to the log.</dd></dl>
+    <p>Demo data is fictional and clearly labelled.</p>
+    <p class="cta"><a class="btn go" href="/Lagaam">Open demo</a><a class="btn" href="https://github.com/ddhruv8824/Lagaam" target="_blank" rel="noopener">Source</a></p></dialog>
   <dialog id="p-pulsora" aria-labelledby="t3"><button class="x" aria-label="Close">✕</button><h3 id="t3">Pulsora <small>private preview</small></h3>
-    <p>An AI Chief Marketing Officer. It reads your website, writes the plan and drafts your marketing for each channel. You approve, then post.</p>
-    <ul><li>Five strategy documents, written before a single post</li><li>Six agents: blog, X, LinkedIn, Reddit, Hacker News and AI search</li><li>Website audit with 14 SEO and AI-search checks</li><li>One approval queue; nothing is published for you</li></ul>
+    <dl class="b"><dt>Problem</dt><dd>Small teams know they should be doing marketing. Nobody has the time.</dd>
+      <dt>Fix</dt><dd>An AI marketing team. It reads your website, writes the plan, then drafts posts for each channel.</dd>
+      <dt>Why it works</dt><dd>Everything waits in one approval queue. Nothing is published for you.</dd></dl>
+    <dl class="t"><dt>Stack</dt><dd>Next.js, React, TypeScript, Claude, Zod.</dd>
+      <dt>AI</dt><dd>Answers have to match a typed schema before the app will use them.</dd>
+      <dt>Agents</dt><dd>Six agents (blog, X, LinkedIn, Reddit, Hacker News, AI search) share five strategy documents.</dd>
+      <dt>Audit</dt><dd>14 SEO and AI-search checks on your website.</dd></dl>
     <p class="cta"><a class="btn go" href="/pulsora">Open Pulsora</a><a class="btn" href="https://github.com/ddhruv8824/Pulsora" target="_blank" rel="noopener">Source</a></p></dialog>
   <dialog id="p-neon" aria-labelledby="t4"><button class="x" aria-label="Close">✕</button><h3 id="t4">Prince Neon Art <small>live</small></h3>
-    <p>Website for a neon sign studio in Udaipur that makes custom neon for destination weddings, events, cafés and shops.</p>
-    <ul><li>"See your name in neon" live preview</li><li>Photo gallery of the studio's work</li><li>Order flow with quotes over WhatsApp</li></ul>
+    <dl class="b"><dt>Problem</dt><dd>A neon sign studio in Udaipur takes orders on WhatsApp, and a blank chat is a slow way to start one.</dd>
+      <dt>Fix</dt><dd>See your name in neon, pick a size and colour, check your PIN code, and send an order that's already written.</dd>
+      <dt>Why it works</dt><dd>The first message has the details needed for a quote, in the app the studio already uses.</dd></dl>
+    <dl class="t"><dt>Stack</dt><dd>Plain HTML, CSS and JavaScript. No framework, and no server to look after.</dd>
+      <dt>Integration</dt><dd>The form writes the WhatsApp message, so there's no new inbox to check.</dd>
+      <dt>Details</dt><dd>Live neon preview, delivery check by PIN code, and choices saved on the visitor's own device.</dd></dl>
     <p class="cta"><a class="btn go" href="/PrinceNeonArt">Open website</a></p></dialog>
+  <dialog id="calc" aria-labelledby="t6"><button class="x" aria-label="Close">✕</button><h3 id="t6">Is it worth <small>automating?</small></h3>
+    <p>Think of one job your team repeats. Nothing you enter leaves this page.</p>
+    <div class="calc">
+      <label>Times a week <output id="c-no"></output><input id="c-n" type="range" min="1" max="200" value="25"></label>
+      <label>Minutes each time <output id="c-mo"></output><input id="c-m" type="range" min="1" max="120" value="12"></label>
+      <div class="cost"><label for="c-c" style="flex:1">Cost of one hour</label><select id="c-cur" aria-label="Currency"><option>₹</option><option>$</option><option>€</option><option>£</option></select><input id="c-c" type="number" inputmode="numeric" min="0" max="100000" value="300"></div>
+    </div>
+    <div class="sum" aria-live="polite"><b id="c-h"></b><p id="c-s"></p><p id="c-v"></p></div>
+    <p class="cta"><a class="btn go" id="c-send" href="mailto:ddhruv8824@gmail.com" data-mail="Is this worth automating?">Send me these numbers →</a></p></dialog>
   <dialog id="mail" aria-labelledby="t5"><button class="x" aria-label="Close">✕</button><h3 id="t5">Email Dhruv</h3><p>ddhruv8824@gmail.com</p>
     <p class="cta"><a class="btn go" id="m-gmail" target="_blank" rel="noopener">Gmail</a><a class="btn" id="m-app">Mail app</a><button class="btn" id="m-copy" type="button">Copy address</button></p></dialog>
 
@@ -345,8 +601,47 @@
       (navigator.clipboard ? navigator.clipboard.writeText(MAIL) : Promise.reject()).then(function () { b.textContent = 'Copied ✓'; }, function () { b.textContent = MAIL; });
     });
 
+    // Pickers: a row of buttons with one panel each
+    $$('[data-picks]').forEach(function (row) {
+      var btns = [].slice.call(row.children), panels = [].slice.call($('#' + row.dataset.picks).children);
+      btns.forEach(function (b, i) {
+        b.addEventListener('click', function () {
+          btns.forEach(function (x, k) { x.setAttribute('aria-pressed', k === i); panels[k].classList.toggle('on', k === i); });
+          if (b.dataset.say) talk(b.dataset.say, true);
+        });
+      });
+    });
+    $$('[data-skill]').forEach(function (a) { a.addEventListener('click', function () { $$('[data-picks="bills"] button')[a.dataset.skill].click(); }); });
+
+    // The same work, explained for business or for engineers
+    $$('dl.b').forEach(function (d) { d.before($('.lens').cloneNode(true)); });
+    $$('[data-view]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var tech = b.dataset.view === 'tech';
+        root.classList.toggle('tech-view', tech);
+        $$('[data-view]').forEach(function (x) { x.setAttribute('aria-pressed', (x.dataset.view === 'tech') === tech); });
+        talk(tech ? 'Show the code!' : 'Plain words!', true);
+      });
+    });
+
+    // Is it worth automating? Based on 48 working weeks of 40 hours
+    function sums() {
+      var n = +$('#c-n').value, m = +$('#c-m').value, cur = $('#c-cur').value, h = n * m * 48 / 60;
+      var money = cur + Math.round(h * Math.max(0, +$('#c-c').value || 0)).toLocaleString(cur === '₹' ? 'en-IN' : 'en-US');
+      var days = Math.max(1, Math.round(h / 8)), size = h >= 60 ? 'about ' + Math.round(h / 40) + ' working weeks' : 'about ' + days + ' working day' + (days > 1 ? 's' : '');
+      $('#c-no').textContent = n; $('#c-mo').textContent = m;
+      $('#c-h').textContent = Math.round(h).toLocaleString('en-US') + ' hours a year';
+      $('#c-s').textContent = "That's " + size + ', or ' + money + ' a year.';
+      $('#c-v').textContent = h < 25 ? "Honest answer: don't build anything. A checklist or a template will do."
+        : h < 120 ? 'Worth a small script, not a project.'
+        : h < 480 ? 'Worth a proper look. A focused automation could pay for itself.'
+        : "That's " + (h < 1920 ? Math.round(h / 19.2) + '% of a full-time job' : 'like ' + Math.round(h / 192) / 10 + ' full-time jobs') + ". Let's talk.";
+      $('#c-send').dataset.body = 'Hi Dhruv,\n\nWe repeat one job ' + n + ' times a week, about ' + m + " minutes each time. That's around " + Math.round(h) + ' hours a year (' + money + ').\n\nThe job is: \n\nThanks!';
+    }
+    $('#calc').addEventListener('input', sums); sums();
+
     // The ride: scrolling moves the road, and each stop slides through
-    var track = $('.track'), stage = $('.stage'), stops = $$('.stop'), auto = $('.auto'), wheels = $$('.wheel'), say = $('.say'), cv = $('canvas'), ctx = cv.getContext('2d'), sky = $('.udaipur'), nav = $('.stops');
+    var track = $('.track'), stage = $('.stage'), stops = $$('.stop'), auto = $('.auto'), wheels = $$('.wheel'), say = $('.say'), cv = $('.drive canvas'), ctx = cv.getContext('2d'), sky = $('.udaipur'), nav = $('.stops');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)');
     var W, H, L, on = false, cur = 0, now = -1, raf = 0, sayTimer = 0;
     var stones = stops.map(function (s, i) {
@@ -360,8 +655,10 @@
 
     function roadY(x) {
       var ramp = Math.min(1, Math.max(0, (x - W * .45) / 500));
-      return H * .895 - ramp * H * .028 * (Math.sin(x / 290) + .55 * Math.sin(x / 163 + 1) + .6);
+      return H * .895 - ramp * H * (low() ? .016 : .028) * (Math.sin(x / 290) + .55 * Math.sin(x / 163 + 1) + .6);
     }
+    // Phones and short laptops: flatter road, less room above it
+    function low() { return W < 861 || H < 760; }
     function speed() { return W < 861 ? .9 : 1.25; }
     function autoX() { return W < 861 ? 12 : W * .1; }
 
@@ -373,6 +670,7 @@
       // Pin only if every stop fits its space; otherwise fall back to a normal page
       on = stops.every(function (s) { return s.firstElementChild.offsetHeight <= s.clientHeight - parseFloat(getComputedStyle(s).paddingTop) + 2; });
       root.classList.toggle('ride', on);
+      simSize();
       if (!on) { track.style.height = ''; return; }
       L = H * 1.2;
       track.style.height = (stops.length - 1) * L + H + 'px';
@@ -407,7 +705,9 @@
       var yl = roadY(l), yr = roadY(r), ang = Math.atan2(yr - yl, r - l), mid = (yl + yr) / 2;
       auto.style.transform = 'translate3d(' + ax + 'px,' + (mid - h) + 'px,0) rotate(' + ang + 'rad)';
       wheels.forEach(function (g) { g.style.transform = 'rotate(' + x0 / (w * .091) + 'rad)'; });
-      say.style.transform = 'translate3d(' + (W < 861 ? ax + w + 6 : ax + w * .42) + 'px,' + (W < 861 ? mid - h : mid - h - 26) + 'px,0)';
+      // Speech bubble: above the rickshaw, or beside it when there's little height
+      var beside = low();
+      say.style.transform = 'translate3d(' + (beside ? ax + w + 6 : ax + w * .42) + 'px,' + (beside ? mid - h + 8 : mid - h - 26) + 'px,0)';
       stones.forEach(function (e, k) {
         var wx = k * L * speed() + ax + w + W * (W < 861 ? .42 : .13), sx = wx - x0;
         e.style.visibility = sx > -60 && sx < W + 60 ? 'visible' : 'hidden';
@@ -421,6 +721,7 @@
       }
     }
     function talk(s, back) {
+      if (!on) return;
       clearTimeout(sayTimer); say.textContent = s;
       if (back) sayTimer = setTimeout(function () { say.textContent = stops[now].dataset.say; }, 1600);
     }
@@ -477,6 +778,88 @@
           o.connect(g).connect(ac.destination); o.start(s); o.stop(s + .16);
         });
       } catch (e) {}
+    });
+
+    // The toy model: orders queue for a person, then for the old software. Made-up numbers, real lesson.
+    var sim = $('#sim'), sc = $('#sim canvas'), sg = sc.getContext('2d'), sws = $$('[data-sw]'), st = $$('#sim .st'), waits = $$('.wait'), counts = $$('#sim em');
+    var SW = 0, SH = 0, R, tall, base, P, half, q1, q2, out, lost, a, b, made, got, kept, due, simAt = 0, simRaf = 0, simOn = false;
+    var SAY = ['Orders pile up behind the typing. Flip a switch.', 'Typing is gone. Now the old software is the slow part.', "The software is quick, but it's still waiting for the typing.",
+      'Orders fly through. So do the red ones, and nobody checked them.', 'Bad requests stop at the door. Real orders are still stuck.', 'Automated and safe. The old software is still the slow part.',
+      'Quick and safe, but someone is still typing all day.', "Same software, no rewrite: fast, hands-off and safe. That's the job."];
+    function mode() { return sws.reduce(function (m, s, i) { return m + (s.getAttribute('aria-checked') === 'true' ? 1 << i : 0); }, 0); }
+    function toward(o, x, y, dt) { var v = SW * .34 * dt, d = x - o.x; o.x += Math.max(-v, Math.min(v, d)); o.y += (y - o.y) * Math.min(1, dt * 12); return Math.abs(d) <= v; }
+    function room(i) { return Math.max(tall, Math.floor((P[i] - half[i] - P[i - 1] - half[i - 1] - 8) / (R * 2 + 2)) * tall); }
+    function queue(q, i, dt) { q.forEach(function (o, k) { o.ok = toward(o, P[i] - half[i] - R - 2 - Math.floor(k / tall) * (R * 2 + 2), base - k % tall * (R * 2 + 2), dt); }); }
+    function drop(o) { o.f = 1; lost.push(o); }
+    function step(dt) {
+      var m = mode(), was;
+      if ((due -= dt) <= 0) { due = .28; if (q1.length < room(2)) q1.push({ x: P[0], y: base, s: 0, bad: ++made % 6 === 4 }); }
+      was = q1.map(function (o) { return o.x; });
+      queue(q1, 2, dt);
+      q1 = q1.filter(function (o, k) { if (m < 4 || !o.bad || was[k] >= P[1] || o.x < P[1]) return true; drop(o); kept++; });
+      if (!a && q1[0] && q1[0].ok) { a = q1.shift(); a.t = 0; }
+      if (a) { toward(a, P[2], base, dt); a.t += dt; if (a.t > (m & 1 ? .1 : 1.4) && q2.length < room(3)) { a.s = 1; q2.push(a); a = null; } }
+      queue(q2, 3, dt);
+      if (!b && q2[0] && q2[0].ok) { b = q2.shift(); b.t = 0; }
+      if (b) {
+        toward(b, P[3], base, dt); b.t += dt;
+        if (b.t > (m & 2 ? .1 : .95)) {
+          b.s = 2; out.push(b);
+          if (b.bad) { got++; if (simRaf) { st[3].classList.remove('hit'); void st[3].offsetWidth; st[3].classList.add('hit'); } }
+          b = null;
+        }
+      }
+      out = out.filter(function (o) { return !toward(o, P[4], base, dt); });
+      lost = lost.filter(function (o) { o.y += SH * .45 * dt; o.x -= SW * .04 * dt; return (o.f -= dt * 1.3) > 0; });
+    }
+    function put(e, t) { if (e.textContent !== t) e.textContent = t; }
+    function draw() {
+      sg.clearRect(0, 0, SW, SH);
+      lost.concat(q1, q2, out, a || [], b || []).forEach(function (o) {
+        sg.globalAlpha = o.f || 1; sg.fillStyle = o.bad ? '#e5304a' : ['#2fa862', '#4f7df0', '#f08c2e'][o.s]; sg.beginPath();
+        if (o.bad) { sg.moveTo(o.x, o.y - R * 1.3); sg.lineTo(o.x + R * 1.3, o.y); sg.lineTo(o.x, o.y + R * 1.3); sg.lineTo(o.x - R * 1.3, o.y); }
+        else if (o.s === 1) sg.rect(o.x - R * .9, o.y - R * .9, R * 1.8, R * 1.8);
+        else sg.arc(o.x, o.y, R, 0, 7);
+        sg.fill();
+      });
+      [q1, q2].forEach(function (q, i) {
+        put(waits[i], q.length > 5 ? q.length + ' waiting' : '');
+        waits[i].style.left = P[i + 2] - half[i + 2] - Math.ceil(q.length / tall) * (R + 1) + 'px';
+      });
+      put(counts[0], kept ? kept + ' blocked' : ''); put(counts[1], got ? got + ' got in' : '');
+    }
+    function simSize() {
+      var w = sim.clientWidth, r = Math.min(2, window.devicePixelRatio || 1);
+      if (w === SW && sim.clientHeight === SH) return;
+      SW = w; SH = sim.clientHeight; sc.width = SW * r; sc.height = SH * r; sg.setTransform(r, 0, 0, r, 0, 0);
+      R = SW < 500 ? 4.5 : 6.5; tall = SW < 500 ? 4 : 3; base = parseFloat(getComputedStyle(sim).getPropertyValue('--line')) - R;
+      P = st.map(function (e) { return e.offsetLeft; }); half = st.map(function (e) { return e.offsetWidth / 2; });
+      waits.forEach(function (e) { e.style.top = base - (tall - 1) * (R * 2 + 2) - R - 21 + 'px'; });
+      q1 = []; q2 = []; out = []; lost = []; a = b = null; made = got = kept = due = 0;
+      settle();
+    }
+    // Skip ahead to where the queue settles, without the animation
+    function settle() { for (var i = 0; i < 500; i++) step(.05); draw(); }
+    function play(t) {
+      simRaf = 0;
+      if (!simOn || document.hidden) return;
+      simRaf = requestAnimationFrame(play);
+      // Small steps, so a slow computer still sees it at full speed
+      for (var d = Math.max(0, Math.min(.4, (t - simAt) / 1000)); d > 0; d -= .05) step(Math.min(d, .05));
+      simAt = t; draw();
+    }
+    function simWake() { if (simOn && !simRaf && !still.matches) { simAt = performance.now(); simRaf = requestAnimationFrame(play); } }
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { simOn = e[e.length - 1].isIntersecting; simWake(); }, { threshold: .4 }).observe(sim);
+    document.addEventListener('visibilitychange', simWake);
+    sws.forEach(function (s, i) {
+      s.addEventListener('click', function () {
+        var on = s.getAttribute('aria-checked') !== 'true', bad = function (o) { if (!o.bad) return true; drop(o); }, m;
+        s.setAttribute('aria-checked', on); sim.classList.toggle('is-' + s.dataset.sw, on); m = mode();
+        if (i === 2) { got = kept = 0; if (on) { q1 = q1.filter(bad); q2 = q2.filter(bad); if (a && a.bad) { drop(a); a = null; } if (b && b.bad) { drop(b); b = null; } } }
+        $('.sim-say').textContent = SAY[m];
+        talk(m === 7 ? 'Full speed! 🛺' : on ? ['No more typing!', 'Zoom!', 'Locked!'][i] : 'Arre, why?', true);
+        if (still.matches) settle(); else draw();
+      });
     });
 
     function start() {
