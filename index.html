@@ -110,7 +110,8 @@
     .deck.a { right: calc(50% + 27.4vw); } .deck.b { left: calc(50% + 27.4vw); --led: var(--b); --lv: var(--lb); }
     .deck svg { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
     .deck .ticks { fill: none; stroke: var(--ink); stroke-width: 9; stroke-dasharray: .16 .84; opacity: .55; }
-    .deck text { font: 600 19px "Hubot Sans", Arial, sans-serif; fill: var(--ink); letter-spacing: .01em; }
+    /* Spaced so the words close the ring by themselves; some browsers ignore textLength on a curve */
+    .deck text { font: 600 19px "Hubot Sans", Arial, sans-serif; fill: var(--ink); letter-spacing: .09em; } .deck.b text { letter-spacing: .121em; }
     .deck .mark { stroke: var(--led); stroke-width: 7; stroke-linecap: round; }
     .deck b { position: absolute; inset: 33%; display: grid; place-items: center; border-radius: 50%; background: var(--screen); color: #f2f2f0; font-size: calc(var(--dk) * .049); font-weight: 600; font-stretch: 110%; letter-spacing: -.03em; }
     .deck b::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid var(--led); opacity: calc(var(--lv) * (.85 + .15 * var(--k, 0))); box-shadow: 0 0 calc(6px + 26px * var(--k, 0)) var(--led); }
@@ -197,7 +198,7 @@
     .proj { position: relative; display: block; }
     .cover { position: relative; display: block; width: 84%; margin-bottom: 16px; }
     .cover svg { position: relative; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 16px 24px -16px rgba(20,20,20,.7); }
-    .cover i { position: absolute; inset: 3%; translate: 17% 0; border-radius: 50%; background: radial-gradient(var(--bg) 3%, var(--lab) 3.6% 17%, transparent 17.6%), conic-gradient(from 20deg, transparent, rgba(255,255,255,.2) 8%, transparent 17% 50%, rgba(255,255,255,.2) 58%, transparent 67%), repeating-radial-gradient(var(--wax) 0 2px, var(--groove) 2.500px 3px); transition: translate .35s cubic-bezier(.2,.8,.2,1); }
+    .cover i { position: absolute; inset: 3%; translate: 17% 0; border-radius: 50%; background: radial-gradient(var(--bg) 3%, var(--lab) 3.6% 17%, transparent 17.6%), conic-gradient(from 20deg, transparent, rgba(255,255,255,.2) 8%, transparent 17% 50%, rgba(255,255,255,.2) 58%, transparent 67%), repeating-radial-gradient(var(--wax) 0 2px, var(--groove) 2.5px 3px); transition: translate .35s cubic-bezier(.2,.8,.2,1); }
     .dark .cover svg { box-shadow: 0 0 0 1px var(--line); }
     .proj:hover .cover i { translate: 32% 0; animation: spin 1.8s linear infinite; } @keyframes spin { to { rotate: 1turn; } }
     .proj b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -.035em; }
@@ -294,10 +295,11 @@
       .top { padding: 9px 14px; gap: 5px; } .logo { font-size: 18px; } .play { padding: 0 12px; gap: 9px; }
       h1, .role { font-size: min(9.1vw, 58px); line-height: 1.04; } h2 { font-size: min(6.9vw, 48px); letter-spacing: -.05em; word-spacing: .06em; } .w { font-stretch: 108%; } .hint { font-size: 13px; margin-bottom: 3px; }
       /* The decks move to the top, with the crossfader between them */
-      .deck, .hero { --dk: min(37vw, 19.4vh); } .stop.hero { padding-top: 58px; } .hero .inner { max-width: none; padding-top: calc(var(--dk) + 9px); pointer-events: none; } .hero .inner > * { pointer-events: auto; }
-      .deck { top: 61px; } .deck.a { left: calc(var(--dk) * -.17); right: auto; } .deck.b { right: calc(var(--dk) * -.17); left: auto; } .deck b { inset: 29%; font-size: calc(var(--dk) * .068); } .deck b::before { inset: -5px; border-width: 2.5px; } .deck text { font-size: 25px; } .deck .mark { stroke-width: 10; }
-      .fader { position: absolute; top: calc(var(--dk) / 2 - 26px); left: 50%; translate: -50% 0; width: calc(100vw - var(--dk) * 1.66 - 26px); display: block; margin: 0; } .fader span { display: none; } .now { position: absolute; top: calc(var(--dk) / 2 + 19px); left: 50%; translate: -50% 0; width: calc(100vw - var(--dk) * 1.5); margin: 0; font-size: 12px; line-height: 1.45; } .now a { display: block; } .now i { display: none; } .now b { display: table; margin: 0 auto; border-width: 1px; } .sides { max-width: 620px; margin-top: 8px; font-size: 16px; line-height: 1.36; } .cta { margin-top: 12px; } .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
-      .knows { margin-top: 11px; gap: 0 9px; font-size: 12.5px; letter-spacing: -.015em; } .knows a { padding: 1px 0; } .knows a::before { margin-right: 4px; width: 6px; height: 6px; }
+      .deck, .hero { --dk: min(37vw, 19.4vh); } .stop.hero { padding-top: 58px; } .hero .inner { display: flex; flex-direction: column; max-width: none; padding-top: calc(var(--dk) + 9px); pointer-events: none; } .hero .inner > * { pointer-events: auto; }
+      .ride .hero .inner { min-height: 100%; } .hero h1 { margin-top: auto; } .hero .knows { margin-bottom: auto; }
+      .deck { top: 61px; } .deck.a { left: calc(var(--dk) * -.17); right: auto; } .deck.b { right: calc(var(--dk) * -.17); left: auto; } .deck b { inset: 29%; font-size: calc(var(--dk) * .068); } .deck b::before { inset: -5px; border-width: 2.5px; } .deck text { font-size: 22px; letter-spacing: .016em; } .deck.b text { letter-spacing: .044em; } .deck .mark { stroke-width: 10; }
+      .fader { position: absolute; top: calc(var(--dk) / 2 - 26px); left: 50%; translate: -50% 0; width: calc(100vw - var(--dk) * 1.66 - 26px); display: block; margin: 0; } .fader span { display: none; } .now { position: absolute; top: calc(var(--dk) / 2 + 19px); left: 50%; translate: -50% 0; width: calc(100vw - var(--dk) * 1.5); margin: 0; font-size: 12px; line-height: 1.45; } .now a { display: block; } .now i { display: none; } .now b { display: table; margin: 0 auto; border-width: 1px; } .sides { max-width: 620px; margin-top: 8px; font-size: 15.5px; line-height: 1.36; } .cta { margin-top: 12px; } .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
+      .knows { margin-top: 9px; gap: 0 7px; font-size: 12px; letter-spacing: -.01em; } .knows a { padding: 3px 0; line-height: 18px; } .knows a::before { margin-right: 4px; width: 6px; height: 6px; }
       .story { margin-top: 8px; font-size: 16.5px; line-height: 1.42; } .route { grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 14px; } .route .key { min-height: 44px; padding: 0 8px 0 27px; font-size: 14px; } .key::before { left: 11px; } .route .key::before, .patch .key::before { top: 50%; margin-top: -3.5px; } .route i { display: none; } .how { margin-top: 12px; font-size: 15px; line-height: 1.4; } .how span { margin-top: 2px; }
       .patch { grid-template-columns: 1fr; gap: 8px; text-align: center; max-width: 520px; } .patch .chips { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; } .patch .key { min-height: 38px; padding: 0 2px 0 21px; font-size: 12px; letter-spacing: -.02em; word-spacing: .1em; white-space: nowrap; } .patch .key::before { left: 10px; width: 6px; height: 6px; }
       .case { text-align: left; gap: 5px; } .case::before { left: 16px; top: 18px; } .case > p { padding: 5px 10px 6px 34px; font-size: 14px; line-height: 1.3; border-radius: 10px; } .case > p::before { left: 11px; top: 10px; width: 13px; height: 13px; } .case small { font-size: 11px; line-height: 1.35; margin: 0; } .case .foot { padding: 0 0 0 34px; font-size: 13px; line-height: 1.3; } .case .btn { min-height: 40px; padding: 0 13px; font-size: 14px; }
@@ -305,7 +307,7 @@
       .sim-say { min-height: 42px; margin-top: 8px; font-size: 15px; line-height: 1.4; } .switches { gap: 7px; margin-top: 8px; } .switches .key { display: flex; flex-direction: column; gap: 6px; padding: 10px 4px 9px; text-align: center; font-size: 14px; } .switches span { display: none; } .maths { margin-top: 12px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
       .lens { margin-top: 8px; } .lens button { min-height: 36px; padding: 0 12px; font-size: 13.5px; }
       .work { grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 11px; max-width: 460px; } .cover { width: 49%; margin-bottom: 6px; } .proj b { font-size: 16px; } .proj .both { margin-top: 0; font-size: 12.5px; line-height: 1.34; }
-      .proofs { grid-template-columns: 1fr; gap: 24px; text-align: center; } .proofs .ask { order: -1; } .proofs .chips { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 11px; } .proofs .key:last-child { grid-column: span 2; } .proofs .key { min-height: 46px; padding: 14px 3px 4px; text-align: center; font-size: 12.5px; letter-spacing: -.02em; } .proofs .key::before { left: 50%; margin-left: -3px; top: 6px; width: 6px; height: 6px; }
+      .proofs { grid-template-columns: 1fr; gap: 24px; text-align: center; } .proofs .ask { order: -1; } .proofs .chips { grid-template-columns: repeat(4, auto); gap: 6px; margin-top: 11px; } .proofs .key:last-child { grid-column: span 2; } .proofs .key { min-height: 46px; padding: 14px 1px 4px; text-align: center; font-size: 12.5px; letter-spacing: -.02em; } .proofs .key::before { left: 50%; margin-left: -3px; top: 6px; width: 6px; height: 6px; }
       .bill { width: calc(100% - 14px); max-width: 390px; margin: 0 auto; } .paper { padding: 18px 18px 22px; font-size: 12px; line-height: 1.4; } .paper .shop { display: none; } .paper .pick { padding: 0; text-align: left; } .paper h3 { font-size: 16px; } .paper li { margin-top: 6px; } .paper .with { margin-top: 7px; }
       .rack { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; } .mod { padding: 7px 7px 8px; border-radius: 12px; } .screen { height: 74px; border-radius: 6px; } .screen .dots { left: 9px; font-size: 20px; } .screen .dots.big { font-size: 36px; bottom: 12px; } .screen small { left: 10px; bottom: 5px; font-size: 11px; } .mod h3 { margin: 6px 3px 6px; font-size: 15.5px; } .mod p { display: none; } .ctl .key { min-height: 36px; font-size: 13.5px; padding-left: 27px; } .layers { gap: 4px; } .layers .key { padding: 14px 0 0; font-size: 11px; font-weight: 600; letter-spacing: -.02em; } .layers .key::before { top: 6px; width: 6px; height: 6px; margin-left: -3px; } .ctl input { height: 36px; }
       .hire { grid-template-columns: 1fr; gap: 6px; margin-top: 11px; } .hire a { min-height: 0; padding: 6px 40px 8px 31px; } .hire a::before { top: 50%; margin-top: -3.5px; } .hire b { font-size: 16.5px; } .hire span { margin-top: 0; font-size: 13px; line-height: 1.35; } .hire a::after { position: absolute; right: 15px; top: 50%; translate: 0 -50%; }
@@ -842,8 +844,10 @@
       root.classList.add('ride');
       stops.forEach(function (s) { s.inert = false; s.style.cssText = ''; s.shown = 1; });
       H = stage.clientHeight;
-      // Pin only if every stop fits its space; otherwise fall back to a normal page
-      on = stops.every(function (s) { return s.firstElementChild.offsetHeight <= s.clientHeight - parseFloat(getComputedStyle(s).paddingTop) + 2; });
+      // Pin only if every stop fits its space. One that's slightly too tall is scaled down; more than that, and it's a normal page.
+      var fits = stops.map(function (s) { return (s.clientHeight - parseFloat(getComputedStyle(s).paddingTop) + 2) / s.firstElementChild.offsetHeight; });
+      on = Math.min.apply(null, fits) > .92;
+      stops.forEach(function (s, i) { s.firstElementChild.style.transform = on && fits[i] < 1 ? 'scale(' + fits[i].toFixed(3) + ')' : ''; });
       root.classList.toggle('ride', on);
       simSize(); screens();
       if (!on) { track.style.height = ''; decks.forEach(function (d) { d.style.cssText = ''; d.inert = false; }); setMix(mix); return; }
@@ -938,10 +942,11 @@
     }
     function tick(t) {
       raf = 0;
-      var dt = Math.max(.001, Math.min(.05, (t - at) / 1000)), was = cur, y = window.scrollY, d = y - cur, far = late(), busy; at = t;
-      cur = still.matches || Math.abs(d) < .4 ? y : cur + d * (1 - Math.pow(.84, dt * 60));
-      if (goal !== null) { var m = mix + (goal - mix) * (1 - Math.pow(.8, dt * 60)); if (Math.abs(goal - m) < .012) { m = goal; goal = null; } setMix(m); }
-      if (intro) intro = Math.max(0, intro - dt / 1.3);
+      // Small steps for the runner, real time for the rest, so slow devices don't fall behind
+      var gone = Math.min(.25, (t - at) / 1000), dt = Math.max(.001, Math.min(.05, gone)), was = cur, y = window.scrollY, d = y - cur, far = late(), busy; at = t;
+      cur = still.matches || Math.abs(d) < .4 ? y : cur + d * (1 - Math.pow(.84, gone * 60));
+      if (goal !== null) { var m = mix + (goal - mix) * (1 - Math.pow(.8, gone * 60)); if (Math.abs(goal - m) < .012) { m = goal; goal = null; } setMix(m); }
+      if (intro) intro = Math.max(0, intro - gone / 1.3);
       if (playing) { listen(); spin += dt * 200 * (1 - spun); }
       busy = on ? move(((cur - was) * speed() + far - late()) / dt, dt, t) : t - (me.taps[me.taps.length - 1] || 0) < 1500;
       paint(); if (playing || busy) screens(true);
