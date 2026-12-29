@@ -9,401 +9,486 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2309090b'/><path d='M11 24 16 8M17 24 22 8' stroke='%23fca311' stroke-width='3' stroke-linecap='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-      }
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
     })();
   </script>
   <style>
     :root {
-      --background: #fff;
-      --foreground: #09090b;
-      --primary: #fca311;
-      --primary-foreground: #fafafa;
-      --secondary: #f4f4f5;
-      --muted: #f4f4f5;
-      --muted-foreground: #52525c;
-      --card: #fff;
-      --border: #e4e4e7;
-      --ring: #9f9fa9;
-      --badge-bg: #ffedd4;
-      --badge-fg: #9f2d00;
+      --ink: #16171a; --soft: #555b64; --accent: #d9480f; --btn: #d9480f; --btn-edge: #a83508;
+      --sky: linear-gradient(#a9c4de 0, #c3d5e7 28%, #e4e9f1 56%, #f7f6f2 80%);
+      --cloud: rgba(255,255,255,.75); --grid: rgba(60,80,110,.055); --ground: #eef1e8; --road: #25262a;
+      --card: #fff; --card-line: rgba(20,25,35,.07); --shadow: 0 10px 30px -12px rgba(30,45,70,.28);
       color-scheme: light;
     }
     .dark {
-      --background: #1a1b25;
-      --foreground: #d4d4d8;
-      --primary: #fca311;
-      --primary-foreground: #09090b;
-      --secondary: #27272a;
-      --muted: #27272a;
-      --muted-foreground: #b8b8bd;
-      --card: #181922;
-      --border: #27272a;
-      --ring: #71717b;
-      --badge-bg: rgba(252, 163, 17, .15);
-      --badge-fg: #fdba4d;
+      --ink: #f1f0ec; --soft: #b3b9c8; --accent: #ff9a5c; 
+      --sky: linear-gradient(#0c1226 0, #18213d 38%, #2b2f50 66%, #3c3650 84%);
+      --cloud: rgba(140,155,210,.13); --grid: rgba(190,205,255,.04); --ground: #1b1d2c; --road: #d9d6cc;
+      --card: #20253a; --card-line: rgba(255,255,255,.09); --shadow: 0 12px 30px -12px rgba(0,0,0,.6);
       color-scheme: dark;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--muted-foreground);
-      background: var(--background);
-      -webkit-font-smoothing: antialiased;
-      transition: background-color .2s, color .2s;
-    }
+    body { font: 400 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--ground); -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
-    svg { display: block; flex-shrink: 0; }
+    button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
     ul { list-style: none; }
-    :focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); border-radius: 8px; }
+    svg { display: block; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -.02em; }
+    .hand { font-family: Caveat, "Segoe Print", cursive; font-weight: 500; }
 
-    .container { width: 100%; margin: 0 auto; padding: 0 16px; }
-    @media (min-width: 640px) { .container { padding: 0 32px; } }
+    /* Fixed bar */
+    .top { position: fixed; z-index: 30; inset: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 14px 20px; pointer-events: none; }
+    .top > * { pointer-events: auto; }
+    .logo { font-weight: 600; font-size: 19px; letter-spacing: -.03em; margin-right: auto; }
+    .logo b { color: var(--accent); }
+    .theme { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+    .theme:hover { background: rgba(127,140,165,.2); }
+    .theme svg { width: 18px; height: 18px; }
+    .theme .sun, .dark .theme .moon { display: none; } .dark .theme .sun { display: block; }
+    .hi { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 17px; border-radius: 99px; background: #141518; color: #fff; font-weight: 600; font-size: 14px; box-shadow: var(--shadow); }
+    .dark .hi { background: #fff; color: #141518; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #2fbf71; box-shadow: 0 0 0 4px rgba(47,191,113,.2); flex: none; }
 
-    /* Header */
-    header .container { height: 72px; display: flex; align-items: center; }
-    .logo { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; margin-left: -10px; border-radius: 8px; transition: background-color .15s; }
-    .logo:hover { background: var(--muted); }
-    .logo span { font-size: 18px; line-height: 1; font-weight: 700; letter-spacing: .05em; color: var(--foreground); transform: translateY(1px); }
-    .logo svg { width: 24px; height: 24px; color: var(--primary); }
-    .theme-toggle { margin-left: auto; margin-right: -8px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: var(--muted-foreground); cursor: pointer; transition: background-color .15s, color .15s; }
-    .theme-toggle:hover { background: var(--muted); color: var(--foreground); }
-    .theme-toggle svg { width: 16px; height: 16px; }
-    .theme-toggle .sun { display: none; }
-    .dark .theme-toggle .sun { display: block; }
-    .dark .theme-toggle .moon { display: none; }
+    /* Backdrop */
+    .stage { position: relative; background: var(--sky); overflow: hidden; }
+    .stage::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(38% 20% at 82% 16%, var(--cloud), transparent 70%), radial-gradient(30% 14% at 60% 30%, var(--cloud), transparent 70%), radial-gradient(26% 12% at 14% 38%, var(--cloud), transparent 70%); }
+    .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 72px 72px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 72px 72px; }
 
-    /* Main */
-    main { padding: 32px 0 48px; }
-    @media (min-width: 640px) { main { padding: 48px 0 72px; } }
-    main .container { max-width: 704px; }
-    section + section { margin-top: 48px; }
+    /* Stops. Without JS, or when a stop can't fit the screen, they simply stack. */
+    .stop { position: relative; z-index: 2; padding: 90px 24px 60px; }
+    .inner { position: relative; max-width: 1140px; margin: 0 auto; text-align: center; }
+    .drive { display: none; }
+    .ride .track { height: 600vh; }
+    .ride .stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
+    .ride .stop { position: absolute; inset: 0 0 27%; padding: 74px 24px 0; display: flex; align-items: center; justify-content: center; will-change: transform, opacity; }
+    .ride .inner { width: 100%; }
+    .ride .drive { display: block; }
 
-    .avatar { width: 64px; height: 64px; border-radius: 50%; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; background: var(--foreground); color: var(--background); font-size: 22px; font-weight: 700; letter-spacing: .05em; overflow: hidden; }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    h1 { font-size: 20px; line-height: 32px; font-weight: 600; color: var(--foreground); margin-bottom: 16px; }
-    @media (min-width: 480px) { h1 { font-size: 24px; } }
-    h1 .name { border-bottom: 1.5px solid var(--primary); }
-    .intro { color: var(--foreground); line-height: 1.625; text-wrap: pretty; margin-bottom: 20px; }
-    .intro p + p { margin-top: 12px; }
-    @media (min-width: 640px) { .intro p + p { margin-top: 8px; } }
+    h1, h2 { font-weight: 700; letter-spacing: -.045em; line-height: 1.06; }
+    h1 { font-size: clamp(40px, 6.1vw, 84px); font-weight: 600; }
+    h1 .name { background: linear-gradient(95deg, #f4731c, #dc3560 38%, #a02bb0 70%, #4f5bd8); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
+    .dark h1 .name { background-image: linear-gradient(95deg, #ff9a4d, #ff6f91 38%, #d58bff 70%, #8fa2ff); }
+    h2 { font-size: clamp(32px, 4.3vw, 58px); }
+    h2 .serif { font-size: 1.08em; }
+    .role { display: block; font-size: clamp(34px, 4.9vw, 68px); line-height: 1.1; margin-top: 6px; }
+    .status { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 10px; font-size: 13.5px; color: var(--soft); margin-bottom: 22px; }
+    .status b { font-weight: 500; color: var(--ink); }
+    .tag { font-size: clamp(16px, 1.6vw, 21px); color: var(--soft); margin-top: 18px; }
+    .tag a { border-bottom: 2px solid var(--accent); }
+    .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 12px; font-weight: 500; background: var(--card); color: var(--ink); transition: transform .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.go { background: var(--btn); color: #fff; box-shadow: 0 3px 0 var(--btn-edge), 0 14px 24px -10px rgba(217,72,15,.55); }
+    .hint { font-size: 21px; color: var(--soft); margin-bottom: 8px; }
 
-    .actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; transition: background-color .15s, opacity .15s; }
-    .btn svg { width: 16px; height: 16px; }
-    .btn-primary { background: var(--primary); color: var(--primary-foreground); }
-    .btn-primary:hover { background: color-mix(in oklab, var(--primary) 85%, black); }
-    .btn-secondary { background: var(--secondary); color: var(--foreground); }
-    .btn-secondary:hover { background: color-mix(in oklab, var(--secondary) 80%, var(--ring)); }
+    /* Objects */
+    .obj { position: absolute; display: block; filter: drop-shadow(0 10px 10px rgba(25,35,60,.25)); transition: scale .25s; }
+    .obj:hover { scale: 1.07; }
+    .obj > svg, .note { rotate: var(--r, 0deg); animation: float 6s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+    @keyframes float { from { translate: 0 -5px; } to { translate: 0 6px; } }
+    .o-laptop { left: -1%; top: -6%; width: 205px; --r: -9deg; }
+    .o-neon { left: 23%; bottom: -44%; width: 124px; --r: 6deg; --d: -2s; }
+    .o-note { right: 0; top: -4%; --r: 5deg; --d: -3s; }
+    .o-chai { right: 5%; bottom: -36%; width: 92px; --d: -4s; }
+    .note { position: relative; display: block; width: 174px; padding: 30px 16px 20px; text-align: left; background: linear-gradient(165deg, #fdef9d, #f7df6c); color: #2c2b20; font-size: 25px; line-height: 1.05; border-radius: 2px 2px 2px 18px; }
+    .note::before { content: ""; position: absolute; top: -10px; left: 50%; width: 76px; height: 24px; margin-left: -38px; background: rgba(255,255,255,.62); }
+    .note small { display: block; font-size: 21px; margin-top: 12px; padding-bottom: 8px; border-bottom: 2px solid #55523c; }
 
-    .section-head { margin-bottom: 16px; }
-    h2.label { font-size: 13px; line-height: 1.333; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--foreground); }
-    .section-head p { margin-top: 8px; }
+    .story { font: 400 clamp(20px, 2.55vw, 35px)/1.32 "Instrument Serif", Georgia, serif; color: var(--soft); max-width: 900px; margin: 0 auto; text-wrap: balance; }
+    .story b { font: 600 .84em/1 Inter, sans-serif; letter-spacing: -.03em; color: var(--ink); }
+    .story b.a { color: var(--accent); }
+    .find { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+    .pill { display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 99px; background: var(--card); font-size: 14.5px; font-weight: 500; box-shadow: var(--shadow); }
+    .pill:hover { color: var(--accent); }
 
-    /* Project card */
-    .card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); font-size: 14px; line-height: 20px; transition: border-color .15s, box-shadow .15s; }
-    .card:hover { border-color: color-mix(in oklab, var(--ring) 45%, var(--border)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 12%, transparent); }
-    .card-title { display: flex; align-items: center; gap: 8px; padding-right: 32px; }
-    .card-icon { width: 24px; height: 24px; padding: 3px; border: 1px solid var(--border); border-radius: 4px; background: color-mix(in oklab, var(--muted) 50%, transparent); color: var(--primary); }
-    .card-icon svg { width: 16px; height: 16px; }
-    .card h3 { font-size: 15px; line-height: 22.5px; font-weight: 500; color: var(--foreground); }
-    .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
-    .badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 13px; line-height: 1; font-weight: 500; background: var(--badge-bg); color: var(--badge-fg); white-space: nowrap; }
-    .card-desc { color: var(--muted-foreground); line-height: 1.625; }
-    .card-desc ul { margin-top: 8px; display: grid; gap: 4px; }
-    .card-desc li { position: relative; padding-left: 16px; }
-    .card-desc li::before { content: "–"; position: absolute; left: 0; color: var(--primary); }
-    .card-indicator { position: absolute; top: 14px; right: 12px; width: 16px; height: 16px; color: color-mix(in oklab, var(--muted-foreground) 50%, transparent); opacity: 0; transform: translate(-4px, 4px); transition: opacity .2s, transform .2s; }
-    .card:hover .card-indicator { opacity: 1; transform: none; }
-    @media (hover: none) { .card-indicator { opacity: 1; transform: none; } }
+    .work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
+    .proj { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; border-radius: 20px; transition: background .2s, transform .2s; }
+    .proj:hover { background: color-mix(in srgb, var(--card) 65%, transparent); transform: translateY(-4px); }
+    .proj svg { width: 92px; height: 92px; margin-bottom: 8px; filter: drop-shadow(0 10px 10px rgba(25,35,60,.25)); }
+    .proj b { font-weight: 600; font-size: 18px; letter-spacing: -.02em; }
+    .proj span { font-size: 14px; color: var(--soft); max-width: 210px; }
 
-    .card-actions { position: relative; z-index: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; }
-    .card-note { font-size: 13px; color: var(--muted-foreground); }
+    .tools { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-evenly; gap: 14px 40px; margin-top: 32px; text-align: left; font-size: 27px; line-height: 1.15; }
+    .tools li { display: flex; align-items: center; gap: 13px; }
+    .tools i { font: 600 11px/1 Inter, sans-serif; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: var(--c); flex: none; }
 
-    /* Pills */
-    .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .pill { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--secondary); color: var(--foreground); font-size: 13px; font-weight: 500; transition: background-color .15s; }
-    .pill:hover { background: color-mix(in oklab, var(--secondary) 80%, var(--ring)); }
-    .pill svg { width: 14px; height: 14px; }
+    .hire { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 30px; text-align: left; }
+    .hire a { display: flex; flex-direction: column; min-height: 176px; padding: 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--card-line); box-shadow: var(--shadow); transition: transform .2s; }
+    .hire a:hover { transform: translateY(-5px); }
+    .hire b { font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+    .hire span { font-size: 13.5px; line-height: 1.45; color: var(--soft); margin-top: 7px; }
+    .hire a::after { content: "→"; color: var(--accent); margin-top: auto; align-self: flex-end; font-size: 18px; }
+    .hire .last { background: #15171c; color: #fff; } .hire .last span { color: #b9bec9; } .hire .last::after { color: #ff9a5c; }
+    .after { margin-top: 24px; font-size: 14px; color: var(--soft); }
+    .after a { color: var(--ink); font-weight: 600; border-bottom: 1.5px solid var(--accent); }
 
-    /* Text links with animated underline */
-    .text-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; color: var(--foreground); }
-    .text-link span { position: relative; display: inline-block; }
-    .text-link span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--primary); transition: height .15s; }
-    .text-link:hover span::after { height: 2px; }
-    .contact p + p { margin-top: 8px; }
-    .xs-only { display: none; }
-    @media (min-width: 480px) { .xs-only { display: inline; } }
+    /* Road */
+    .udaipur { position: absolute; z-index: 1; left: 50%; bottom: 14%; width: 1500px; margin-left: -750px; color: var(--ink); opacity: .13; height: auto; }
+    .drive canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .stone { position: absolute; z-index: 2; left: 0; top: 0; width: 62px; height: 74px; margin: -70px 0 0 -31px; border-radius: 31px 31px 3px 3px; background: linear-gradient(#f2b705 36%, #fbfaf4 36%); color: #1d1d1d; text-align: center; font: 700 10px/1.25 Inter, sans-serif; padding-top: 32px; box-shadow: inset -5px 0 0 rgba(0,0,0,.07); pointer-events: none; }
+    .stone em { display: block; font-style: normal; font-size: 15px; }
+    .auto { position: absolute; z-index: 3; left: 0; top: 0; width: 230px; height: 170px; touch-action: none; cursor: grab; transform-origin: 50% 100%; }
+    .auto:active { cursor: grabbing; }
+    .auto svg { width: 100%; height: 100%; overflow: visible; }
+    .wheel { transform-box: fill-box; transform-origin: center; }
+    .wave { transform-box: fill-box; transform-origin: 10% 100%; animation: wave 1s ease-in-out infinite alternate; }
+    @keyframes wave { from { rotate: -14deg; } to { rotate: 16deg; } }
+    .honk .body { animation: hop .32s ease 2; } @keyframes hop { 50% { transform: translateY(-9px); } }
+    .say { position: absolute; z-index: 4; left: 0; top: 0; padding: 7px 13px; border-radius: 11px; background: var(--card); font-size: 13px; font-weight: 600; box-shadow: var(--shadow); white-space: nowrap; pointer-events: none; }
+    .stops { position: absolute; z-index: 5; right: 20px; bottom: 16px; display: flex; align-items: center; padding: 0 6px 0 16px; border-radius: 99px; background: var(--card); box-shadow: var(--shadow); font-size: 13px; color: var(--soft); }
+    .stops span { margin-right: 6px; min-width: 76px; }
+    .stops button { width: 26px; height: 38px; display: grid; place-items: center; }
+    .stops button::before { content: ""; width: 9px; height: 9px; border-radius: 9px; background: var(--soft); opacity: .4; transition: .2s; }
+    .stops [aria-current]::before { width: 20px; background: var(--accent); opacity: 1; }
+    .tip { position: absolute; z-index: 5; left: 24px; bottom: 14px; font-size: 13px; color: var(--soft); }
 
-    /* All-India line-art landscape behind the page: north and west on the left, east and south on the right */
-    header, main, footer { position: relative; z-index: 1; }
-    .india-bg { position: fixed; inset: 0; z-index: 0; display: none; pointer-events: none; color: var(--foreground); opacity: .085;
-      -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 calc(var(--cut, 100vh) - 14vh), transparent var(--cut, 100vh));
-              mask-image: linear-gradient(transparent, #000 9%, #000 calc(var(--cut, 100vh) - 14vh), transparent var(--cut, 100vh)); }
-    .dark .india-bg { opacity: .11; }
-    @media (min-width: 1100px) { .india-bg { display: block; } }
-    .india { position: absolute; top: 0; height: 100%; width: calc((100% - 704px) / 2 + 80px); }
-    .india-l { left: 0; -webkit-mask-image: linear-gradient(to right, #000 65%, transparent); mask-image: linear-gradient(to right, #000 65%, transparent); }
-    .india-r { right: 0; -webkit-mask-image: linear-gradient(to left, #000 65%, transparent); mask-image: linear-gradient(to left, #000 65%, transparent); }
-    .india .layer { transition: transform .6s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
-    .india .wheel { transform-box: fill-box; transform-origin: center; animation: turn 120s linear infinite; }
-    .india .flags { transform-box: fill-box; transform-origin: 100% 0; animation: flutter 3s ease-in-out infinite alternate; }
-    .india .bird path { transform-box: fill-box; transform-origin: center; animation: flap .9s ease-in-out infinite alternate; }
-    .india .bird { animation: glide 30s ease-in-out infinite alternate; }
-    .india .caravan { animation: trek 60s ease-in-out infinite alternate; }
-    .india .palm { transform-box: fill-box; transform-origin: 50% 40%; animation: sway 4s ease-in-out infinite alternate; }
-    .india .p2 { animation-duration: 5s; animation-delay: -1s; }
-    .india .p3 { animation-duration: 4.5s; animation-delay: -2s; }
-    .india .boat { animation: bob 4s ease-in-out infinite; }
-    .india .water { animation: drift 8s ease-in-out infinite alternate; }
-    @keyframes turn { to { transform: rotate(360deg); } }
-    @keyframes flutter { from { transform: skewY(0); } to { transform: skewY(3deg); } }
-    @keyframes trek { from { transform: translateX(20px); } to { transform: translateX(-50px); } }
-    @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
-    @media (prefers-reduced-motion: reduce) { .india * { animation: none !important; transition: none !important; } }
+    /* Dialogs */
+    dialog { margin: auto; border: 0; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 30px; border-radius: 24px; background: var(--card); color: var(--ink); box-shadow: 0 40px 90px -20px rgba(0,0,0,.5); }
+    dialog::backdrop { background: rgba(15,22,40,.5); backdrop-filter: blur(5px); }
+    dialog h3 { font-size: 30px; letter-spacing: -.04em; line-height: 1.1; padding-right: 44px; }
+    dialog h3 small { font: italic 400 24px "Instrument Serif", serif; color: var(--accent); letter-spacing: 0; }
+    dialog p { color: var(--soft); margin-top: 12px; }
+    dialog li { margin-top: 9px; padding-left: 20px; position: relative; font-size: 15px; }
+    dialog li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
+    dialog .cta { justify-content: flex-start; margin-top: 24px; }
+    dialog .btn:not(.go) { border: 1px solid color-mix(in srgb, var(--soft) 35%, transparent); }
+    .x { position: absolute; right: 18px; top: 18px; width: 40px; height: 40px; border-radius: 50%; background: rgba(127,140,165,.17); font-size: 16px; }
 
-    /* Udaipur skyline above the footer: City Palace, Jag Mandir, Monsoon Palace, Lake Pichola */
-    .skyline { color: var(--foreground); padding: 0 16px; pointer-events: none; }
-    .udaipur { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; opacity: .16;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-              mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); }
-    .dark .udaipur { opacity: .2; }
-    /* Life on the lake: ripples drift, the boat bobs, birds flap and glide */
-    .udaipur .ripple { animation: drift 7s ease-in-out infinite alternate; }
-    .udaipur .r1 { animation-duration: 9s; animation-delay: -3s; animation-direction: alternate-reverse; }
-    .udaipur .r2 { animation-duration: 11s; animation-delay: -5s; }
-    .udaipur .boat { animation: bob 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .udaipur .bird { animation: glide 26s ease-in-out infinite alternate; }
-    .udaipur .b1 { animation-duration: 32s; animation-delay: -8s; }
-    .udaipur .b2 { animation-duration: 22s; animation-delay: -14s; }
-    .udaipur .bird path { animation: flap .9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
-    .udaipur .b1 path { animation-duration: .75s; }
-    .udaipur .b2 path { animation-duration: 1.05s; }
-    @keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
-    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(1.5px) rotate(-2deg); } }
-    @keyframes glide { 0% { transform: translate(0, 0); } 50% { transform: translate(70px, -6px); } 100% { transform: translate(140px, 2px); } }
-    @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.35); } }
-    @media (prefers-reduced-motion: reduce) { .udaipur * { animation: none !important; } }
-    @media (max-width: 640px) { .udaipur { width: 160%; margin-left: -30%; max-width: none; } .skyline { overflow: hidden; padding: 0; } }
-
-    /* Footer */
-    footer { position: sticky; top: 100vh; }
-    footer .container { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding-top: 8px; padding-bottom: 24px; font-size: 13px; line-height: 1.333; }
-    @media (min-width: 640px) { footer .container { flex-direction: row; justify-content: space-between; } }
-    footer p { display: inline-flex; align-items: center; gap: 8px; }
-    .heart { width: 14px; height: 14px; color: #e40014; transition: transform .2s; }
-    footer p:hover .heart { transform: scale(1.2); }
-    footer .text-link svg { width: 14px; height: 14px; }
+    @media (max-width: 1080px) { .o-laptop { width: 150px; } .o-neon, .o-chai { scale: .85; } .note { width: 142px; font-size: 21px; padding: 26px 12px 16px; } .note small { font-size: 18px; } .tools { gap: 12px 22px; font-size: 23px; } }
+    @media (max-width: 860px) {
+      .stop, .ride .stop { padding-left: 18px; padding-right: 18px; }
+      .ride .stop { inset: 0 0 25%; padding-top: 60px; }
+      .hero .inner { padding-top: 116px; }
+      .status { margin-bottom: 10px; font-size: 13px; } .tag { margin-top: 10px; } .cta { margin-top: 20px; gap: 10px; }
+      .o-laptop { width: 112px; left: 2%; top: 0; } .o-note { top: 0; right: 2%; } .note { width: 112px; font-size: 17px; padding: 20px 10px 12px; } .note small { font-size: 15px; margin-top: 6px; } .note::before { width: 50px; margin-left: -25px; height: 18px; }
+      .o-neon, .o-chai { display: none; }
+      .work { grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; } .proj { padding: 8px 4px; } .proj svg { width: 58px; height: 58px; margin-bottom: 3px; } .proj b { font-size: 16px; } .proj span { font-size: 12.5px; line-height: 1.35; }
+      .tools { grid-template-columns: auto auto; gap: 10px 14px; font-size: 20px; margin-top: 18px; line-height: 1; } .tools li { gap: 8px; } .tools i { width: 28px; height: 28px; font-size: 9.5px; }
+      .hire { grid-template-columns: 1fr; gap: 7px; margin-top: 14px; } .hire a { min-height: 0; padding: 10px 40px 10px 15px; border-radius: 13px; position: relative; } .hire span { margin-top: 1px; font-size: 12.5px; line-height: 1.35; } .hire a::after { position: absolute; right: 15px; top: 50%; translate: 0 -50%; }
+      .after { margin-top: 12px; font-size: 13px; } .find { margin-top: 18px; gap: 8px; } .pill { padding: 0 15px; }
+      .auto { width: 122px; height: 90px; } .stone { width: 50px; height: 60px; margin: -57px 0 0 -25px; padding-top: 25px; font-size: 9px; } .stone em { font-size: 12px; } .tip { display: none; } .stops { right: 12px; bottom: 10px; } .udaipur { width: 900px; margin-left: -450px; }
+      .hint { font-size: 18px; margin-bottom: 4px; }
+    }
+    @media (min-width: 861px) and (max-height: 800px) { .auto { width: 172px; height: 127px; } }
+    @media (max-width: 400px) { .btn { padding: 0 15px; font-size: 15px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
-  <div class="india-bg" aria-hidden="true"><svg class="india india-l" viewBox="0 0 420 1000" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><g class="layer" data-depth="0.2"><path d="M-10 210L30 150L60 175L110 80L150 140L185 115L240 40L290 120L320 100L370 160L430 130M0 195l8 14M10 180l10 18M20 165l12 22M72.5 151.2l8 14M85 127.5l10 18M97.5 103.8l12 22M158.8 133.8l8 14M167.5 127.5l10 18M176.2 121.2l12 22M198.8 96.2l8 14M212.5 77.5l10 18M226.2 58.8l12 22M297.5 115l8 14M305 110l10 18M312.5 105l12 22M385 152.5l8 14M400 145l10 18M415 137.5l12 22M-10 250L60 205L120 230L200 180L270 230L340 200L430 245M276 205h48M280 205v-8h40v8M284 197v-6h32v6M286 191C286 171 314 171 314 191M295 175h10v-6h-10zM300 169V143M296.0 165h8.0M296.6 161h6.8M297.2 157h5.6M297.8 153h4.4M298.4 149h3.2M292 143q8-6 16 0M300 139l.01 0"/><path class="flags" d="M300 140Q250 150 200 170M288.9 140.6l-4 9l7-3zM277.8 141.5l-4 9l7-3zM266.7 143.1l-4 9l7-3zM255.6 145.5l-4 9l7-3zM244.4 148.8l-4 9l7-3zM233.3 153.1l-4 9l7-3zM222.2 158.2l-4 9l7-3zM211.1 163.9l-4 9l7-3z"/><g class="bird" style="animation-delay:0s"><path d="M60 120q5 -5 10 0q5 -5 10 0"/></g><g class="bird" style="animation-delay:-2.3s"><path d="M90 100q4 -4 8 0q4 -4 8 0"/></g><g class="bird" style="animation-delay:-4.6s"><path d="M120 126q4.5 -4.5 9 0q4.5 -4.5 9 0"/></g></g><g class="layer" data-depth="0.45"><path d="M50 520H350M60 520V510H340V520M64 510v10M76 510v10M88 510v10M100 510v10M112 510v10M124 510v10M136 510v10M148 510v10M160 510v10M172 510v10M184 510v10M196 510v10M208 510v10M220 510v10M232 510v10M244 510v10M256 510v10M268 510v10M280 510v10M292 510v10M304 510v10M316 510v10M328 510v10M130 510V440H270V510M130 440l-0 0M118 510V448l12-8M282 510V448l-12-8M180 510V472Q180 456 200 452Q220 456 220 472V510M186 510V474Q186 462.8 200 460Q214 462.8 214 474V510M174 510V446H226V510M144 510V490Q144 483.6 152 482Q160 483.6 160 490V510M144 476V460Q144 453.6 152 452Q160 453.6 160 460V476M116 510V496Q116 489.6 124 488Q132 489.6 132 496V510M116 476V466Q116 459.6 124 458Q132 459.6 132 466V476M240 510V490Q240 483.6 248 482Q256 483.6 256 490V510M240 476V460Q240 453.6 248 452Q256 453.6 256 460V476M268 510V496Q268 489.6 276 488Q284 489.6 284 496V510M268 476V466Q268 459.6 276 458Q284 459.6 284 466V476M128 436H272M164 436V424H236V436M164 424C155 390.7 183.8 364.8 200 350C216.2 364.8 245 390.7 236 424M200 350v-18.5M194 332h12M197 340h6M200 332a3 3 0 1 1 .1 0M134 436V424M154 436V424M132 424h24M133 424C130.2 415 139.1 408 144 404C148.9 408 157.8 415 155 424M144 404v-5M246 436V424M266 436V424M244 424h24M245 424C242.2 415 251.1 408 256 404C260.9 408 269.8 415 267 424M256 404v-5M64 510L65 390M76 510L75 390M61 470h18M62 474h16M61 430h18M62 434h16M61 390h18M62 394h16M64 390V380M76 390V380M62 380h16M63 380C61.2 373.7 66.8 368.8 70 366C73.2 368.8 78.8 373.7 77 380M70 366v-3.5M324 510L325 390M336 510L335 390M321 470h18M322 474h16M321 430h18M322 434h16M321 390h18M322 394h16M324 390V380M336 390V380M322 380h16M323 380C321.2 373.7 326.9 368.8 330 366C333.1 368.8 338.8 373.7 337 380M330 366v-3.5M190 524L174 564M210 524L226 564M170 544C165 536 167 526 170 520C173 526 175 536 170 544V548M230 544C225 536 227 526 230 520C233 526 235 536 230 544V548M161 560C156 552 158 542 161 536C164 542 166 552 161 560V564M239 560C234 552 236 542 239 536C242 542 244 552 239 560V564M90 564H310"/></g><g class="layer" data-depth="0.7"><path d="M30 830C80 810 100 776 130 774C170 768 230 768 270 774C310 778 340 806 390 830M130 774V730H270V774M132 730v-5h5v5M141 730v-5h5v5M150 730v-5h5v5M159 730v-5h5v5M168 730v-5h5v5M177 730v-5h5v5M186 730v-5h5v5M195 730v-5h5v5M204 730v-5h5v5M213 730v-5h5v5M222 730v-5h5v5M231 730v-5h5v5M240 730v-5h5v5M249 730v-5h5v5M258 730v-5h5v5M267 730v-5h5v5M121 773V724Q130 716 139 724V773M121 724h18M189 773V724Q198 716 207 724V773M189 724h18M261 773V724Q270 716 279 724V773M261 724h18M198 770V750Q198 740 198 740M170 770V748Q178 738 186 748V770M156 724V678H250V724M164 714v-12q6-8 12 0v12M162 714h16M164 694v-8q6-6 12 0v8M180 714v-12q6-8 12 0v12M178 714h16M180 694v-8q6-6 12 0v8M196 714v-12q6-8 12 0v12M194 714h16M196 694v-8q6-6 12 0v8M212 714v-12q6-8 12 0v12M210 714h16M212 694v-8q6-6 12 0v8M228 714v-12q6-8 12 0v12M226 714h16M228 694v-8q6-6 12 0v8M244 714v-12q6-8 12 0v12M242 714h16M244 694v-8q6-6 12 0v8M152 678h102M161 678v-8M175 678v-8M159 670h18M160 670C158 663.7 164.4 658.8 168 656C171.6 658.8 178 663.7 176 670M168 656v-3.5M196 678v-8M210 678v-8M194 670h18M195 670C193 663.7 199.4 658.8 203 656C206.6 658.8 213 663.7 211 670M203 656v-3.5M229 678v-8M243 678v-8M227 670h18M228 670C226 663.7 232.4 658.8 236 656C239.6 658.8 246 663.7 244 670M236 656v-3.5"/></g><g class="layer" data-depth="1"><path d="M-10 860C60 830 120 826 190 850C250 868 330 834 430 854M-10 900C80 874 160 882 230 902C300 918 370 890 430 900M-10 950C90 930 200 936 300 952C350 960 400 946 430 950M30 916q10-4 20 0q10 4 20 0M78 926q10-4 20 0q10 4 20 0M126 936q10-4 20 0q10 4 20 0M174 916q10-4 20 0q10 4 20 0M222 926q10-4 20 0q10 4 20 0M270 936q10-4 20 0q10 4 20 0M318 916q10-4 20 0q10 4 20 0M366 926q10-4 20 0q10 4 20 0M60 842C58 822 64 812 60 796M60 812C50 806 40 804 32 794M61 806C70 800 78 796 86 786M32 794C30.7 791.1 26.1 790.4 23.5 790.9C25.2 793 29.1 795.3 32 794M32 794C32.8 790.9 29.8 787.5 27.5 786.2C27.5 788.8 28.9 793.2 32 794M32 794C34.6 792.2 34.5 787.6 33.6 785.1C31.8 787.1 30.2 791.4 32 794M32 794C35.2 794.3 38 790.7 38.9 788.2C36.3 788.6 32.3 790.8 32 794M86 786C84.7 783.1 80.1 782.4 77.5 782.9C79.2 785 83.1 787.3 86 786M86 786C86.8 782.9 83.8 779.5 81.5 778.2C81.5 780.8 82.9 785.2 86 786M86 786C88.6 784.2 88.5 779.6 87.6 777.1C85.8 779.1 84.2 783.4 86 786M86 786C89.2 786.3 92 782.7 92.9 780.2C90.3 780.6 86.3 782.8 86 786M60 796C58.7 793.1 54.1 792.4 51.5 792.9C53.2 795 57.1 797.3 60 796M60 796C60.8 792.9 57.8 789.5 55.5 788.2C55.5 790.8 56.9 795.2 60 796M60 796C62.6 794.2 62.5 789.6 61.6 787.1C59.8 789.1 58.2 793.4 60 796M60 796C63.2 796.3 66 792.7 66.9 790.2C64.3 790.6 60.3 792.8 60 796M46 802C44.7 799.1 40.1 798.4 37.5 798.9C39.2 801 43.1 803.3 46 802M46 802C46.8 798.9 43.8 795.5 41.5 794.2C41.5 796.8 42.9 801.2 46 802M46 802C48.6 800.2 48.5 795.6 47.6 793.1C45.8 795.1 44.2 799.4 46 802M46 802C49.2 802.3 52 798.7 52.9 796.2C50.3 796.6 46.3 798.8 46 802M72 796C70.7 793.1 66.1 792.4 63.5 792.9C65.2 795 69.1 797.3 72 796M72 796C72.8 792.9 69.8 789.5 67.5 788.2C67.5 790.8 68.9 795.2 72 796M72 796C74.6 794.2 74.5 789.6 73.6 787.1C71.8 789.1 70.2 793.4 72 796M72 796C75.2 796.3 78 792.7 78.9 790.2C76.3 790.6 72.3 792.8 72 796"/><g class="caravan"><path d="M158.8 809.2C158.8 801.2 152.4 796.4 146 798C142.8 791.6 136.4 791.6 134 798.8C132.4 803.6 130.8 806 129.2 805.2C126.8 800.4 126 795.6 123.6 794C121.2 792.4 118 793.2 116.4 795.6L118.8 798C121.2 798 122 801.2 123.6 804.4C125.2 809.2 128.4 812.4 132.4 812.4L131.6 830M134.8 812.4L135.6 830M154 812.4L155.6 830M157.2 810.8L159.6 830M154 812.4L134.8 812.4M158.8 807.6Q162 812.4 160.4 817.2M146 798L144.4 807.6L136.4 807.6L134.8 798.8M120.4 794.8l.01 0M240.2 822.8C240.2 815.8 234.6 811.6 229 813C226.2 807.4 220.6 807.4 218.5 813.7C217.1 817.9 215.7 820 214.3 819.3C212.2 815.1 211.5 810.9 209.4 809.5C207.3 808.1 204.5 808.8 203.1 810.9L205.2 813C207.3 813 208 815.8 209.4 818.6C210.8 822.8 213.6 825.6 217.1 825.6L216.4 841M219.2 825.6L219.9 841M236 825.6L237.4 841M238.8 824.2L240.9 841M236 825.6L219.2 825.6M240.2 821.4Q243 825.6 241.6 829.8M229 813L227.6 821.4L220.6 821.4L219.2 813.7M206.6 810.2l.01 0M311.6 822.4C311.6 816.4 306.8 812.8 302 814C299.6 809.2 294.8 809.2 293 814.6C291.8 818.2 290.6 820 289.4 819.4C287.6 815.8 287 812.2 285.2 811C283.4 809.8 281 810.4 279.8 812.2L281.6 814C283.4 814 284 816.4 285.2 818.8C286.4 822.4 288.8 824.8 291.8 824.8L291.2 838M293.6 824.8L294.2 838M308 824.8L309.2 838M310.4 823.6L312.2 838M308 824.8L293.6 824.8M311.6 821.2Q314 824.8 312.8 828.4M302 814L300.8 821.2L294.8 821.2L293.6 814.6M282.8 811.6l.01 0"/></g></g></svg><svg class="india india-r" viewBox="0 0 420 1000" preserveAspectRatio="xMaxYMid meet" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><g class="layer" data-depth="0.2"><g class="wheel"><path d="M342 150A92 92 0 1 0 158 150A92 92 0 1 0 342 150M334 150A84 84 0 1 0 166 150A84 84 0 1 0 334 150M330 150A80 80 0 1 0 170 150A80 80 0 1 0 330 150M264 150A14 14 0 1 0 236 150A14 14 0 1 0 264 150M258 150A8 8 0 1 0 242 150A8 8 0 1 0 258 150M266 150L330 150M266 151.1L329.8 155.6M303 151.7A5 5 0 1 0 293 151.7A5 5 0 1 0 303 151.7M264.8 156.1L323.9 180.6M261.3 161.3L306.6 206.6M260.5 162.1L302.5 210.4M287.7 185.1A5 5 0 1 0 277.7 185.1A5 5 0 1 0 287.7 185.1M256.1 164.8L280.6 223.9M250 166L250 230M248.9 166L244.4 229.8M253.3 198A5 5 0 1 0 243.3 198A5 5 0 1 0 253.3 198M243.9 164.8L219.4 223.9M238.7 161.3L193.4 206.6M237.9 160.5L189.6 202.5M219.9 182.7A5 5 0 1 0 209.9 182.7A5 5 0 1 0 219.9 182.7M235.2 156.1L176.1 180.6M234 150L170 150M234 148.9L170.2 144.4M207 148.3A5 5 0 1 0 197 148.3A5 5 0 1 0 207 148.3M235.2 143.9L176.1 119.4M238.7 138.7L193.4 93.4M239.5 137.9L197.5 89.6M222.3 114.9A5 5 0 1 0 212.3 114.9A5 5 0 1 0 222.3 114.9M243.9 135.2L219.4 76.1M250 134L250 70M251.1 134L255.6 70.2M256.7 102A5 5 0 1 0 246.7 102A5 5 0 1 0 256.7 102M256.1 135.2L280.6 76.1M261.3 138.7L306.6 93.4M262.1 139.5L310.4 97.5M290.1 117.3A5 5 0 1 0 280.1 117.3A5 5 0 1 0 290.1 117.3M264.8 143.9L323.9 119.4M338 150l.01 0M337.2 161.5l.01 0M335 172.8l.01 0M331.3 183.7l.01 0M326.2 194l.01 0M319.8 203.6l.01 0M312.2 212.2l.01 0M303.6 219.8l.01 0M294 226.2l.01 0M283.7 231.3l.01 0M272.8 235l.01 0M261.5 237.2l.01 0M250 238l.01 0M238.5 237.2l.01 0M227.2 235l.01 0M216.3 231.3l.01 0M206 226.2l.01 0M196.4 219.8l.01 0M187.8 212.2l.01 0M180.2 203.6l.01 0M173.8 194l.01 0M168.7 183.7l.01 0M165 172.8l.01 0M162.8 161.5l.01 0M162 150l.01 0M162.8 138.5l.01 0M165 127.2l.01 0M168.7 116.3l.01 0M173.8 106l.01 0M180.2 96.4l.01 0M187.8 87.8l.01 0M196.4 80.2l.01 0M206 73.8l.01 0M216.3 68.7l.01 0M227.2 65l.01 0M238.5 62.8l.01 0M250 62l.01 0M261.5 62.8l.01 0M272.8 65l.01 0M283.7 68.7l.01 0M294 73.8l.01 0M303.6 80.2l.01 0M312.2 87.8l.01 0M319.8 96.4l.01 0M326.2 106l.01 0M331.3 116.3l.01 0M335 127.2l.01 0M337.2 138.5l.01 0"/></g><g class="bird" style="animation-delay:0s"><path d="M80 90q5 -5 10 0q5 -5 10 0"/></g><g class="bird" style="animation-delay:-2.3s"><path d="M110 70q4 -4 8 0q4 -4 8 0"/></g><g class="bird" style="animation-delay:-4.6s"><path d="M60 60q3.5 -3.5 7 0q3.5 -3.5 7 0"/></g></g><g class="layer" data-depth="0.45"><path d="M63.0 600H237.0M69.0 600V570H231.0V600M138 600V586Q138 576.4 150 574Q162 576.4 162 586V600M75 570L79.8 540M225 570L220.2 540M76.8 540H223.2M79.8 544H220.2M83.8 568V550Q86.8 546 89.8 550V568M100.8 567v-18m-2 2h4M111.9 568V550Q114.9 546 117.9 550V568M128.9 567v-18m-2 2h4M140 568V550Q143 546 146 550V568M157 567v-18m-2 2h4M168.1 568V550Q171.1 546 174.1 550V568M185.1 567v-18m-2 2h4M196.2 568V550Q199.2 546 202.2 550V568M213.2 567v-18m-2 2h4M79.8 540L84.6 510M220.2 540L215.4 510M81.6 510H218.4M84.6 514H215.4M88.8 538V520Q91.8 516 94.8 520V538M106.4 537v-18m-2 2h4M117.9 538V520Q120.9 516 123.9 520V538M135.5 537v-18m-2 2h4M147 538V520Q150 516 153 520V538M164.5 537v-18m-2 2h4M176.1 538V520Q179.1 516 182.1 520V538M193.6 537v-18m-2 2h4M205.2 538V520Q208.2 516 211.2 520V538M84.6 510L89.3 480M215.4 510L210.7 480M86.3 480H213.7M89.3 484H210.7M93.9 508V490Q96.9 486 99.9 490V508M112.1 507v-18m-2 2h4M124.2 508V490Q127.2 486 130.2 490V508M142.4 507v-18m-2 2h4M154.6 508V490Q157.6 486 160.6 490V508M172.8 507v-18m-2 2h4M184.9 508V490Q187.9 486 190.9 490V508M203.1 507v-18m-2 2h4M89.3 480L94.1 450M210.7 480L205.9 450M91.1 450H208.9M94.1 454H205.9M99.1 478V460Q102.1 456 105.1 460V478M118.1 477v-18m-2 2h4M131 478V460Q134 456 137 460V478M150 477v-18m-2 2h4M163 478V460Q166 456 169 460V478M181.9 477v-18m-2 2h4M194.9 478V460Q197.9 456 200.9 460V478M94.1 450L98.9 420M205.9 450L201.1 420M95.9 420H204.1M98.9 424H201.1M103.2 448V430Q106.2 426 109.2 430V448M120.8 447v-18m-2 2h4M132.4 448V430Q135.4 426 138.4 430V448M150 447v-18m-2 2h4M161.6 448V430Q164.6 426 167.6 430V448M179.2 447v-18m-2 2h4M190.8 448V430Q193.8 426 196.8 430V448M98.9 420L103.7 390M201.1 420L196.3 390M100.7 390H199.3M103.7 394H196.3M108.4 418V400Q111.4 396 114.4 400V418M126.8 417v-18m-2 2h4M139.3 418V400Q142.3 396 145.3 400V418M157.7 417v-18m-2 2h4M170.2 418V400Q173.2 396 176.2 400V418M188.6 417v-18m-2 2h4M103.7 390L108.4 360M196.3 390L191.6 360M105.4 360H194.6M108.4 364H191.6M113.8 388V370Q116.8 366 119.8 370V388M133.4 387v-18m-2 2h4M147 388V370Q150 366 153 370V388M166.6 387v-18m-2 2h4M180.2 388V370Q183.2 366 186.2 370V388M108.4 360L113.2 330M191.6 360L186.8 330M110.2 330H189.8M113.2 334H186.8M117.6 358V340Q120.6 336 123.6 340V358M135.3 357v-18m-2 2h4M147 358V340Q150 336 153 340V358M164.7 357v-18m-2 2h4M176.4 358V340Q179.4 336 182.4 340V358M113.2 330L118 300M186.8 330L182 300M115 300H185M118 304H182M123 328V310Q126 306 129 310V328M142 327v-18m-2 2h4M155 328V310Q158 306 161 310V328M174 327v-18m-2 2h4M112.0 300C112.0 274 188.0 274 188.0 300M112.0 294q-8-4-8-14M188.0 294q8-4 8-14M126 282v-4M123 278c0-6 6-6 6 0zM126 273v-4M138 279v-4M135 275c0-6 6-6 6 0zM138 270v-4M150 276v-4M147 272c0-6 6-6 6 0zM150 267v-4M162 279v-4M159 275c0-6 6-6 6 0zM162 270v-4M174 282v-4M171 278c0-6 6-6 6 0zM174 273v-4"/></g><g class="layer" data-depth="0.7"><path d="M326 700Q319.0 595.0 288 490M334 700Q327.0 595.0 292 490M324.7 682.5h7.7M323 665h7.3M321 647.5h7M318.7 630h6.7M316 612.5h6.3M313 595h6M309.7 577.5h5.7M306 560h5.3M302 542.5h5M297.7 525h4.7M293 507.5h4.3M376 720Q381.0 635.0 398 550M384 720Q389.0 635.0 402 550M376.9 705.8h7.7M378 691.7h7.3M379.2 677.5h7M380.7 663.3h6.7M382.2 649.2h6.3M384 635h6M385.9 620.8h5.7M388 606.7h5.3M390.2 592.5h5M392.7 578.3h4.7M395.2 564.2h4.3M36 730Q43.0 655.0 68 580M44 730Q51.0 655.0 72 580M37.3 717.5h7.7M38.8 705h7.3M40.6 692.5h7M42.7 680h6.7M45 667.5h6.3M47.5 655h6M50.3 642.5h5.7M53.3 630h5.3M56.6 617.5h5M60.2 605h4.7M64 592.5h4.3"/><g class="palm"><path d="M290 490Q266.2 473.3 246.8 495M284.1 486.4l-4.9 6.8M278.4 484.1l-4.9 6.5M272.8 482.9l-4.9 6.2M267.3 482.9l-4.9 6M262 484.1l-4.9 5.8M256.8 486.5l-4.9 5.5M251.7 490.2l-4.9 5.2M290 490Q275.9 465.1 264.3 477.4M286.5 484.4l-4.3 6.8M283.1 479.9l-4.3 6.5M279.8 476.6l-4.3 6.2M276.5 474.4l-4.3 6M273.3 473.4l-4.3 5.8M270.2 473.6l-4.3 5.5M267.2 474.9l-4.3 5.2M290 490Q288.6 465.6 287.4 473.6M289.6 484.4l-3.2 6.8M289.3 479.8l-3.2 6.5M289 476.2l-3.2 6.2M288.6 473.7l-3.2 6M288.3 472.1l-3.2 5.8M288 471.6l-3.2 5.5M287.7 472.1l-3.2 5.2M290 490Q301 462.9 310 473.4M292.7 483.8l-2 6.8M295.4 478.8l-2 6.5M298 475l-2 6.2M300.5 472.3l-2 6M303 470.8l-2 5.8M305.4 470.5l-2 5.5M307.7 471.3l-2 5.2M290 490Q312.9 471.3 331.7 491.3M295.7 485.9l-1.2 6.8M301.2 483.1l-1.2 6.5M306.6 481.4l-1.2 6.2M311.9 481l-1.2 6M317 481.7l-1.2 5.8M322 483.7l-1.2 5.5M326.9 486.9l-1.2 5.2M290 490Q309.5 485.4 325.5 512.5M294.8 489.4l-1 6.8M299.5 489.7l-1 6.5M304.1 491l-1 6.2M308.6 493.3l-1 6M313 496.6l-1 5.8M317.3 500.9l-1 5.5M321.4 506.2l-1 5.2M290 490Q270.5 485.4 254.5 512.5M285.2 489.4l-5 6.8M280.5 489.7l-5 6.5M275.9 491l-5 6.2M271.4 493.3l-5 6M267 496.6l-5 5.8M262.7 500.9l-5 5.5M258.6 506.2l-5 5.2M287 494a3 3 0 1 1 .1 0M294 495a3 3 0 1 1 .1 0"/></g><g class="palm p2"><path d="M400 550Q376.2 533.3 356.8 555M394.1 546.4l-4.9 6.8M388.4 544.1l-4.9 6.5M382.8 542.9l-4.9 6.2M377.3 542.9l-4.9 6M372 544.1l-4.9 5.8M366.8 546.5l-4.9 5.5M361.7 550.2l-4.9 5.2M400 550Q385.9 525.1 374.3 537.4M396.5 544.4l-4.3 6.8M393.1 539.9l-4.3 6.5M389.8 536.6l-4.3 6.2M386.5 534.4l-4.3 6M383.3 533.4l-4.3 5.8M380.2 533.6l-4.3 5.5M377.2 534.9l-4.3 5.2M400 550Q398.6 525.6 397.4 533.6M399.6 544.4l-3.2 6.8M399.3 539.8l-3.2 6.5M399 536.2l-3.2 6.2M398.6 533.7l-3.2 6M398.3 532.1l-3.2 5.8M398 531.6l-3.2 5.5M397.7 532.1l-3.2 5.2M400 550Q411 522.9 420 533.4M402.7 543.8l-2 6.8M405.4 538.8l-2 6.5M408 535l-2 6.2M410.5 532.3l-2 6M413 530.8l-2 5.8M415.4 530.5l-2 5.5M417.7 531.3l-2 5.2M400 550Q422.9 531.3 441.7 551.3M405.7 545.9l-1.2 6.8M411.2 543.1l-1.2 6.5M416.6 541.4l-1.2 6.2M421.9 541l-1.2 6M427 541.7l-1.2 5.8M432 543.7l-1.2 5.5M436.9 546.9l-1.2 5.2M400 550Q419.5 545.4 435.5 572.5M404.8 549.4l-1 6.8M409.5 549.7l-1 6.5M414.1 551l-1 6.2M418.6 553.3l-1 6M423 556.6l-1 5.8M427.3 560.9l-1 5.5M431.4 566.2l-1 5.2M400 550Q380.5 545.4 364.5 572.5M395.2 549.4l-5 6.8M390.5 549.7l-5 6.5M385.9 551l-5 6.2M381.4 553.3l-5 6M377 556.6l-5 5.8M372.7 560.9l-5 5.5M368.6 566.2l-5 5.2M397 554a3 3 0 1 1 .1 0M404 555a3 3 0 1 1 .1 0"/></g><g class="palm p3"><path d="M70 580Q46.2 563.3 26.8 585M64.1 576.4l-4.9 6.8M58.4 574.1l-4.9 6.5M52.8 572.9l-4.9 6.2M47.3 572.9l-4.9 6M42 574.1l-4.9 5.8M36.8 576.5l-4.9 5.5M31.7 580.2l-4.9 5.2M70 580Q55.9 555.1 44.3 567.4M66.5 574.4l-4.3 6.8M63.1 569.9l-4.3 6.5M59.8 566.6l-4.3 6.2M56.5 564.4l-4.3 6M53.3 563.4l-4.3 5.8M50.2 563.6l-4.3 5.5M47.2 564.9l-4.3 5.2M70 580Q68.6 555.6 67.4 563.6M69.6 574.4l-3.2 6.8M69.3 569.8l-3.2 6.5M69 566.2l-3.2 6.2M68.6 563.7l-3.2 6M68.3 562.1l-3.2 5.8M68 561.6l-3.2 5.5M67.7 562.1l-3.2 5.2M70 580Q81 552.9 90 563.4M72.7 573.8l-2 6.8M75.4 568.8l-2 6.5M78 565l-2 6.2M80.5 562.3l-2 6M83 560.8l-2 5.8M85.4 560.5l-2 5.5M87.7 561.3l-2 5.2M70 580Q92.9 561.3 111.7 581.3M75.7 575.9l-1.2 6.8M81.2 573.1l-1.2 6.5M86.6 571.4l-1.2 6.2M91.9 571l-1.2 6M97 571.7l-1.2 5.8M102 573.7l-1.2 5.5M106.9 576.9l-1.2 5.2M70 580Q89.5 575.4 105.5 602.5M74.8 579.4l-1 6.8M79.5 579.7l-1 6.5M84.1 581l-1 6.2M88.6 583.3l-1 6M93 586.6l-1 5.8M97.3 590.9l-1 5.5M101.4 596.2l-1 5.2M70 580Q50.5 575.4 34.5 602.5M65.2 579.4l-5 6.8M60.5 579.7l-5 6.5M55.9 581l-5 6.2M51.4 583.3l-5 6M47 586.6l-5 5.8M42.7 590.9l-5 5.5M38.6 596.2l-5 5.2M67 584a3 3 0 1 1 .1 0M74 585a3 3 0 1 1 .1 0"/></g><g class="boat"><path d="M130 724Q136 738 160 740H260Q284 738 294 722M150 736H270M156 736V724C156 700 260 700 260 724V736M164 724C164 706 252 706 252 724M170 732v-8h7v8M182 732v-8h7v8M194 732v-8h7v8M206 732v-8h7v8M218 732v-8h7v8M230 732v-8h7v8M242 732v-8h7v8M160 714l4-6M168 714l4-6M176 714l4-6M184 714l4-6M192 714l4-6M200 714l4-6M208 714l4-6M216 714l4-6M224 714l4-6M232 714l4-6M240 714l4-6M248 714l4-6M256 714l4-6M270 736l20-34"/></g><path class="water" d="M10 740h120M160 742h90M280 738h130M40 752h80M200 754h110M330 752h70M100 764h60M240 766h80"/></g><g class="layer" data-depth="1"><path d="M-10 960C80 900 180 890 260 930C320 960 380 940 430 950M30 922C100 890 180 886 250 914M40 934C100 906 180 902 250 928M50 946C100 922 180 918 250 942M60 958C100 938 180 934 250 956M70 970C100 954 180 950 250 970M60 906L60 870.8C60 853.2 75.4 844.4 93 844.4L121.6 844.4C132.6 844.4 139.2 851 141.4 859.8C148 864.2 150.2 875.2 150.2 886.2C150.2 899.4 152.4 908.2 159 910.4C163.4 910.4 163.4 903.8 159 903.8M143.6 886.2L143.6 906L132.6 906L132.6 890.6L79.8 890.6L79.8 906L66.6 906L66.6 888.4M128.2 855.4C119.4 855.4 117.2 873 126 879.6C132.6 879.6 134.8 868.6 134.8 859.8M143.6 884Q152.4 886.2 156.8 879.6M60 870.8Q53.4 879.6 56.7 890.6M139.2 857.6l.01 0M134.8 846.6L152.4 855.4L152.4 877.4L143.6 873M137 851a1.5 1.5 0 1 1 .1 0M141.4 853.2a1.5 1.5 0 1 1 .1 0M145.8 855.4a1.5 1.5 0 1 1 .1 0M150.2 857.6a1.5 1.5 0 1 1 .1 0M82 844.4L82 873Q97.4 879.6 112.8 873L112.8 844.4M84.2 873v4M90.8 873v4M97.4 873v4M104 873v4M110.6 873v4M97.4 844.4L97.4 807M79.8 807Q97.4 789.4 115 807ZM82 807v5M89.7 807v5M97.4 807v5M105.1 807v5M112.8 807v5M300 930Q308.4 916.8 300 903.6Q291.6 916.8 300 930M300 930Q300.3 915.8 286.9 911.3Q286.6 925.5 300 930M300 930Q313.4 925.5 313.1 911.3Q299.7 915.8 300 930M300 930Q294.6 920.4 284.2 924.3Q289.6 933.9 300 930M300 930Q310.4 933.9 315.8 924.3Q305.4 920.4 300 930M271.2 932Q300 942 328.8 932M360 950Q366.3 940.1 360 930.2Q353.7 940.1 360 950M360 950Q360.3 939.4 350.2 936Q349.9 946.6 360 950M360 950Q370.1 946.6 369.8 936Q359.7 939.4 360 950M360 950Q355.9 942.8 348.2 945.7Q352.2 952.9 360 950M360 950Q367.8 952.9 371.8 945.7Q364.1 942.8 360 950M338.4 952Q360 959 381.6 952"/></g></svg></div>
-  <header>
-    <div class="container">
-      <a class="logo" href="/" aria-label="Home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" aria-hidden="true"><path d="M7 20 12 4M13 20 18 4"/></svg>
-        <span>DS</span>
-      </a>
-      <button class="theme-toggle" type="button" aria-label="Toggle theme">
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
-    </div>
+  <header class="top">
+    <a class="logo" href="#hello">dhruv<b>.</b></a>
+    <button class="theme" type="button" aria-label="Toggle dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+    </button>
+    <a class="hi" href="mailto:ddhruv8824@gmail.com" data-mail="Hi Dhruv"><i class="dot"></i>Say hi <span aria-hidden="true">👋</span></a>
   </header>
 
-  <main>
-    <div class="container">
-      <section>
-        <div class="avatar" aria-hidden="true">DS</div>
-        <h1>Hey, I'm <span class="name">Dhruv Suthar</span>!</h1>
-        <div class="intro">
-          <p>A full stack AI engineer based in Udaipur, India 🇮🇳</p>
-          <p>I build AI-powered web apps with React, Next.js, Node.js and TypeScript: LLM features, agents and automations that do real work, from the UI to the database and deployment.</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:ddhruv8824@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            Send email
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/ddhruv8824" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            GitHub
-          </a>
+  <main class="track">
+    <div class="stage">
+      <section class="stop hero" id="hello" data-name="Hello" data-say="Chalo, hop in!">
+        <div class="inner">
+          <a class="obj o-laptop" href="#work" aria-label="See my projects"><svg viewBox="0 0 220 150" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6e8ec"/><stop offset="1" stop-color="#a5aab4"/></linearGradient></defs><rect x="26" y="4" width="168" height="112" rx="10" fill="#22252d"/><rect x="33" y="11" width="154" height="98" rx="4" fill="#12151f"/><g stroke-width="5" stroke-linecap="round"><path stroke="#ff8a4c" d="M44 28h26"/><path stroke="#8fa2ff" d="M78 28h42"/><path stroke="#5fd39a" d="M54 43h52"/><path stroke="#d9dbe3" d="M114 43h24"/><path stroke="#d58bff" d="M54 58h30"/><path stroke="#d9dbe3" d="M92 58h58"/><path stroke="#ff6f91" d="M54 73h66"/><path stroke="#ff8a4c" d="M44 88h18"/><path stroke="#5fd39a" d="M70 88h10"/></g><path d="M6 118h208l-9 18a10 10 0 0 1-9 5H24a10 10 0 0 1-9-5Z" fill="url(#g1)"/><path d="M88 118h44l-4 7H92Z" fill="#8c919c"/></svg></a>
+          <a class="obj o-note hand" href="#work" data-open="p-offerloop"><span class="note">currently working on<small>Offerloop</small></span></a>
+          <a class="obj o-neon" href="/PrinceNeonArt" aria-label="Open Prince Neon Art"><svg viewBox="0 0 130 130" aria-hidden="true"><path d="M40 0v24M90 0v24" stroke="#7b808b" stroke-width="2"/><rect x="6" y="22" width="118" height="92" rx="14" fill="#191a26"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#ff4fa3" stroke-width="11" opacity=".28"><path d="M30 46v44h10c26 0 26-44 0-44ZM102 52c-8-12-30-6-26 8 3 10 26 7 26 19 0 14-24 15-29 3"/></g><g stroke="#ffc2e0" stroke-width="4"><path d="M30 46v44h10c26 0 26-44 0-44ZM102 52c-8-12-30-6-26 8 3 10 26 7 26 19 0 14-24 15-29 3"/></g></g></svg></a>
+          <a class="obj o-chai" href="mailto:ddhruv8824@gmail.com" data-mail="Chai?" aria-label="Say hi over chai"><svg viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="g2"><stop stop-color="#a9653a"/><stop offset=".35" stop-color="#d08d58"/><stop offset="1" stop-color="#9c5a32"/></linearGradient></defs><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M38 20q-7-8 0-16M60 18q7-8 0-15"/></g><path d="M8 28h84l-12 94a7 7 0 0 1-7 6H27a7 7 0 0 1-7-6Z" fill="#fff" opacity=".5"/><path d="M13 44h74l-10 74a6 6 0 0 1-6 5H29a6 6 0 0 1-6-5Z" fill="url(#g2)"/><ellipse cx="50" cy="44" rx="37" ry="7" fill="#e0a673"/><g stroke="#fff" stroke-width="3" opacity=".3"><path d="M30 60l5 56M44 62l2 56M57 62l-1 56M71 60l-5 56"/></g><ellipse cx="50" cy="28" rx="42" ry="8" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/></svg></a>
+          <p class="status"><i class="dot"></i><span>Udaipur, India<span id="clock"></span></span><b id="mood"></b></p>
+          <h1>Hi, I'm <span class="name">Dhruv</span>.</h1>
+          <p class="serif role">Full stack AI engineer.</p>
+          <p class="tag">I build AI that does <a href="#work">real work</a>.</p>
+          <p class="cta"><a class="btn go" href="#about">Take the ride →</a><a class="btn" href="#work">Jump to my work</a></p>
         </div>
       </section>
 
-      <section>
-        <div class="section-head">
-          <h2 class="label">Projects</h2>
-          <p>What I'm building right now:</p>
+      <section class="stop" id="about" data-name="About" data-say="That's me, up there.">
+        <div class="inner">
+          <h2 class="hint hand" style="letter-spacing:0">a little about me ✦</h2>
+          <p class="story">I'm <b>Dhruv Suthar</b>, a full stack AI engineer based in <b class="a">Udaipur, India</b>. I build AI-powered web apps with <b>React, Next.js, Node.js</b> and <b>TypeScript</b>: LLM features, <b>agents and automations</b> that do real work, from the UI to the <b>database and deployment</b>. Right now I'm building <b class="a">Offerloop</b>.</p>
+          <p class="find"><a class="pill" href="https://github.com/ddhruv8824" target="_blank" rel="noopener">GitHub ↗</a><a class="pill" href="https://www.linkedin.com/in/dhruv-suthar-57512b232/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="pill" href="mailto:ddhruv8824@gmail.com" data-mail="Hi Dhruv">Email</a></p>
         </div>
-        <article class="card">
-          <div class="card-title">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
-            </div>
-            <h3><a href="https://github.com/ddhruv8824/offerloop" target="_blank" rel="noopener">Offerloop</a></h3>
-            <span class="badge">Building</span>
-          </div>
-          <div class="card-desc">
-            <p>Your job switch, on autopilot, with you in charge. Offerloop finds roles that fit you every morning, asks before it does anything, applies for you and keeps your tracker, resume and interview prep in one place.</p>
-            <ul>
-              <li>Scores live roles from 30+ career pages against your profile</li>
-              <li>Daily automations that wait for your approval before applying</li>
-              <li>Tailors your resume to each job, with a second AI reviewing the edits</li>
-              <li>Tracker synced with Gmail, plus DSA prep for the companies you interview with</li>
-            </ul>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" id="invite" href="mailto:ddhruv8824@gmail.com?subject=Offerloop%20invite%20request&body=Hi%20Dhruv%2C%0A%0AI%27d%20like%20to%20join%20Offerloop.%20Please%20add%20me%20and%20send%20an%20invite%20to%20this%20email%20address.%0A%0AThanks%21" data-gmail="https://mail.google.com/mail/?view=cm&fs=1&to=ddhruv8824@gmail.com&su=Offerloop%20invite%20request&body=Hi%20Dhruv%2C%0A%0AI%27d%20like%20to%20join%20Offerloop.%20Please%20add%20me%20and%20send%20an%20invite%20to%20this%20email%20address.%0A%0AThanks%21" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 22 3l-4 18-7-6-9-3Z"/><path d="m11 15-2 5-2-8"/><path d="m22 3-11 12"/></svg>
-              Request invite
-            </a>
-            <span class="card-note">Opens a ready-to-send email</span>
-          </div>
-          <svg class="card-indicator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
-        </article>
-        <article class="card" style="margin-top: 12px;">
-          <div class="card-title">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg>
-            </div>
-            <h3><a href="/Lagaam">LAGAAM</a></h3>
-            <span class="badge">Live demo</span>
-          </div>
-          <div class="card-desc">
-            <p>Belagaam driving par lagaam. A citizen road-safety platform for Rajasthan: people report dangerous bus driving with photo or video evidence, moderators review every report, and buses with repeated, evidence-backed concerns are flagged for escalation to transport authorities.</p>
-            <ul>
-              <li>Quick 4-step report form built for phones, in Hindi and English</li>
-              <li>Searchable bus registry that only shows reviewed reports, never raw allegations</li>
-              <li>Accident tracker that groups news sources, plus road-safety statistics</li>
-              <li>Moderation dashboard with duplicate merging, audit log and complaint drafting</li>
-            </ul>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="/Lagaam">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
-              Open demo
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/ddhruv8824/Lagaam" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-              Source
-            </a>
-            <span class="card-note">Demo data is fictional and clearly labelled</span>
-          </div>
-          <svg class="card-indicator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
-        </article>
       </section>
 
-      <section>
-        <div class="section-head">
-          <h2 class="label">Find me on</h2>
-          <p>You can find me on the following platforms:</p>
+      <section class="stop" id="work" data-name="Work" data-say="Built these!">
+        <div class="inner">
+          <p class="hint hand">tap a project to look inside ✦</p>
+          <h2>Things I've <span class="serif">built.</span></h2>
+          <div class="work">
+            <a class="proj" href="/offerloop" data-open="p-offerloop"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="26" fill="#16171d"/><path d="M71 48a23 23 0 1 1-8-17.500" fill="none" stroke="#fca311" stroke-width="9" stroke-linecap="round"/><path d="M69 16v19H50" fill="none" stroke="#fca311" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Offerloop</b><span>Your job switch, in one workspace</span></a>
+            <a class="proj" href="/Lagaam" data-open="p-lagaam"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="8" y="14" width="80" height="62" rx="14" fill="#d9480f"/><rect x="15" y="23" width="66" height="24" rx="5" fill="#d8ecf7"/><path d="M48 23v24" stroke="#d9480f" stroke-width="4"/><path d="M8 58h80" stroke="#ffd166" stroke-width="6"/><circle cx="21" cy="67" r="4" fill="#fff3c4"/><circle cx="75" cy="67" r="4" fill="#fff3c4"/><rect x="17" y="74" width="14" height="13" rx="4" fill="#23252c"/><rect x="65" y="74" width="14" height="13" rx="4" fill="#23252c"/></svg><b>LAGAAM</b><span>Road safety for Rajasthan's buses</span></a>
+            <a class="proj" href="/pulsora" data-open="p-pulsora"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#3b36b8"/></linearGradient></defs><circle cx="48" cy="48" r="46" fill="url(#g3)"/><path d="M14 52h15l9-24 16 42 9-18h19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pulsora</b><span>An AI marketing team you approve</span></a>
+            <a class="proj" href="/PrinceNeonArt" data-open="p-neon"><svg viewBox="0 0 96 96" aria-hidden="true"><rect y="8" width="96" height="80" rx="20" fill="#1c1526"/><path d="M48 72C6 46 26 20 48 38 70 20 90 46 48 72Z" fill="none" stroke="#ff3d9a" stroke-width="12" opacity=".3"/><path d="M48 72C6 46 26 20 48 38 70 20 90 46 48 72Z" fill="none" stroke="#ffb3d7" stroke-width="4.500"/></svg><b>Prince Neon Art</b><span>A neon sign studio in Udaipur</span></a>
+          </div>
         </div>
-        <ul class="pills">
-          <li>
-            <a class="pill" href="https://github.com/ddhruv8824" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a class="pill" href="https://www.linkedin.com/in/dhruv-suthar-57512b232/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a class="pill" href="mailto:ddhruv8824@gmail.com">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              Email
-            </a>
-          </li>
-        </ul>
       </section>
 
-      <section class="contact">
-        <div class="section-head">
-          <h2 class="label">Get in touch</h2>
+      <section class="stop" id="tools" data-name="Tools" data-say="My toolbox.">
+        <div class="inner">
+          <h2>Things I build <span class="serif">with.</span></h2>
+          <ul class="tools hand">
+            <li><i style="--c:#0b7285">Re</i>React for the UI</li><li><i style="--c:#16171d">N</i>Next.js for full apps</li><li><i style="--c:#2b63b8">TS</i>TypeScript, end to end</li>
+            <li><i style="--c:#2b7a3d">Js</i>Node.js on the server</li><li><i style="--c:#b8450f">AI</i>LLM features</li><li><i style="--c:#7a35b8">Ag</i>agents that ask first</li>
+            <li><i style="--c:#a61e5b">Au</i>daily automations</li><li><i style="--c:#36507a">DB</i>databases</li><li><i style="--c:#4a4e5a">↑</i>and deployment</li>
+          </ul>
         </div>
-        <p>You can reach me <span class="xs-only">anytime </span>at <a class="text-link" href="mailto:ddhruv8824@gmail.com"><span>ddhruv8824@gmail.com</span></a></p>
-        <p>Open to full stack and AI engineering roles, and interesting projects.</p>
       </section>
+
+      <section class="stop" id="contact" data-name="Say hi" data-say="Let's build something!">
+        <div class="inner">
+          <h2>Let's build <span class="serif">something.</span></h2>
+          <div class="hire">
+            <a href="mailto:ddhruv8824@gmail.com" data-mail="A role for you"><b>Hire me</b><span>Full stack and AI engineering roles.</span></a>
+            <a href="mailto:ddhruv8824@gmail.com" data-mail="A web app project"><b>A web app</b><span>From the UI to the database and deployment.</span></a>
+            <a href="mailto:ddhruv8824@gmail.com" data-mail="AI agents and automation"><b>Agents &amp; automation</b><span>Repeat work, done with your approval.</span></a>
+            <a href="mailto:ddhruv8824@gmail.com" data-mail="Adding AI to a product"><b>AI in your product</b><span>LLM features in an app you already have.</span></a>
+            <a class="last" href="mailto:ddhruv8824@gmail.com" data-mail="An interesting idea"><b>Something else?</b><span>I'm open to interesting projects.</span></a>
+          </div>
+          <p class="after">Or write to <a href="mailto:ddhruv8824@gmail.com">ddhruv8824@gmail.com</a><br>© 2026 Dhruv Suthar · this site is <a href="https://github.com/ddhruv8824/portfolio" target="_blank" rel="noopener">open source</a></p>
+        </div>
+      </section>
+
+      <div class="drive">
+        <svg class="udaipur" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" vector-effect="non-scaling-stroke"><path d="M0 150C60 132 110 128 170 138S270 118 330 110M760 112C820 100 860 92 900 78C930 68 952 68 975 80C1020 100 1070 116 1120 126S1180 136 1200 140M916 70v-16h44v16M912 54h52M920 70v-6a3 3 0 0 1 6 0v6M930 70v-6a3 3 0 0 1 6 0v6M940 70v-6a3 3 0 0 1 6 0v6M950 70v-6a3 3 0 0 1 6 0v6M930 54v-8M946 54v-8M928 46h20M930 46C930 37.2 936.08 34.8 938 30.8C939.92 34.8 946 37.2 946 46M938 30.8v-4M917 54v-5M925 54v-5M915 49h12M917 49C917 44.6 920.04 43.4 921 41.4C921.96 43.4 925 44.6 925 49M921 41.4v-4M951 54v-5M959 54v-5M949 49h12M951 49C951 44.6 954.04 43.4 955 41.4C955.96 43.4 959 44.6 959 49M955 41.4v-4M330 170V128H370V104H420V88H450V96H520V72H560V92H630V80H665V108H720V126H750V170M332 134H368M335.4 154v-6a3.2 3.2 0 0 1 6.4 0v6M346.8 154v-6a3.2 3.2 0 0 1 6.4 0v6M358.2 154v-6a3.2 3.2 0 0 1 6.4 0v6M344 128v-8.4M356 128v-8.4M342 119.6h16M344 119.6C344 113 348.56 111.2 350 108.2C351.44 111.2 356 113 356 119.6M350 108.2v-4M372 110H418M374.7 130v-6a3.2 3.2 0 0 1 6.4 0v6M386.1 130v-6a3.2 3.2 0 0 1 6.4 0v6M397.5 130v-6a3.2 3.2 0 0 1 6.4 0v6M408.9 130v-6a3.2 3.2 0 0 1 6.4 0v6M374.7 148v-6a3.2 3.2 0 0 1 6.4 0v6M386.1 148v-6a3.2 3.2 0 0 1 6.4 0v6M397.5 148v-6a3.2 3.2 0 0 1 6.4 0v6M408.9 148v-6a3.2 3.2 0 0 1 6.4 0v6M389 104v-8.4M401 104v-8.4M387 95.6h16M389 95.6C389 89 393.56 87.2 395 84.2C396.44 87.2 401 89 401 95.6M395 84.2v-4M422 94H448M426.1 114v-6a3.2 3.2 0 0 1 6.4 0v6M437.5 114v-6a3.2 3.2 0 0 1 6.4 0v6M426.1 132v-6a3.2 3.2 0 0 1 6.4 0v6M437.5 132v-6a3.2 3.2 0 0 1 6.4 0v6M426.1 150v-6a3.2 3.2 0 0 1 6.4 0v6M437.5 150v-6a3.2 3.2 0 0 1 6.4 0v6M424 88v-7M434 88v-7M422 81h14M424 81C424 75.5 427.8 74 429 71.5C430.2 74 434 75.5 434 81M429 71.5v-4M436 88v-7M446 88v-7M434 81h14M436 81C436 75.5 439.8 74 441 71.5C442.2 74 446 75.5 446 81M441 71.5v-4M452 102H518M459 122v-6a3.2 3.2 0 0 1 6.4 0v6M470.4 122v-6a3.2 3.2 0 0 1 6.4 0v6M481.8 122v-6a3.2 3.2 0 0 1 6.4 0v6M493.2 122v-6a3.2 3.2 0 0 1 6.4 0v6M504.6 122v-6a3.2 3.2 0 0 1 6.4 0v6M459 140v-6a3.2 3.2 0 0 1 6.4 0v6M470.4 140v-6a3.2 3.2 0 0 1 6.4 0v6M481.8 140v-6a3.2 3.2 0 0 1 6.4 0v6M493.2 140v-6a3.2 3.2 0 0 1 6.4 0v6M504.6 140v-6a3.2 3.2 0 0 1 6.4 0v6M454 96v-7M464 96v-7M452 89h14M454 89C454 83.5 457.8 82 459 79.5C460.2 82 464 83.5 464 89M459 79.5v-4M506 96v-7M516 96v-7M504 89h14M506 89C506 83.5 509.8 82 511 79.5C512.2 82 516 83.5 516 89M511 79.5v-4M477 96v-11.2M493 96v-11.2M475 84.8h20M477 84.8C477 76 483.08 73.6 485 69.6C486.92 73.6 493 76 493 84.8M485 69.6v-4M522 78H558M525.4 98v-6a3.2 3.2 0 0 1 6.4 0v6M536.8 98v-6a3.2 3.2 0 0 1 6.4 0v6M548.2 98v-6a3.2 3.2 0 0 1 6.4 0v6M525.4 116v-6a3.2 3.2 0 0 1 6.4 0v6M536.8 116v-6a3.2 3.2 0 0 1 6.4 0v6M548.2 116v-6a3.2 3.2 0 0 1 6.4 0v6M525.4 134v-6a3.2 3.2 0 0 1 6.4 0v6M536.8 134v-6a3.2 3.2 0 0 1 6.4 0v6M548.2 134v-6a3.2 3.2 0 0 1 6.4 0v6M525.4 152v-6a3.2 3.2 0 0 1 6.4 0v6M536.8 152v-6a3.2 3.2 0 0 1 6.4 0v6M548.2 152v-6a3.2 3.2 0 0 1 6.4 0v6M524 72v-7M534 72v-7M522 65h14M524 65C524 59.5 527.8 58 529 55.5C530.2 58 534 59.5 534 65M529 55.5v-4M546 72v-7M556 72v-7M544 65h14M546 65C546 59.5 549.8 58 551 55.5C552.2 58 556 59.5 556 65M551 55.5v-4M562 98H628M569 118v-6a3.2 3.2 0 0 1 6.4 0v6M580.4 118v-6a3.2 3.2 0 0 1 6.4 0v6M591.8 118v-6a3.2 3.2 0 0 1 6.4 0v6M603.2 118v-6a3.2 3.2 0 0 1 6.4 0v6M614.6 118v-6a3.2 3.2 0 0 1 6.4 0v6M569 136v-6a3.2 3.2 0 0 1 6.4 0v6M580.4 136v-6a3.2 3.2 0 0 1 6.4 0v6M591.8 136v-6a3.2 3.2 0 0 1 6.4 0v6M603.2 136v-6a3.2 3.2 0 0 1 6.4 0v6M614.6 136v-6a3.2 3.2 0 0 1 6.4 0v6M569 154v-6a3.2 3.2 0 0 1 6.4 0v6M580.4 154v-6a3.2 3.2 0 0 1 6.4 0v6M591.8 154v-6a3.2 3.2 0 0 1 6.4 0v6M603.2 154v-6a3.2 3.2 0 0 1 6.4 0v6M614.6 154v-6a3.2 3.2 0 0 1 6.4 0v6M564 92v-7M574 92v-7M562 85h14M564 85C564 79.5 567.8 78 569 75.5C570.2 78 574 79.5 574 85M569 75.5v-4M616 92v-7M626 92v-7M614 85h14M616 85C616 79.5 619.8 78 621 75.5C622.2 78 626 79.5 626 85M621 75.5v-4M587 92v-11.2M603 92v-11.2M585 80.8h20M587 80.8C587 72 593.08 69.6 595 65.6C596.92 69.6 603 72 603 80.8M595 65.6v-4M632 86H663M638.6 106v-6a3.2 3.2 0 0 1 6.4 0v6M650 106v-6a3.2 3.2 0 0 1 6.4 0v6M638.6 124v-6a3.2 3.2 0 0 1 6.4 0v6M650 124v-6a3.2 3.2 0 0 1 6.4 0v6M638.6 142v-6a3.2 3.2 0 0 1 6.4 0v6M650 142v-6a3.2 3.2 0 0 1 6.4 0v6M634 80v-7M644 80v-7M632 73h14M634 73C634 67.5 637.8 66 639 63.5C640.2 66 644 67.5 644 73M639 63.5v-4M651 80v-7M661 80v-7M649 73h14M651 73C651 67.5 654.8 66 656 63.5C657.2 66 661 67.5 661 73M656 63.5v-4M667 114H718M672.2 134v-6a3.2 3.2 0 0 1 6.4 0v6M683.6 134v-6a3.2 3.2 0 0 1 6.4 0v6M695 134v-6a3.2 3.2 0 0 1 6.4 0v6M706.4 134v-6a3.2 3.2 0 0 1 6.4 0v6M672.2 152v-6a3.2 3.2 0 0 1 6.4 0v6M683.6 152v-6a3.2 3.2 0 0 1 6.4 0v6M695 152v-6a3.2 3.2 0 0 1 6.4 0v6M706.4 152v-6a3.2 3.2 0 0 1 6.4 0v6M686.5 108v-8.4M698.5 108v-8.4M684.5 99.6h16M686.5 99.6C686.5 93 691.06 91.2 692.5 88.2C693.94 91.2 698.5 93 698.5 99.6M692.5 88.2v-4M722 132H748M726.1 152v-6a3.2 3.2 0 0 1 6.4 0v6M737.5 152v-6a3.2 3.2 0 0 1 6.4 0v6M318 170h12v-5h-6M750 165h6v5h10M810 170v-4h100v4M816 166v-22h88v22M812 144h96M821 166v-9a4 4 0 0 1 8 0v9M835 166v-9a4 4 0 0 1 8 0v9M849 166v-9a4 4 0 0 1 8 0v9M863 166v-9a4 4 0 0 1 8 0v9M877 166v-9a4 4 0 0 1 8 0v9M891 166v-9a4 4 0 0 1 8 0v9M820 144v-8.4M832 144v-8.4M818 135.6h16M820 135.6C820 129 824.56 127.2 826 124.2C827.44 127.2 832 129 832 135.6M826 124.2v-4M888 144v-8.4M900 144v-8.4M886 135.6h16M888 135.6C888 129 892.56 127.2 894 124.2C895.44 127.2 900 129 900 135.6M894 124.2v-4M849 144v-10M871 144v-10M847 134h26M849 134C849 121.9 857.36 118.6 860 113.1C862.64 118.6 871 121.9 871 134M860 113.1v-4M814 170v-2M822 170v-2M830 170v-2M838 170v-2M846 170v-2M854 170v-2M862 170v-2M870 170v-2M878 170v-2M886 170v-2M894 170v-2M902 170v-2M0 170H1200M1080 48a18 18 0 1 1 -0.1 0"/><path class="ripple r0" d="M120 180h60M205 180h30M380 182h90M500 182h40M640 180h70M800 182h50M980 180h80M1100 182h40"/><path class="ripple r1" d="M60 192h40M300 193h70M560 192h50M720 194h40M900 193h60M1060 192h50"/><path class="ripple r2" d="M180 204h30M470 204h40M860 205h30M1000 204h40"/><path class="boat" d="M982 166Q1010 178 1038 166M996 168v-12M1020 168v-12M992 156Q1008 148 1024 156"/><g class="bird b0"><path d="M560 30q6-6 12 0q6-6 12 0"/></g><g class="bird b1"><path d="M600 46q4-4 8 0q4-4 8 0"/></g><g class="bird b2"><path d="M180 60q5-5 10 0q5-5 10 0"/></g></svg>
+        <canvas aria-hidden="true"></canvas>
+        <div class="say" aria-hidden="true"></div>
+        <button class="auto" type="button" aria-label="Honk the auto-rickshaw">
+          <svg viewBox="0 0 230 170" aria-hidden="true">
+            <g class="body">
+              <path d="M34 70h122v62H34Z" fill="#2a2d36"/>
+              <!-- passenger -->
+              <g><path d="M66 132c-2-32 6-42 20-42s22 10 20 42Z" fill="#2f6fb5"/><circle cx="87" cy="74" r="14" fill="#a86a43"/><path d="M72 74c-3-20 28-24 30-5-9 0-15-2-19-5-2 5-6 8-11 10Z" fill="#17181c"/><g fill="none" stroke="#17181c" stroke-width="2"><circle cx="88" cy="76" r="4.500"/><circle cx="98" cy="76" r="4.500"/></g><path d="M91 83q4 3 7 0" fill="none" stroke="#6b3d22" stroke-width="2" stroke-linecap="round"/><path class="wave" d="M100 102q17-6 16-25" fill="none" stroke="#a86a43" stroke-width="8" stroke-linecap="round"/></g>
+              <path d="M16 62C20 34 40 24 66 23h72c22 0 34 14 43 42l-9 2c-8-20-15-28-32-28H44c-10 0-14 10-14 26v28H14Z" fill="#f7c21a"/>
+              <path d="M140 38c17 0 25 9 33 30l8 24h-42Z" fill="#cfe5f2" opacity=".85"/><path d="M139 38v56" stroke="#1c3b2c" stroke-width="5"/>
+              <path d="M12 92h46v28h70V94h52c18 3 30 15 33 37 1 7-3 11-9 11H22c-8 0-12-5-12-12Z" fill="#1f7a4d"/>
+              <path d="M12 104h46M128 106h73" stroke="#f7c21a" stroke-width="5"/>
+              <circle cx="203" cy="117" r="7" fill="#fff3c4" stroke="#1c3b2c" stroke-width="2"/><rect x="8" y="110" width="6" height="12" rx="2" fill="#e03131"/>
+              <path d="M172 142c0-24 40-24 42 0" fill="#165c39"/>
+            </g>
+            <g class="wheel"><circle cx="48" cy="148" r="21" fill="#1b1c20"/><circle cx="48" cy="148" r="10" fill="#c9ccd3"/><path d="M48 138v20M38 148h20" stroke="#6d727d" stroke-width="3"/></g>
+            <g class="wheel"><circle cx="192" cy="148" r="21" fill="#1b1c20"/><circle cx="192" cy="148" r="10" fill="#c9ccd3"/><path d="M192 138v20M182 148h20" stroke="#6d727d" stroke-width="3"/></g>
+          </svg>
+        </button>
+        <p class="tip">scroll or drag to drive · ← → · tap to honk</p>
+        <nav class="stops" aria-label="Stops"><span></span></nav>
+      </div>
     </div>
   </main>
 
-  <footer>
-    <div class="skyline">
-      <svg class="udaipur" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" vector-effect="non-scaling-stroke"><path d="M0 150C60 132 110 128 170 138S270 118 330 110M760 112C820 100 860 92 900 78C930 68 952 68 975 80C1020 100 1070 116 1120 126S1180 136 1200 140M916 70v-16h44v16M912 54h52M920 70v-6a3 3 0 0 1 6 0v6M930 70v-6a3 3 0 0 1 6 0v6M940 70v-6a3 3 0 0 1 6 0v6M950 70v-6a3 3 0 0 1 6 0v6M930 54v-8M946 54v-8M928 46h20M930 46C930 37.2 936.08 34.8 938 30.8C939.92 34.8 946 37.2 946 46M938 30.8v-4M917 54v-5M925 54v-5M915 49h12M917 49C917 44.6 920.04 43.4 921 41.4C921.96 43.4 925 44.6 925 49M921 41.4v-4M951 54v-5M959 54v-5M949 49h12M951 49C951 44.6 954.04 43.4 955 41.4C955.96 43.4 959 44.6 959 49M955 41.4v-4M330 170V128H370V104H420V88H450V96H520V72H560V92H630V80H665V108H720V126H750V170M332 134H368M335.4 154v-6a3.2 3.2 0 0 1 6.4 0v6M346.8 154v-6a3.2 3.2 0 0 1 6.4 0v6M358.2 154v-6a3.2 3.2 0 0 1 6.4 0v6M344 128v-8.4M356 128v-8.4M342 119.6h16M344 119.6C344 113 348.56 111.2 350 108.2C351.44 111.2 356 113 356 119.6M350 108.2v-4M372 110H418M374.7 130v-6a3.2 3.2 0 0 1 6.4 0v6M386.1 130v-6a3.2 3.2 0 0 1 6.4 0v6M397.5 130v-6a3.2 3.2 0 0 1 6.4 0v6M408.9 130v-6a3.2 3.2 0 0 1 6.4 0v6M374.7 148v-6a3.2 3.2 0 0 1 6.4 0v6M386.1 148v-6a3.2 3.2 0 0 1 6.4 0v6M397.5 148v-6a3.2 3.2 0 0 1 6.4 0v6M408.9 148v-6a3.2 3.2 0 0 1 6.4 0v6M389 104v-8.4M401 104v-8.4M387 95.6h16M389 95.6C389 89 393.56 87.2 395 84.2C396.44 87.2 401 89 401 95.6M395 84.2v-4M422 94H448M426.1 114v-6a3.2 3.2 0 0 1 6.4 0v6M437.5 114v-6a3.2 3.2 0 0 1 6.4 0v6M426.1 132v-6a3.2 3.2 0 0 1 6.4 0v6M437.5 132v-6a3.2 3.2 0 0 1 6.4 0v6M426.1 150v-6a3.2 3.2 0 0 1 6.4 0v6M437.5 150v-6a3.2 3.2 0 0 1 6.4 0v6M424 88v-7M434 88v-7M422 81h14M424 81C424 75.5 427.8 74 429 71.5C430.2 74 434 75.5 434 81M429 71.5v-4M436 88v-7M446 88v-7M434 81h14M436 81C436 75.5 439.8 74 441 71.5C442.2 74 446 75.5 446 81M441 71.5v-4M452 102H518M459 122v-6a3.2 3.2 0 0 1 6.4 0v6M470.4 122v-6a3.2 3.2 0 0 1 6.4 0v6M481.8 122v-6a3.2 3.2 0 0 1 6.4 0v6M493.2 122v-6a3.2 3.2 0 0 1 6.4 0v6M504.6 122v-6a3.2 3.2 0 0 1 6.4 0v6M459 140v-6a3.2 3.2 0 0 1 6.4 0v6M470.4 140v-6a3.2 3.2 0 0 1 6.4 0v6M481.8 140v-6a3.2 3.2 0 0 1 6.4 0v6M493.2 140v-6a3.2 3.2 0 0 1 6.4 0v6M504.6 140v-6a3.2 3.2 0 0 1 6.4 0v6M454 96v-7M464 96v-7M452 89h14M454 89C454 83.5 457.8 82 459 79.5C460.2 82 464 83.5 464 89M459 79.5v-4M506 96v-7M516 96v-7M504 89h14M506 89C506 83.5 509.8 82 511 79.5C512.2 82 516 83.5 516 89M511 79.5v-4M477 96v-11.2M493 96v-11.2M475 84.8h20M477 84.8C477 76 483.08 73.6 485 69.6C486.92 73.6 493 76 493 84.8M485 69.6v-4M522 78H558M525.4 98v-6a3.2 3.2 0 0 1 6.4 0v6M536.8 98v-6a3.2 3.2 0 0 1 6.4 0v6M548.2 98v-6a3.2 3.2 0 0 1 6.4 0v6M525.4 116v-6a3.2 3.2 0 0 1 6.4 0v6M536.8 116v-6a3.2 3.2 0 0 1 6.4 0v6M548.2 116v-6a3.2 3.2 0 0 1 6.4 0v6M525.4 134v-6a3.2 3.2 0 0 1 6.4 0v6M536.8 134v-6a3.2 3.2 0 0 1 6.4 0v6M548.2 134v-6a3.2 3.2 0 0 1 6.4 0v6M525.4 152v-6a3.2 3.2 0 0 1 6.4 0v6M536.8 152v-6a3.2 3.2 0 0 1 6.4 0v6M548.2 152v-6a3.2 3.2 0 0 1 6.4 0v6M524 72v-7M534 72v-7M522 65h14M524 65C524 59.5 527.8 58 529 55.5C530.2 58 534 59.5 534 65M529 55.5v-4M546 72v-7M556 72v-7M544 65h14M546 65C546 59.5 549.8 58 551 55.5C552.2 58 556 59.5 556 65M551 55.5v-4M562 98H628M569 118v-6a3.2 3.2 0 0 1 6.4 0v6M580.4 118v-6a3.2 3.2 0 0 1 6.4 0v6M591.8 118v-6a3.2 3.2 0 0 1 6.4 0v6M603.2 118v-6a3.2 3.2 0 0 1 6.4 0v6M614.6 118v-6a3.2 3.2 0 0 1 6.4 0v6M569 136v-6a3.2 3.2 0 0 1 6.4 0v6M580.4 136v-6a3.2 3.2 0 0 1 6.4 0v6M591.8 136v-6a3.2 3.2 0 0 1 6.4 0v6M603.2 136v-6a3.2 3.2 0 0 1 6.4 0v6M614.6 136v-6a3.2 3.2 0 0 1 6.4 0v6M569 154v-6a3.2 3.2 0 0 1 6.4 0v6M580.4 154v-6a3.2 3.2 0 0 1 6.4 0v6M591.8 154v-6a3.2 3.2 0 0 1 6.4 0v6M603.2 154v-6a3.2 3.2 0 0 1 6.4 0v6M614.6 154v-6a3.2 3.2 0 0 1 6.4 0v6M564 92v-7M574 92v-7M562 85h14M564 85C564 79.5 567.8 78 569 75.5C570.2 78 574 79.5 574 85M569 75.5v-4M616 92v-7M626 92v-7M614 85h14M616 85C616 79.5 619.8 78 621 75.5C622.2 78 626 79.5 626 85M621 75.5v-4M587 92v-11.2M603 92v-11.2M585 80.8h20M587 80.8C587 72 593.08 69.6 595 65.6C596.92 69.6 603 72 603 80.8M595 65.6v-4M632 86H663M638.6 106v-6a3.2 3.2 0 0 1 6.4 0v6M650 106v-6a3.2 3.2 0 0 1 6.4 0v6M638.6 124v-6a3.2 3.2 0 0 1 6.4 0v6M650 124v-6a3.2 3.2 0 0 1 6.4 0v6M638.6 142v-6a3.2 3.2 0 0 1 6.4 0v6M650 142v-6a3.2 3.2 0 0 1 6.4 0v6M634 80v-7M644 80v-7M632 73h14M634 73C634 67.5 637.8 66 639 63.5C640.2 66 644 67.5 644 73M639 63.5v-4M651 80v-7M661 80v-7M649 73h14M651 73C651 67.5 654.8 66 656 63.5C657.2 66 661 67.5 661 73M656 63.5v-4M667 114H718M672.2 134v-6a3.2 3.2 0 0 1 6.4 0v6M683.6 134v-6a3.2 3.2 0 0 1 6.4 0v6M695 134v-6a3.2 3.2 0 0 1 6.4 0v6M706.4 134v-6a3.2 3.2 0 0 1 6.4 0v6M672.2 152v-6a3.2 3.2 0 0 1 6.4 0v6M683.6 152v-6a3.2 3.2 0 0 1 6.4 0v6M695 152v-6a3.2 3.2 0 0 1 6.4 0v6M706.4 152v-6a3.2 3.2 0 0 1 6.4 0v6M686.5 108v-8.4M698.5 108v-8.4M684.5 99.6h16M686.5 99.6C686.5 93 691.06 91.2 692.5 88.2C693.94 91.2 698.5 93 698.5 99.6M692.5 88.2v-4M722 132H748M726.1 152v-6a3.2 3.2 0 0 1 6.4 0v6M737.5 152v-6a3.2 3.2 0 0 1 6.4 0v6M318 170h12v-5h-6M750 165h6v5h10M810 170v-4h100v4M816 166v-22h88v22M812 144h96M821 166v-9a4 4 0 0 1 8 0v9M835 166v-9a4 4 0 0 1 8 0v9M849 166v-9a4 4 0 0 1 8 0v9M863 166v-9a4 4 0 0 1 8 0v9M877 166v-9a4 4 0 0 1 8 0v9M891 166v-9a4 4 0 0 1 8 0v9M820 144v-8.4M832 144v-8.4M818 135.6h16M820 135.6C820 129 824.56 127.2 826 124.2C827.44 127.2 832 129 832 135.6M826 124.2v-4M888 144v-8.4M900 144v-8.4M886 135.6h16M888 135.6C888 129 892.56 127.2 894 124.2C895.44 127.2 900 129 900 135.6M894 124.2v-4M849 144v-10M871 144v-10M847 134h26M849 134C849 121.9 857.36 118.6 860 113.1C862.64 118.6 871 121.9 871 134M860 113.1v-4M814 170v-2M822 170v-2M830 170v-2M838 170v-2M846 170v-2M854 170v-2M862 170v-2M870 170v-2M878 170v-2M886 170v-2M894 170v-2M902 170v-2M0 170H1200M1080 48a18 18 0 1 1 -0.1 0"/><path class="ripple r0" d="M120 180h60M205 180h30M380 182h90M500 182h40M640 180h70M800 182h50M980 180h80M1100 182h40"/><path class="ripple r1" d="M60 192h40M300 193h70M560 192h50M720 194h40M900 193h60M1060 192h50"/><path class="ripple r2" d="M180 204h30M470 204h40M860 205h30M1000 204h40"/><path class="boat" d="M982 166Q1010 178 1038 166M996 168v-12M1020 168v-12M992 156Q1008 148 1024 156"/><g class="bird b0"><path d="M560 30q6-6 12 0q6-6 12 0"/></g><g class="bird b1"><path d="M600 46q4-4 8 0q4-4 8 0"/></g><g class="bird b2"><path d="M180 60q5-5 10 0q5-5 10 0"/></g></svg>
-    </div>
-    <div class="container">
-      <p>
-        <span>© 2026 Built with</span>
-        <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-label="love"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 4.4 2.5h1.6c.8-1.4 2.3-2.5 4.4-2.5 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21Z"/></svg>
-        <span>by Dhruv</span>
-      </p>
-      <p>
-        This website is
-        <a class="text-link" href="https://github.com/ddhruv8824/portfolio" target="_blank" rel="noopener">
-          <span>open source</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9M12 12v3"/></svg>
-        </a>
-      </p>
-    </div>
-  </footer>
+  <dialog id="p-offerloop" aria-labelledby="t1"><button class="x" aria-label="Close">✕</button><h3 id="t1">Offerloop <small>building</small></h3>
+    <p>Your job switch, on autopilot, with you in charge. Offerloop finds roles that fit you every morning, asks before it does anything, applies for you and keeps your tracker, resume and interview prep in one place.</p>
+    <ul><li>Scores live roles from 30+ career pages against your profile</li><li>Daily automations that wait for your approval before applying</li><li>Tailors your resume to each job, with a second AI reviewing the edits</li><li>Tracker synced with Gmail, plus DSA prep for the companies you interview with</li></ul>
+    <p class="cta"><a class="btn go" href="/offerloop">Open Offerloop</a><a class="btn" href="mailto:ddhruv8824@gmail.com" data-mail="Offerloop invite request" data-body="Hi Dhruv,&#10;&#10;I'd like to join Offerloop. Please add me and send an invite to this email address.&#10;&#10;Thanks!">Request invite</a><a class="btn" href="https://github.com/ddhruv8824/offerloop" target="_blank" rel="noopener">Source</a></p></dialog>
+  <dialog id="p-lagaam" aria-labelledby="t2"><button class="x" aria-label="Close">✕</button><h3 id="t2">LAGAAM <small>live demo</small></h3>
+    <p>Belagaam driving par lagaam. A citizen road-safety platform for Rajasthan: people report dangerous bus driving with photo or video evidence, moderators review every report, and buses with repeated, evidence-backed concerns are flagged for escalation to transport authorities.</p>
+    <ul><li>Quick 4-step report form built for phones, in Hindi and English</li><li>Searchable bus registry that only shows reviewed reports, never raw allegations</li><li>Accident tracker that groups news sources, plus road-safety statistics</li><li>Moderation dashboard with duplicate merging, audit log and complaint drafting</li></ul>
+    <p class="cta"><a class="btn go" href="/Lagaam">Open demo</a><a class="btn" href="https://github.com/ddhruv8824/Lagaam" target="_blank" rel="noopener">Source</a></p><p>Demo data is fictional and clearly labelled.</p></dialog>
+  <dialog id="p-pulsora" aria-labelledby="t3"><button class="x" aria-label="Close">✕</button><h3 id="t3">Pulsora <small>private preview</small></h3>
+    <p>An AI Chief Marketing Officer. It reads your website, writes the plan and drafts your marketing for each channel. You approve, then post.</p>
+    <ul><li>Five strategy documents, written before a single post</li><li>Six agents: blog, X, LinkedIn, Reddit, Hacker News and AI search</li><li>Website audit with 14 SEO and AI-search checks</li><li>One approval queue; nothing is published for you</li></ul>
+    <p class="cta"><a class="btn go" href="/pulsora">Open Pulsora</a><a class="btn" href="https://github.com/ddhruv8824/Pulsora" target="_blank" rel="noopener">Source</a></p></dialog>
+  <dialog id="p-neon" aria-labelledby="t4"><button class="x" aria-label="Close">✕</button><h3 id="t4">Prince Neon Art <small>live</small></h3>
+    <p>Website for a neon sign studio in Udaipur that makes custom neon for destination weddings, events, cafés and shops.</p>
+    <ul><li>"See your name in neon" live preview</li><li>Photo gallery of the studio's work</li><li>Order flow with quotes over WhatsApp</li></ul>
+    <p class="cta"><a class="btn go" href="/PrinceNeonArt">Open website</a></p></dialog>
+  <dialog id="mail" aria-labelledby="t5"><button class="x" aria-label="Close">✕</button><h3 id="t5">Email Dhruv</h3><p>ddhruv8824@gmail.com</p>
+    <p class="cta"><a class="btn go" id="m-gmail" target="_blank" rel="noopener">Gmail</a><a class="btn" id="m-app">Mail app</a><button class="btn" id="m-copy" type="button">Copy address</button></p></dialog>
 
   <script>
-    // Request invite: Gmail compose on desktop, the phone's mail app (mailto) on touch devices
-    (function () {
-      var a = document.getElementById('invite');
-      if (window.matchMedia('(pointer: fine)').matches) a.href = a.dataset.gmail;
-    })();
-    // End the background landscape just above the footer's Udaipur skyline, so the two never overlap
-    (function () {
-      var bg = document.querySelector('.india-bg'), sky = document.querySelector('.skyline');
-      if (!bg || !sky) return;
-      function fade() {
-        var cut = Math.min(sky.getBoundingClientRect().top + 20, window.innerHeight);
-        bg.style.setProperty('--cut', Math.max(0, cut).toFixed(0) + 'px');
-      }
-      window.addEventListener('scroll', fade, { passive: true });
-      window.addEventListener('resize', fade);
-      fade();
-    })();
-    // Gentle depth: background layers drift with the mouse and scroll, nearer layers move more
-    (function () {
-      var layers = document.querySelectorAll('.india .layer');
-      if (!layers.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var mx = 0, my = 0, queued = false;
-      function paint() {
-        queued = false;
-        var sy = window.scrollY;
-        layers.forEach(function (l) {
-          var d = parseFloat(l.dataset.depth) || 0;
-          l.style.transform = 'translate(' + (mx * d * 14).toFixed(1) + 'px,' + (my * d * 10 - sy * d * 0.06).toFixed(1) + 'px)';
-        });
-      }
-      function queue() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
-      window.addEventListener('mousemove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; queue(); }, { passive: true });
-      window.addEventListener('scroll', queue, { passive: true });
-    })();
-    document.querySelector('.theme-toggle').addEventListener('click', function () {
-      var dark = document.documentElement.classList.toggle('dark');
+  (function () {
+    var root = document.documentElement, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+    var MAIL = 'ddhruv8824@gmail.com';
+
+    // Theme
+    $('.theme').addEventListener('click', function () {
+      var dark = root.classList.toggle('dark');
       try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      paint();
     });
+
+    // Udaipur time
+    function clock() {
+      var o = { timeZone: 'Asia/Kolkata' }, d = new Date();
+      $('#clock').textContent = ' · ' + d.toLocaleTimeString('en-US', { timeZone: o.timeZone, hour: 'numeric', minute: '2-digit' }).toLowerCase();
+      var h = +d.toLocaleString('en-US', { timeZone: o.timeZone, hour: 'numeric', hourCycle: 'h23' });
+      $('#mood').textContent = h < 7 ? 'Probably asleep.' : h < 10 ? 'Probably on the first chai.' : h < 13 ? 'Probably shipping something.' : h < 15 ? 'Probably at lunch.' : h < 19 ? 'Probably talking to an agent.' : h < 22 ? 'Probably fixing one last bug.' : 'Probably still coding.';
+    }
+    clock(); setInterval(clock, 30000);
+
+    // Dialogs
+    function open(d) { $$('dialog[open]').forEach(function (x) { x.close(); }); d.showModal(); }
+    $$('dialog').forEach(function (d) {
+      d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.x')) d.close(); });
+    });
+    $$('[data-open]').forEach(function (a) {
+      a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open($('#' + a.dataset.open)); });
+    });
+    $$('[data-mail]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var su = encodeURIComponent(a.dataset.mail), b = encodeURIComponent(a.dataset.body || 'Hi Dhruv,\n\n');
+        $('#m-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL + '&su=' + su + '&body=' + b;
+        $('#m-app').href = 'mailto:' + MAIL + '?subject=' + su + '&body=' + b;
+        $('#m-copy').textContent = 'Copy address';
+        open($('#mail'));
+      });
+    });
+    $('#m-copy').addEventListener('click', function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(MAIL) : Promise.reject()).then(function () { b.textContent = 'Copied ✓'; }, function () { b.textContent = MAIL; });
+    });
+
+    // The ride: scrolling moves the road, and each stop slides through
+    var track = $('.track'), stage = $('.stage'), stops = $$('.stop'), auto = $('.auto'), wheels = $$('.wheel'), say = $('.say'), cv = $('canvas'), ctx = cv.getContext('2d'), sky = $('.udaipur'), nav = $('.stops');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var W, H, L, on = false, cur = 0, now = -1, raf = 0, sayTimer = 0;
+    var stones = stops.map(function (s, i) {
+      var e = document.createElement('div'); e.className = 'stone'; e.setAttribute('aria-hidden', 'true');
+      e.innerHTML = s.dataset.name + '<em>' + i + ' km</em>'; auto.before(e); return e;
+    });
+    var dots = stops.map(function (s, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', s.dataset.name);
+      b.addEventListener('click', function () { go(i); }); nav.appendChild(b); return b;
+    });
+
+    function roadY(x) {
+      var ramp = Math.min(1, Math.max(0, (x - W * .45) / 500));
+      return H * .895 - ramp * H * .028 * (Math.sin(x / 290) + .55 * Math.sin(x / 163 + 1) + .6);
+    }
+    function speed() { return W < 861 ? .9 : 1.25; }
+    function autoX() { return W < 861 ? 12 : W * .1; }
+
+    function layout() {
+      W = window.innerWidth;
+      root.classList.add('ride');
+      stops.forEach(function (s) { s.inert = false; s.style.cssText = ''; });
+      H = stage.clientHeight;
+      // Pin only if every stop fits its space; otherwise fall back to a normal page
+      on = stops.every(function (s) { return s.firstElementChild.offsetHeight <= s.clientHeight - parseFloat(getComputedStyle(s).paddingTop) + 2; });
+      root.classList.toggle('ride', on);
+      if (!on) { track.style.height = ''; return; }
+      L = H * 1.2;
+      track.style.height = (stops.length - 1) * L + H + 'px';
+      var r = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      cur = window.scrollY; now = -1; paint();
+    }
+
+    function paint() {
+      if (!on) return;
+      var raw = Math.max(0, Math.min(stops.length - 1, cur / L)), i = Math.floor(raw), f = raw - i;
+      // Hold each stop for a while, then ease to the next
+      var t = Math.max(0, Math.min(1, (f - .22) / .56)), p = i + t * t * (3 - 2 * t);
+      stops.forEach(function (s, k) {
+        var d = k - p, a = Math.max(0, 1 - Math.abs(d) * 1.7);
+        s.style.transform = 'translate3d(' + (still.matches ? 0 : d * W * .85) + 'px,0,0)';
+        s.style.opacity = a; s.style.visibility = a ? 'visible' : 'hidden';
+        s.inert = Math.abs(d) > .4;
+      });
+      var css = getComputedStyle(root), x0 = cur * speed(), x;
+      ctx.clearRect(0, 0, W, H);
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for (x = 0; x <= W + 12; x += 12) ctx.lineTo(x, roadY(x + x0));
+      ctx.lineTo(W, H); ctx.fillStyle = css.getPropertyValue('--ground'); ctx.fill();
+      ctx.strokeStyle = css.getPropertyValue('--road'); ctx.lineWidth = W < 861 ? 4 : 6; ctx.lineCap = 'round';
+      for (var k = Math.floor(x0 / 44) - 1; k * 44 < x0 + W; k++) {
+        ctx.beginPath(); ctx.moveTo(k * 44 - x0, roadY(k * 44));
+        ctx.lineTo(k * 44 + 12 - x0, roadY(k * 44 + 12)); ctx.lineTo(k * 44 + 24 - x0, roadY(k * 44 + 24)); ctx.stroke();
+      }
+      sky.style.transform = 'translate3d(' + (-cur * .06) + 'px,0,0)';
+      var w = auto.offsetWidth, h = auto.offsetHeight, ax = autoX(), l = x0 + ax + w * .21, r = x0 + ax + w * .835;
+      var yl = roadY(l), yr = roadY(r), ang = Math.atan2(yr - yl, r - l), mid = (yl + yr) / 2;
+      auto.style.transform = 'translate3d(' + ax + 'px,' + (mid - h) + 'px,0) rotate(' + ang + 'rad)';
+      wheels.forEach(function (g) { g.style.transform = 'rotate(' + x0 / (w * .091) + 'rad)'; });
+      say.style.transform = 'translate3d(' + (W < 861 ? ax + w + 6 : ax + w * .42) + 'px,' + (W < 861 ? mid - h : mid - h - 26) + 'px,0)';
+      stones.forEach(function (e, k) {
+        var wx = k * L * speed() + ax + w + W * (W < 861 ? .42 : .13), sx = wx - x0;
+        e.style.visibility = sx > -60 && sx < W + 60 ? 'visible' : 'hidden';
+        e.style.transform = 'translate3d(' + sx + 'px,' + roadY(wx) + 'px,0)';
+      });
+      var n = Math.round(p);
+      if (n !== now) {
+        now = n; talk(stops[n].dataset.say);
+        nav.firstElementChild.textContent = 'Stop ' + (n + 1) + ' of ' + stops.length;
+        dots.forEach(function (b, k) { if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      }
+    }
+    function talk(s, back) {
+      clearTimeout(sayTimer); say.textContent = s;
+      if (back) sayTimer = setTimeout(function () { say.textContent = stops[now].dataset.say; }, 1600);
+    }
+    function tick() {
+      var d = window.scrollY - cur;
+      if (Math.abs(d) < .4 || still.matches) { cur = window.scrollY; raf = 0; paint(); return; }
+      cur += d * .16; paint(); raf = requestAnimationFrame(tick);
+    }
+    function wake() { if (on && !raf) raf = requestAnimationFrame(tick); }
+    function go(i) {
+      i = Math.max(0, Math.min(stops.length - 1, i));
+      if (on) window.scrollTo({ top: i * L, behavior: still.matches ? 'auto' : 'smooth' });
+      else stops[i].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+    }
+
+    window.addEventListener('scroll', wake, { passive: true });
+    // Ignore height-only changes on phones (the address bar sliding away)
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === W && window.matchMedia('(pointer: coarse)').matches) return;
+      var at = on ? Math.round(window.scrollY / L) : -1; layout();
+      if (on && at >= 0) { window.scrollTo(0, at * L); cur = at * L; paint(); }
+    });
+    window.addEventListener('keydown', function (e) {
+      if (!on || $('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(now + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(now - 1); }
+    });
+    $$('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (a.dataset.open) return;
+        var i = stops.indexOf($(a.getAttribute('href')));
+        if (i >= 0) { e.preventDefault(); go(i); }
+      });
+    });
+
+    // Drag to drive, tap to honk
+    var from = null, moved = false, ac;
+    auto.addEventListener('pointerdown', function (e) { from = { x: e.clientX, y: window.scrollY }; moved = false; auto.setPointerCapture(e.pointerId); });
+    auto.addEventListener('pointermove', function (e) {
+      if (!from) return;
+      var d = e.clientX - from.x;
+      if (Math.abs(d) > 5) moved = true;
+      if (moved) window.scrollTo(0, from.y + d * 4);
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { auto.addEventListener(n, function () { from = null; }); });
+    auto.addEventListener('click', function () {
+      if (moved) { moved = false; return; }
+      auto.classList.remove('honk'); void auto.offsetWidth; auto.classList.add('honk'); talk('Pom pom! 📯', true);
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        [0, .2].forEach(function (t) {
+          var o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + t;
+          o.type = 'square'; o.frequency.value = 330; g.gain.setValueAtTime(.05, s); g.gain.exponentialRampToValueAtTime(.001, s + .15);
+          o.connect(g).connect(ac.destination); o.start(s); o.stop(s + .16);
+        });
+      } catch (e) {}
+    });
+
+    function start() {
+      layout();
+      var i = location.hash ? stops.indexOf(document.getElementById(location.hash.slice(1))) : -1;
+      if (on && i > 0) { window.scrollTo(0, i * L); cur = i * L; paint(); }
+    }
+    start();
+    // The browser's own jump to #hash can land wrong inside the pinned scene, so set it again after load
+    if (location.hash) window.addEventListener('load', function () { setTimeout(start, 60); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var y = window.scrollY; layout(); if (on) { window.scrollTo(0, y); cur = y; paint(); } });
+  })();
   </script>
 </body>
 </html>
