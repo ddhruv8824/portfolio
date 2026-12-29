@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulsora — Your AI CMO</title>
-<meta name="description" content="Pulsora is an AI Chief Marketing Officer. It researches your business, writes your strategy documents and runs a team of AI agents across SEO, AI search, content, social and communities. Then it finds leads and books meetings.">
+<meta name="description" content="Pulsora is an AI Chief Marketing Officer. It researches your business, writes your strategy documents and gives you AI agents that draft blog, social, community and AI-search content for your approval.">
 <meta property="og:title" content="Pulsora — Your AI CMO">
-<meta property="og:description" content="Research, strategy and execution. Marketing on autopilot, from first visitor to closed deal.">
+<meta property="og:description" content="Strategy, website audit and AI-drafted marketing. You approve everything.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M4 17h5l3-7 5 13 3-6h7' stroke='white' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,6 +219,7 @@ tr:last-child td{border-bottom:0}
 .price ul{list-style:none;display:grid;gap:10px;margin:24px 0 28px;font-size:14.5px;flex:1}
 .price li{display:flex;gap:10px}
 .price li::before{content:"✓";color:var(--ok);font-weight:700}
+.price li.todo{color:var(--muted)}.price li.todo::before{content:"○";color:var(--dim)}
 @media(max-width:900px){.prices{grid-template-columns:1fr}.price+.price{border-left:0;border-top:1px solid var(--line)}}
 
 /* faq */
@@ -254,7 +255,7 @@ footer .logo-mark{background:#fff}
 </head>
 <body>
 
-<div class="announce"><span class="dot"></span> PULSORA MVP IS LIVE — PHASE 1: YOUR AI MARKETING TEAM <a href="#revenue">See what’s next →</a></div>
+<div class="announce"><span class="dot"></span> PULSORA MVP — PRIVATE PREVIEW <a href="#revenue">See what’s next →</a></div>
 
 <nav class="top">
   <div class="in">
@@ -267,8 +268,8 @@ footer .logo-mark{background:#fff}
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-r">
-      <a href="#research" class="btn btn-line btn-sm">See a demo</a>
-      <a href="#start" class="btn btn-dark btn-sm">Start free</a>
+      <a href="https://pulsora.onrender.com" target="_blank" rel="noopener" class="btn btn-line btn-sm">Open demo</a>
+      <a href="#start" class="btn btn-dark btn-sm">Request access</a>
     </div>
   </div>
 </nav>
@@ -279,20 +280,19 @@ footer .logo-mark{background:#fff}
   <header class="hero">
     <span class="badge"><b>New</b> 5 strategy documents, written before a single post</span>
     <h1>Meet Pulsora,<br>your AI CMO.</h1>
-    <p class="sub">It researches your business, writes the plan, and runs your marketing across every channel. You just approve.</p>
+    <p class="sub">It reads your website, writes the plan, and drafts your marketing for each channel. You approve, then post.</p>
     <form class="url" id="start" onsubmit="return start(event)">
-      <input type="text" placeholder="yourcompany.com" aria-label="Your website" required>
-      <button class="btn btn-dark" type="submit">Start free →</button>
+      <input type="text" placeholder="yoursite.com" aria-label="Your website" required>
+      <button class="btn btn-dark" type="submit">Request access →</button>
     </form>
-    <p class="note">Free strategy &amp; website audit · No credit card required</p>
+    <p class="note">Opens a ready-to-send email · The <a href="https://pulsora.onrender.com" target="_blank" rel="noopener" style="text-decoration:underline">demo</a> needs a password, so ask for it in your email</p>
 
-    <p class="label" style="margin-top:46px">8 marketing agents on duty · 4 more in training</p>
+    <p class="label" style="margin-top:46px">6 marketing agents · website audit · more planned</p>
     <div class="chips">
       <span class="chip"><i class="ic" style="background:#ff4500">r</i>Reddit</span>
-      <span class="chip"><i class="ic" style="background:#16a34a">G</i>SEO</span>
+      <span class="chip"><i class="ic" style="background:#16a34a">G</i>Website audit</span>
       <span class="chip"><i class="ic" style="background:#7c3aed">✦</i>GEO</span>
       <span class="chip"><i class="ic" style="background:#334155">✍</i>Writer</span>
-      <span class="chip"><i class="ic" style="background:#0ea5e9">&lt;/&gt;</i>Site fixes</span>
       <span class="chip"><i class="ic" style="background:#ff6600">Y</i>Hacker News</span>
       <span class="chip"><i class="ic" style="background:#111">𝕏</i>X</span>
       <span class="chip"><i class="ic" style="background:#0a66c2">in</i>LinkedIn</span>
@@ -301,8 +301,8 @@ footer .logo-mark{background:#fff}
     </div>
 
     <!-- APP PREVIEW -->
-    <div class="preview" role="img" aria-label="Preview of the Pulsora app">
-      <div class="ticker"><span>● <b>38</b> agent runs today</span><span>Visitors <b>3.4K</b> <span class="up">↑ 38%</span></span><span>AI citations <b>12</b> <span class="up">↑ 9</span></span><span>Site score <b>91</b> <span class="up">↑ 27</span></span><span>Drafts approved <b>48</b></span><span>Leads <b>—</b> soon</span></div>
+    <div class="preview" role="img" aria-label="Illustration of the Pulsora app with sample data">
+      <div class="ticker"><span><b>SAMPLE DATA</b> Acme is a made-up company</span><span>Awaiting approval <b>3</b></span><span>Approved <b>1</b></span><span>Website score <b>79</b></span></div>
       <div class="app">
         <div class="col">
           <div class="ctx-h">Context <span class="mono" style="color:var(--dim);font-weight:400;font-size:12px">acme.com</span></div>
@@ -320,29 +320,28 @@ footer .logo-mark{background:#fff}
         </div>
         <div class="col">
           <div class="welcome">Good morning, founder.</div>
-          <div style="font-size:13px;color:var(--muted)">Your agents worked overnight. Approve, edit, or skip.</div>
-          <div class="today-h">Today <span class="prog"><span class="bar"><i id="bar"></i></span><span id="progTxt">1 of 4 done</span></span></div>
+          <div style="font-size:13px;color:var(--muted)">Your drafts are ready. Approve, edit, or reject.</div>
+          <div class="today-h">Approval queue <span class="prog"><span class="bar"><i id="bar"></i></span><span id="progTxt">1 of 4 approved</span></span></div>
           <div id="tasks"></div>
-          <div class="agents-h">Agents <span class="mono" style="color:var(--dim);font-weight:400;font-size:12px">8 running</span></div>
+          <div class="agents-h">Agents <span class="mono" style="color:var(--dim);font-weight:400;font-size:12px">run on click</span></div>
           <div class="tiles">
-            <div class="tile"><i class="ic" style="background:#7c3aed">✦</i>GEO<small>12 citations</small></div>
-            <div class="tile"><i class="ic" style="background:#ff4500">r</i>Reddit<small>4 replies</small></div>
-            <div class="tile"><i class="ic" style="background:#16a34a">G</i>SEO<small>3 fixes</small></div>
-            <div class="tile"><i class="ic" style="background:#334155">✍</i>Writer<small>2 articles</small></div>
-            <div class="tile"><i class="ic" style="background:#0a66c2">in</i>LinkedIn<small>6 posts</small></div>
-            <div class="tile"><i class="ic" style="background:#111">𝕏</i>X<small>9 posts</small></div>
-            <div class="tile"><i class="ic" style="background:#ff6600">Y</i>HN<small>1 draft</small></div>
-            <div class="tile"><i class="ic" style="background:#0ea5e9">&lt;/&gt;</i>Site<small>score 91</small></div>
+            <div class="tile"><i class="ic" style="background:#7c3aed">✦</i>GEO<small>FAQ + llms.txt</small></div>
+            <div class="tile"><i class="ic" style="background:#ff4500">r</i>Reddit<small>replies</small></div>
+            <div class="tile"><i class="ic" style="background:#16a34a">G</i>Audit<small>14 checks</small></div>
+            <div class="tile"><i class="ic" style="background:#334155">✍</i>Writer<small>articles</small></div>
+            <div class="tile"><i class="ic" style="background:#0a66c2">in</i>LinkedIn<small>posts</small></div>
+            <div class="tile"><i class="ic" style="background:#111">𝕏</i>X<small>posts</small></div>
+            <div class="tile"><i class="ic" style="background:#ff6600">Y</i>HN<small>replies</small></div>
+            <div class="tile"><i class="ic" style="background:#0ea5e9">&lt;/&gt;</i>Strategy<small>5 documents</small></div>
           </div>
         </div>
         <div class="col chat">
-          <div class="chat-h">💬 Ask your CMO</div>
+          <div class="chat-h">Website audit</div>
           <div class="chat-body">
-            <span class="logo-mark" style="width:38px;height:38px;border-radius:10px"><svg width="20" height="20" viewBox="0 0 32 32"><path d="M3 17h6l3-8 6 15 3-7h8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <p>I’ve read your site and written your strategy. Where should we grow first?</p>
-            <div class="sugg"><span>Plan my next 30 days</span><span>Who is my best customer?</span><span>Beat Mixpanel on SEO</span></div>
+            <div style="font-size:46px;font-weight:600;letter-spacing:-.04em;line-height:1">79<small style="font-size:15px;color:var(--muted);font-weight:400;letter-spacing:0"> /100</small></div>
+            <p>14 SEO and AI-search checks on your homepage, with suggested fixes to copy.</p>
+            <div class="sugg"><span>Meta description</span><span>JSON-LD</span><span>llms.txt</span></div>
           </div>
-          <div class="ask">Ask anything… <span>↑</span></div>
         </div>
       </div>
     </div>
@@ -362,7 +361,7 @@ footer .logo-mark{background:#fff}
     <div class="head reveal">
       <div class="label">Step 1 — Research</div>
       <h2>Pulsora researches first and writes the plan everything runs on.</h2>
-      <p>Before any agent drafts a word, your AI CMO reads your site, studies your competitors and writes five strategy documents, just like a new CMO in their first week.</p>
+      <p>Before any agent drafts a word, your AI CMO reads your site, works out your likely competitors and writes five strategy documents, just like a new CMO in their first week.</p>
     </div>
     <div class="docs reveal">
       <div class="docs-nav" role="tablist">
@@ -374,7 +373,7 @@ footer .logo-mark{background:#fff}
       </div>
       <div>
         <div class="dpane on" id="d1">
-          <div class="dbar"><span>product-information.md</span><span>Generated today · Sources: 6 pages of acme.com</span></div>
+          <div class="dbar"><span>product-information.md</span><span>Sample · Sources: 5 pages of acme.com</span></div>
           <h3>Product Information — Acme</h3>
           <dl class="kv">
             <dt>What it does</dt><dd>Shows SaaS teams where users drop off and what drives activation.</dd>
@@ -386,27 +385,27 @@ footer .logo-mark{background:#fff}
           </dl>
         </div>
         <div class="dpane" id="d2">
-          <div class="dbar"><span>marketing-strategy.md</span><span>Read by every agent</span></div>
+          <div class="dbar"><span>marketing-strategy.md</span><span>Sample</span></div>
           <h3>Marketing Strategy</h3>
           <h4>Positioning</h4><p>For early-stage SaaS teams who need answers, not dashboards: the analytics tool you can set up before lunch.</p>
           <h4>Personas</h4><ul><li><b>Technical founder:</b> no time, hates bloated tools</li><li><b>First PM:</b> must prove activation is improving</li><li><b>Growth marketer:</b> needs funnel data without SQL</li></ul>
           <h4>Channel plan</h4><ul><li>SEO &amp; GEO: <b>high</b>, buyers search “mixpanel alternative”</li><li>Reddit: <b>high</b>, r/SaaS asks this weekly</li><li>LinkedIn: <b>medium</b>, founder-led stories</li></ul>
         </div>
         <div class="dpane" id="d3">
-          <div class="dbar"><span>competitor-analysis.md</span><span>4 competitors scanned</span></div>
+          <div class="dbar"><span>competitor-analysis.md</span><span>Sample · Likely competitors, for you to verify</span></div>
           <h3>Competitor Analysis</h3>
           <h4>Mixpanel</h4><ul><li>Strength: brand, depth of features</li><li>Weakness: complex setup, pricey at scale</li><li><b>How we win:</b> 5-minute setup and an opinionated activation view</li></ul>
           <h4>PostHog</h4><ul><li>Strength: open source, all-in-one</li><li>Weakness: built for engineers</li><li><b>How we win:</b> answers for non-technical founders and PMs</li></ul>
         </div>
         <div class="dpane" id="d4">
-          <div class="dbar"><span>brand-voice.md</span><span>Applied to every draft</span></div>
+          <div class="dbar"><span>brand-voice.md</span><span>Sample · Read by every agent</span></div>
           <h3>Brand Voice</h3>
           <h4>Personality</h4><p>A sharp, friendly operator who has been there. Practical, never preachy.</p>
           <h4>Do</h4><ul><li>Lead with a real number or a story</li><li>Use short sentences and plain words</li></ul>
           <h4>Don’t</h4><ul><li>Say “revolutionary”, “synergy” or “leverage”</li><li>Bash competitors by name in community posts</li></ul>
         </div>
         <div class="dpane" id="d5">
-          <div class="dbar"><span>content-strategy.md</span><span>Feeds the Writer, X, LinkedIn &amp; Reddit agents</span></div>
+          <div class="dbar"><span>content-strategy.md</span><span>Sample · Read by every agent</span></div>
           <h3>Content Strategy</h3>
           <h4>Pillars</h4><ul><li>Activation &amp; onboarding</li><li>Metrics that matter early</li><li>Founder lessons</li></ul>
           <h4>This week</h4><ul><li><b>Blog:</b> “Activation rate benchmarks for SaaS (2026)”</li><li><b>LinkedIn:</b> “4,000 signups, 31 active users” story</li><li><b>Reddit:</b> reply to drop-off questions in r/startups</li></ul>
@@ -420,32 +419,32 @@ footer .logo-mark{background:#fff}
   <section class="sec pad" id="agents">
     <div class="head reveal">
       <div class="label">Step 2 — Execution</div>
-      <h2>Every agent executes the plan, channel by channel.</h2>
-      <p>All drafted from the same documents, so nothing drifts off-message. You stay in control with one approval queue.</p>
+      <h2>Every agent drafts from the plan, channel by channel.</h2>
+      <p>All drafted from the same documents, so nothing drifts off-message. Run an agent with one click, review its drafts in one queue, then post them yourself.</p>
     </div>
     <div class="agrid reveal">
-      <div class="ag"><span class="n">01</span><i class="ic" style="background:#16a34a">G</i><h3>SEO Agent</h3><p>Audits your site every day and writes the exact fixes: titles, meta tags, schema, sitemaps.</p><span class="st">● Live</span></div>
-      <div class="ag"><span class="n">02</span><i class="ic" style="background:#7c3aed">✦</i><h3>GEO Agent</h3><p>Gets you cited by ChatGPT, Claude, Gemini and Perplexity with AI-ready FAQs and llms.txt.</p><span class="st">● Live</span></div>
-      <div class="ag"><span class="n">03</span><i class="ic" style="background:#334155">✍</i><h3>Writer Agent</h3><p>Long-form articles for keywords with real buying intent, in your brand voice.</p><span class="st">● Live</span></div>
-      <div class="ag"><span class="n">04</span><i class="ic" style="background:#ff4500">r</i><h3>Reddit Agent</h3><p>Finds threads where people ask for what you sell and drafts helpful, transparent replies.</p><span class="st">● Live</span></div>
-      <div class="ag"><span class="n">05</span><i class="ic" style="background:#ff6600">Y</i><h3>Hacker News Agent</h3><p>Joins relevant discussions and prepares your Show HN launch.</p><span class="st">● Live</span></div>
-      <div class="ag"><span class="n">06</span><i class="ic" style="background:#0a66c2">in</i><h3>LinkedIn Agent</h3><p>Founder-led posts: stories, how-tos and lessons, with hooks that stop the scroll.</p><span class="st">● Live</span></div>
-      <div class="ag"><span class="n">07</span><i class="ic" style="background:#111">𝕏</i><h3>X Agent</h3><p>Daily posts and threads built around your content pillars.</p><span class="st">● Live</span></div>
-      <div class="ag"><span class="n">08</span><i class="ic" style="background:#0ea5e9">&lt;/&gt;</i><h3>Strategy Agent</h3><p>Keeps the five documents up to date as your product, market and results change.</p><span class="st">● Live</span></div>
+      <div class="ag"><span class="n">01</span><i class="ic" style="background:#16a34a">G</i><h3>Website Audit</h3><p>Runs 14 homepage checks whenever you ask and suggests fixes: titles, meta tags, schema, sitemaps.</p><span class="st">● In the app</span></div>
+      <div class="ag"><span class="n">02</span><i class="ic" style="background:#7c3aed">✦</i><h3>GEO Agent</h3><p>Drafts AI-ready FAQs and an llms.txt file to help ChatGPT, Claude, Gemini and Perplexity understand you.</p><span class="st">● In the app</span></div>
+      <div class="ag"><span class="n">03</span><i class="ic" style="background:#334155">✍</i><h3>Writer Agent</h3><p>Long-form articles for keywords with real buying intent, in your brand voice.</p><span class="st">● In the app</span></div>
+      <div class="ag"><span class="n">04</span><i class="ic" style="background:#ff4500">r</i><h3>Reddit Agent</h3><p>Finds threads where people ask for what you sell and drafts helpful, transparent replies.</p><span class="st">● In the app</span></div>
+      <div class="ag"><span class="n">05</span><i class="ic" style="background:#ff6600">Y</i><h3>Hacker News Agent</h3><p>Finds relevant discussions, drafts replies and suggests Show HN posts.</p><span class="st">● In the app</span></div>
+      <div class="ag"><span class="n">06</span><i class="ic" style="background:#0a66c2">in</i><h3>LinkedIn Agent</h3><p>Founder-led posts: stories, how-tos and lessons, with hooks that stop the scroll.</p><span class="st">● In the app</span></div>
+      <div class="ag"><span class="n">07</span><i class="ic" style="background:#111">𝕏</i><h3>X Agent</h3><p>Batches of posts and threads built around your content pillars.</p><span class="st">● In the app</span></div>
+      <div class="ag"><span class="n">08</span><i class="ic" style="background:#0ea5e9">&lt;/&gt;</i><h3>Strategy Documents</h3><p>Writes the five documents from your website, and rewrites them whenever you ask.</p><span class="st">● In the app</span></div>
     </div>
 
     <div class="ex reveal">
-      <div class="card"><div class="top"><i class="ic" style="background:#ff4500">r</i>Reddit · r/startups<span class="pill">PENDING</span></div><h4>“How do you figure out why users drop off after signup?”</h4><div class="why">Why this thread: 86 upvotes, exactly the problem Acme solves</div><div class="body">Had the same problem. What fixed it: define ONE activation event, measure time-to-activation, then watch 10 recordings of people who didn’t activate. The pattern jumps out fast.
+      <div class="card"><div class="top"><i class="ic" style="background:#ff4500">r</i>Reddit · r/startups<span class="pill">SAMPLE</span></div><h4>“How do you figure out why users drop off after signup?”</h4><div class="why">Why this thread: 86 upvotes, exactly the problem Acme solves</div><div class="body">Had the same problem. What fixed it: define ONE activation event, measure time-to-activation, then watch 10 recordings of people who didn’t activate. The pattern jumps out fast.
 
-(Disclosure: I work on Acme, but you can do this with a spreadsheet.)</div><div class="acts"><span class="btn btn-dark btn-sm">Approve</span><span class="btn btn-line btn-sm">Edit</span><span class="btn btn-line btn-sm">Skip</span></div></div>
-      <div class="card"><div class="top"><i class="ic" style="background:#0a66c2">in</i>LinkedIn · Founder story<span class="pill">PENDING</span></div><h4>“We had 4,000 signups and 31 active users.”</h4><div class="why">From content-strategy.md → Founder lessons</div><div class="body">For 3 months I thought we had a marketing problem.
+(Disclosure: I work on Acme, but you can do this with a spreadsheet.)</div><div class="acts"><span class="btn btn-dark btn-sm">Approve</span><span class="btn btn-line btn-sm">Edit</span><span class="btn btn-line btn-sm">Reject</span></div></div>
+      <div class="card"><div class="top"><i class="ic" style="background:#0a66c2">in</i>LinkedIn · Founder story<span class="pill">SAMPLE</span></div><h4>“We had 4,000 signups and 31 active users.”</h4><div class="why">From content-strategy.md → Founder lessons</div><div class="body">For 3 months I thought we had a marketing problem.
 We had an onboarding problem.
 
 → Cut signup from 6 fields to 2
 → Replaced the empty dashboard with a live sample
 
-Activation: 0.8% → 11% in 5 weeks.</div><div class="acts"><span class="btn btn-dark btn-sm">Approve</span><span class="btn btn-line btn-sm">Edit</span><span class="btn btn-line btn-sm">Skip</span></div></div>
-      <div class="card"><div class="top"><i class="ic" style="background:#16a34a">G</i>SEO · Site fix<span class="pill">PENDING</span></div><h4>Missing meta description on homepage</h4><div class="why">Score 64 → 79 after today’s 3 fixes</div><div class="body mono" style="font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px">&lt;meta name="description" content="See why users drop off and what makes them stay. Set up in 5 minutes."&gt;</div><div class="acts"><span class="btn btn-dark btn-sm">Approve</span><span class="btn btn-line btn-sm">Copy</span></div></div>
+Activation: 0.8% → 11% in 5 weeks.</div><div class="acts"><span class="btn btn-dark btn-sm">Approve</span><span class="btn btn-line btn-sm">Edit</span><span class="btn btn-line btn-sm">Reject</span></div></div>
+      <div class="card"><div class="top"><i class="ic" style="background:#16a34a">G</i>SEO · Site fix<span class="pill">SAMPLE</span></div><h4>Missing meta description on homepage</h4><div class="why">From the website audit, ready to paste</div><div class="body mono" style="font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px">&lt;meta name="description" content="See why users drop off and what makes them stay. Set up in 5 minutes."&gt;</div><div class="acts"><span class="btn btn-dark btn-sm">Copy</span></div></div>
     </div>
   </section>
 
@@ -453,13 +452,13 @@ Activation: 0.8% → 11% in 5 weeks.</div><div class="acts"><span class="btn btn
   <section class="sec pad" id="revenue">
     <div class="rev">
       <div class="head reveal">
-        <div class="label">Step 3 — Revenue · Coming next</div>
-        <h2>Other AI CMOs stop at attention. Pulsora follows through to revenue.</h2>
-        <p>The same agents that find people asking for your product will turn them into named leads, reach out personally, call the warm ones and book the meeting. Every deal traces back to the post that started it.</p>
-        <div style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap"><a href="#start" class="btn btn-dark">Get early access</a><a href="#pricing" class="btn btn-line">See pricing</a></div>
+        <div class="label">Step 3 — Revenue · Planned, not built yet</div>
+        <h2>Next: from attention to revenue.</h2>
+        <p>Today Pulsora finds conversations worth joining. The plan is to turn them into named leads, personal outreach, calls with people who opt in, and booked meetings, with each deal traced back to the post that started it.</p>
+        <div style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap"><a href="#start" class="btn btn-dark">Request access</a><a href="#pricing" class="btn btn-line">See planned pricing</a></div>
       </div>
       <div class="flow reveal">
-        <div class="fstep live"><i class="ic" style="background:#ff4500">r</i><div><b>Signal</b><small>“Looking for a Mixpanel alternative” on r/SaaS</small></div><span class="tag">● Live</span></div>
+        <div class="fstep live"><i class="ic" style="background:#ff4500">r</i><div><b>Signal</b><small>“Looking for a Mixpanel alternative” on r/SaaS</small></div><span class="tag">● In the app</span></div>
         <div class="arrow">↓</div>
         <div class="fstep"><i class="ic" style="background:#db2777">◉</i><div><b>Lead Hunter</b><small>Identifies the person, role and company</small></div><span class="tag">Phase 3</span></div>
         <div class="arrow">↓</div>
@@ -476,34 +475,35 @@ Activation: 0.8% → 11% in 5 weeks.</div><div class="acts"><span class="btn btn
   <section class="sec pad" id="compare">
     <div class="head c reveal">
       <div class="label">Why Pulsora</div>
-      <h2>CMO-level thinking at software-level cost.</h2>
+      <h2>Strategy first, at software-level cost.</h2>
     </div>
     <div class="tbl reveal">
       <table>
         <thead><tr><th></th><th class="us">Pulsora</th><th>Agency</th><th>In-house hire</th><th>AI writing tools</th></tr></thead>
         <tbody>
-          <tr><td>Monthly cost</td><td class="us">From $49</td><td>$5,000–10,000</td><td>$8,000+</td><td>$20–100</td></tr>
+          <tr><td>Monthly cost</td><td class="us">Planned from $49</td><td>$5,000–10,000</td><td>$8,000+</td><td>$20–100</td></tr>
           <tr><td>Time to first results</td><td class="us">Minutes</td><td>4–8 weeks</td><td>2–3 months</td><td>Instant</td></tr>
           <tr><td>Writes the strategy first</td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="n">—</span></td></tr>
-          <tr><td>Executes on 8 channels daily</td><td class="us"><span class="y">✓</span></td><td><span class="n">Partly</span></td><td><span class="n">Partly</span></td><td><span class="n">—</span></td></tr>
-          <tr><td>AI search (GEO) optimisation</td><td class="us"><span class="y">✓</span></td><td><span class="n">Rarely</span></td><td><span class="n">Rarely</span></td><td><span class="n">—</span></td></tr>
+          <tr><td>Publishes for you</td><td class="us">Roadmap</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="n">—</span></td></tr>
+          <tr><td>AI search (GEO) drafts</td><td class="us"><span class="y">✓</span></td><td><span class="n">Rarely</span></td><td><span class="n">Rarely</span></td><td><span class="n">—</span></td></tr>
           <tr><td>Leads, outreach &amp; AI calls</td><td class="us">Roadmap</td><td><span class="n">Extra cost</span></td><td><span class="n">Extra hires</span></td><td><span class="n">—</span></td></tr>
         </tbody>
       </table>
     </div>
+    <p class="note" style="text-align:center">Costs and timings for the alternatives are rough estimates.</p>
   </section>
 
   <!-- PRICING -->
   <section class="sec pad" id="pricing">
     <div class="head c reveal">
-      <div class="label">Pricing</div>
+      <div class="label">Planned pricing</div>
       <h2>Less than one day of an agency. Every month.</h2>
-      <p>Early-access pricing. Start free; upgrade when your agents are pulling their weight.</p>
+      <p>Nothing is for sale yet. These are the plans we intend to launch, and some features are still to be built.</p>
     </div>
     <div class="prices reveal">
-      <div class="price"><div class="lbl"><b>Starter</b></div><div class="amt">$0</div><div class="for">Meet your AI CMO</div><ul><li>5 strategy documents</li><li>Website SEO &amp; GEO audit</li><li>20 agent drafts / month</li><li>1 website</li></ul><a href="#start" class="btn btn-line">Start free</a></div>
-      <div class="price pop"><div class="lbl"><b>Growth</b><span>Popular</span></div><div class="amt">$49<small> /month</small></div><div class="for">For founders &amp; small teams</div><ul><li>All 8 agents, unlimited drafts</li><li>Daily automatic runs</li><li>Reddit &amp; HN opportunity alerts</li><li>Weekly CMO report</li><li>First access to Leads &amp; Outreach</li></ul><a href="#start" class="btn btn-dark">Get early access</a></div>
-      <div class="price"><div class="lbl"><b>Agency</b></div><div class="amt">$199<small> /month</small></div><div class="for">For agencies &amp; multi-brand teams</div><ul><li>Up to 10 brands</li><li>Team seats &amp; approvals</li><li>White-label reports</li><li>API access</li></ul><a href="#start" class="btn btn-line">Talk to us</a></div>
+      <div class="price"><div class="lbl"><b>Starter</b><span>Planned</span></div><div class="amt">$0</div><div class="for">Meet your AI CMO</div><ul><li>5 strategy documents</li><li>Website SEO &amp; GEO audit</li><li>20 agent drafts / month</li><li>1 website</li></ul><a href="#start" class="btn btn-line">Request access</a></div>
+      <div class="price pop"><div class="lbl"><b>Growth</b><span>Planned</span></div><div class="amt">$49<small> /month</small></div><div class="for">For founders &amp; small teams</div><ul><li>All 6 agents, unlimited drafts</li><li class="todo">Daily automatic runs (to be built)</li><li class="todo">Reddit &amp; HN opportunity alerts (to be built)</li><li class="todo">Weekly CMO report (to be built)</li><li>First access to Leads &amp; Outreach when built</li></ul><a href="#start" class="btn btn-dark">Request access</a></div>
+      <div class="price"><div class="lbl"><b>Agency</b><span>Planned</span></div><div class="amt">$199<small> /month</small></div><div class="for">For agencies &amp; multi-brand teams</div><ul><li class="todo">Up to 10 brands (to be built)</li><li class="todo">Team seats &amp; approvals (to be built)</li><li class="todo">White-label reports (to be built)</li><li class="todo">API access (to be built)</li></ul><a href="#start" class="btn btn-line">Talk to us</a></div>
     </div>
   </section>
 
@@ -511,23 +511,24 @@ Activation: 0.8% → 11% in 5 weeks.</div><div class="acts"><span class="btn btn
   <section class="sec pad" id="faq">
     <div class="head c reveal"><div class="label">FAQ</div><h2>Questions, answered.</h2></div>
     <div class="faq reveal">
-      <details><summary>Does Pulsora publish anything without my approval?</summary><p>No. Every article, post, reply and site fix goes to your approval queue first. You can edit, approve or skip it. Full autopilot will be an opt-in setting per channel.</p></details>
-      <details><summary>What are the five strategy documents?</summary><p>Product Information, Marketing Strategy, Competitor Analysis, Brand Voice and Content Strategy. Pulsora writes them from your website and goals before any agent starts. Every agent reads them, so all your channels say the same thing in the same voice. You can edit them at any time.</p></details>
+      <details><summary>What can I try today?</summary><p>A password-protected <a href="https://pulsora.onrender.com" target="_blank" rel="noopener" style="text-decoration:underline">demo</a>. It shows an analysis of one real company prepared in advance, so it won’t analyse your own website live. Request access and ask for the password. The first load can take a minute.</p></details>
+      <details><summary>Does Pulsora publish anything without my approval?</summary><p>No. Pulsora doesn’t publish anything today. Articles, posts and replies wait in your approval queue, where you can edit, approve or reject them. You then copy and post them yourself. Website fixes are suggestions to copy from the audit.</p></details>
+      <details><summary>What are the five strategy documents?</summary><p>Product Information, Marketing Strategy, Competitor Analysis, Brand Voice and Content Strategy. Pulsora writes them from your website and any notes you add, before any agent starts. Agents work from your strategy, brand voice, competitor analysis and content strategy, so your channels stay consistent. You can have them rewritten at any time.</p></details>
       <details><summary>What is GEO?</summary><p>Generative Engine Optimisation: making sure AI assistants like ChatGPT, Claude, Gemini and Perplexity understand and recommend your product. More buyers now ask an AI before they search Google.</p></details>
-      <details><summary>Isn’t AI community content spammy?</summary><p>Not the way Pulsora does it. Community agents only reply where you can genuinely help, answer the question first, match each community’s tone and always disclose your affiliation. A human approves every reply.</p></details>
-      <details><summary>How is Pulsora different from other AI marketing tools?</summary><p>Most stop at content and attention. Pulsora is built to follow the customer to revenue: buying signals become named leads, then personal outreach, AI calls with opted-in leads, meetings and tracked deals (Phases 3–4 of our roadmap).</p></details>
-      <details><summary>Which AI powers Pulsora?</summary><p>Frontier models from Anthropic (Claude), with structured outputs, so every draft follows a consistent format your team can trust.</p></details>
+      <details><summary>Isn’t AI community content spammy?</summary><p>It can be, which is why a human approves every reply. Community agents are told to pick only threads where you can genuinely help, answer the question first, match the community’s tone and disclose your affiliation when they mention your product.</p></details>
+      <details><summary>How is Pulsora different from other AI marketing tools?</summary><p>It writes your strategy first, and every draft is based on it. Lead finding, outreach, AI calls and deal tracking are planned (Phases 3–4 of our roadmap) but not built yet.</p></details>
+      <details><summary>Which AI powers Pulsora?</summary><p>Claude, from Anthropic, with structured outputs so drafts follow a consistent format.</p></details>
     </div>
   </section>
 </div>
 
 <section class="cta">
-  <div class="label">Your AI CMO is ready</div>
+  <div class="label">Private preview</div>
   <h2>Stop doing marketing.<br>Start approving it.</h2>
-  <p>Get your five strategy documents and a website audit in about two minutes.</p>
+  <p>Tell us your website and we’ll reply about early access.</p>
   <form class="url" onsubmit="return start(event)">
-    <input type="text" placeholder="yourcompany.com" aria-label="Your website" required>
-    <button class="btn btn-dark" type="submit">Start free →</button>
+    <input type="text" placeholder="yoursite.com" aria-label="Your website" required>
+    <button class="btn btn-dark" type="submit">Request access →</button>
   </form>
 </section>
 <footer>
@@ -546,19 +547,19 @@ const docNames = ["Product Information","Marketing Strategy","Competitor Analysi
 document.getElementById("ctxDocs").innerHTML = docNames.map(n =>
   `<div class="doc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>${n}<span class="st"></span></div>`).join("");
 
-// Today's tasks: clickable, they "complete" in the preview
+// Sample approval queue: clickable, they "complete" in the preview
 const tasks = [
-  ["#7c3aed","✦","Today’s GEO fix","Publish llms.txt","Fix",true],
-  ["#0a66c2","in","Today’s post","“We had 4,000 signups and 31 active users…”","Approve",false],
-  ["#16a34a","G","Today’s top fix","Missing meta description","Fix",false],
-  ["#ff4500","r","Today’s reply","r/startups · user drop-off thread","Reply",false],
+  ["#7c3aed","✦","GEO","llms.txt file","Approve",true],
+  ["#0a66c2","in","LinkedIn","“We had 4,000 signups and 31 active users…”","Approve",false],
+  ["#334155","✍","Blog","Activation rate benchmarks for SaaS","Approve",false],
+  ["#ff4500","r","Reddit","r/startups · user drop-off thread","Approve",false],
 ];
 const tEl = document.getElementById("tasks");
 function renderTasks(){
-  tEl.innerHTML = tasks.map((t,i)=>`<div class="task ${t[5]?"done":""}"><i class="ic" style="background:${t[0]}">${t[1]}</i><span class="k">${t[2]} ·</span><span class="t">${t[3]}</span>${t[5]?"":`<span class="skip">Skip</span>`}<button class="go" data-i="${i}">${t[5]?"Done ✓":t[4]}</button></div>`).join("");
+  tEl.innerHTML = tasks.map((t,i)=>`<div class="task ${t[5]?"done":""}"><i class="ic" style="background:${t[0]}">${t[1]}</i><span class="k">${t[2]} ·</span><span class="t">${t[3]}</span>${t[5]?"":`<span class="skip">Reject</span>`}<button class="go" data-i="${i}">${t[5]?"Done ✓":t[4]}</button></div>`).join("");
   const done = tasks.filter(t=>t[5]).length;
   document.getElementById("bar").style.width = (done/tasks.length*100)+"%";
-  document.getElementById("progTxt").textContent = `${done} of ${tasks.length} done`;
+  document.getElementById("progTxt").textContent = `${done} of ${tasks.length} approved`;
 }
 tEl.addEventListener("click", e => { const b = e.target.closest(".go"); if (b) { tasks[b.dataset.i][5] = true; renderTasks(); } });
 renderTasks();
@@ -573,15 +574,19 @@ document.querySelectorAll(".dtab").forEach(b => b.addEventListener("click", () =
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-// There is no signup backend yet: don't claim to save anything, show the walkthrough instead.
+// No signup backend yet: open a ready-to-send email (Gmail on desktop, the mail app on phones).
 function start(e){
   e.preventDefault();
   const v = e.target.querySelector("input").value.trim();
+  const to = "ddhruv8824@gmail.com";
+  const su = encodeURIComponent("Pulsora early access");
+  const body = encodeURIComponent(`Hi Dhruv,\n\nI'd like early access to Pulsora and the demo password.\nMy website: ${v}\n\nThanks!`);
+  if (window.matchMedia("(pointer: coarse)").matches) location.href = `mailto:${to}?subject=${su}&body=${body}`;
+  else window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`, "_blank", "noopener");
   const t = document.getElementById("toast");
-  t.textContent = `Early access is opening soon${v ? " for " + v : ""}. Here’s how Pulsora works ↓`;
+  t.textContent = `Send the email to finish your request. If nothing opened, write to ${to}`;
   t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 4000);
-  document.getElementById("research").scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => t.classList.remove("show"), 8000);
   return false;
 }
 </script>
